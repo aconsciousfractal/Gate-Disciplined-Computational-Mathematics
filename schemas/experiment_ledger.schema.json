@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PAPP Experiment Ledger",
+  "type": "object",
+  "required": ["project_id", "experiments"],
+  "properties": {
+    "project_id": {"type": "string"},
+    "experiments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["experiment_id", "route_id", "status"],
+        "properties": {
+          "experiment_id": {"type": "string"},
+          "claim_ids": {"type": "array", "items": {"type": "string"}},
+          "route_id": {"type": "string"},
+          "input_artifacts": {"type": "array", "items": {"type": "string"}},
+          "parameters": {"type": "object"},
+          "environment": {"type": "object"},
+          "random_seed": {"type": ["integer", "string", "null"]},
+          "runtime": {"type": "string"},
+          "output_artifacts": {"type": "array", "items": {"type": "string"}},
+          "metrics": {"type": "object"},
+          "status": {
+            "type": "string",
+            "enum": ["pass", "fail", "partial", "inconclusive"]
+          },
+          "generated_obligations": {"type": "array", "items": {"type": "string"}},
+          "generated_negatives": {"type": "array", "items": {"type": "string"}},
+          "replay_command": {"type": "string"},
+          "hashes": {"type": "object"}
+        }
+      }
+    }
+  }
+}

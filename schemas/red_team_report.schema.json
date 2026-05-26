@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PAPP Red Team Report",
+  "type": "object",
+  "required": ["red_team_report_id", "project_id", "tests"],
+  "properties": {
+    "red_team_report_id": {"type": "string"},
+    "project_id": {"type": "string"},
+    "paper_id": {"type": "string"},
+    "claim_ids_checked": {"type": "array", "items": {"type": "string"}},
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rt_id", "status"],
+        "properties": {
+          "rt_id": {"type": "string"},
+          "status": {
+            "type": "string",
+            "enum": ["pass", "fail", "warning", "not_applicable"]
+          },
+          "finding": {"type": "string"},
+          "severity": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "critical"]
+          },
+          "required_action": {"type": "string"}
+        }
+      }
+    },
+    "blocked_publication": {"type": "boolean"},
+    "promotion_allowed": {"type": "boolean"},
+    "reviewer": {"type": "string"},
+    "date": {"type": "string"}
+  }
+}

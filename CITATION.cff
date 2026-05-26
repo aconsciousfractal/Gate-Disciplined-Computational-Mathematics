@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use PAPP Methodology, please cite this repository."
+title: "PAPP Methodology: Gate-Disciplined Computational Research"
+authors:
+  - family-names: "Babanskyy"
+    given-names: "Oleksiy"
+year: 2026
+license: "MIT"

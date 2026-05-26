@@ -1,0 +1,56 @@
+# PAPP Methodology
+
+PAPP Methodology is a public, reusable protocol for gate-disciplined
+computational research.
+
+It is designed for projects where computation, literature, certificates,
+experiments, and prose must remain connected by explicit provenance. The core
+idea is simple:
+
+```text
+problem -> source lock -> experiment ledger -> claim ledger -> red team
+        -> reproducible package -> public claim boundary
+```
+
+PAPP Methodology is not a proof authority, not a generic AI wrapper, and not a
+dump of a private research workbench. It is a public standard for making
+computational research easier to audit, reproduce, review, and publish.
+
+## Contents
+
+- `docs/` - public method documents.
+- `templates/` - project and paper-package templates.
+- `schemas/` - JSON schemas for core ledgers and reports.
+- `agents/` - protocol descriptions for schema-first research agents.
+
+## Start Here
+
+1. Read `docs/RESEARCH_PROTOCOL.md`.
+2. Choose the template in `templates/project/`.
+3. Fill `PROBLEM_INTAKE.md`, `SOURCE_LOCK.md`, and `ROUTE_PLAN.md`.
+4. Record experiments in `EXPERIMENT_LEDGER.md`.
+5. Track claim status in `CLAIM_LEDGER.md`.
+6. Run the red-team checklist before public claims are made.
+
+## Public Language
+
+Use:
+
+```text
+guarded, provenance-first computational research workflow
+```
+
+Avoid:
+
+```text
+ungated automatic proof authority
+agent-approved theorem
+bounded replay alone establishes a general theorem
+```
+
+## Status
+
+This export is the public-methodology skeleton for PAPP v4. It intentionally
+contains methodology, templates, schemas, and gate language only. It does not
+contain private project workspaces, unstable engines, heavy routes, or internal
+research logs.

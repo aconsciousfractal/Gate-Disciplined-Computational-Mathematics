@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PAPP Problem Intake",
+  "type": "object",
+  "required": ["problem_id", "title", "source", "mathematical_objects", "stop_conditions"],
+  "properties": {
+    "problem_id": {"type": "string"},
+    "title": {"type": "string"},
+    "source": {"type": "string"},
+    "primary_reference": {"type": "string"},
+    "mathematical_objects": {"type": "array", "items": {"type": "string"}},
+    "why_papp": {"type": "string"},
+    "possible_routes": {"type": "array", "items": {"type": "string"}},
+    "possible_engines": {"type": "array", "items": {"type": "string"}},
+    "novelty_hypothesis": {"type": "string"},
+    "risk_of_overclaim": {"type": "string"},
+    "expected_artifacts": {"type": "array", "items": {"type": "string"}},
+    "stop_conditions": {"type": "array", "items": {"type": "string"}}
+  }
+}

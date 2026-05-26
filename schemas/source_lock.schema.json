@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PAPP Source Lock",
+  "type": "object",
+  "required": ["source_lock_id", "project_id", "source_statement"],
+  "properties": {
+    "source_lock_id": {"type": "string"},
+    "project_id": {"type": "string"},
+    "source_statement": {"type": "string"},
+    "exact_quote_or_formula": {"type": "string"},
+    "primary_source": {"type": "string"},
+    "secondary_sources": {"type": "array", "items": {"type": "string"}},
+    "notation_original": {"type": "string"},
+    "notation_papp": {"type": "string"},
+    "parameter_ranges": {"type": "string"},
+    "excluded_cases": {"type": "string"},
+    "normalization_choices": {"type": "string"},
+    "external_theorems_allowed": {"type": "array", "items": {"type": "string"}},
+    "external_theorems_not_allowed": {"type": "array", "items": {"type": "string"}},
+    "what_is_not_claimed": {"type": "string"}
+  }
+}

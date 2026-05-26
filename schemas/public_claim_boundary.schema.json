@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PAPP Public Claim Boundary",
+  "type": "object",
+  "required": ["project_id", "can_say_publicly", "must_not_say"],
+  "properties": {
+    "project_id": {"type": "string"},
+    "can_say_publicly": {"type": "array", "items": {"type": "string"}},
+    "can_say_internally": {"type": "array", "items": {"type": "string"}},
+    "must_not_say": {"type": "array", "items": {"type": "string"}},
+    "public_text_to_check": {"type": "array", "items": {"type": "string"}},
+    "last_reviewed": {"type": "string"}
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PAPP Paper Package Manifest",
+  "type": "object",
+  "required": ["paper_id", "title", "artifacts"],
+  "properties": {
+    "paper_id": {"type": "string"},
+    "title": {"type": "string"},
+    "version": {"type": "string"},
+    "authors": {"type": "array", "items": {"type": "string"}},
+    "public_repo": {"type": "string"},
+    "license": {"type": "string"},
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "artifact_type"],
+        "properties": {
+          "path": {"type": "string"},
+          "artifact_type": {"type": "string"},
+          "sha256": {"type": "string"},
+          "claim_ids": {"type": "array", "items": {"type": "string"}},
+          "replay_command": {"type": "string"}
+        }
+      }
+    }
+  }
+}
