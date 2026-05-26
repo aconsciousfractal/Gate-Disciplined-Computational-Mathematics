@@ -20,6 +20,8 @@ Public contents:
 - JSON schemas;
 - agent protocol descriptions;
 - public language guardrails.
+- minimal examples;
+- validation script.
 
 Excluded contents:
 
@@ -34,6 +36,12 @@ Public-safe status:
 
 ```text
 initial standalone local repo skeleton
+```
+
+Validation command:
+
+```text
+python scripts/validate_methodology.py
 ```
 
 Next required gate:

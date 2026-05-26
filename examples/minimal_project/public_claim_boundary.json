@@ -1,0 +1,16 @@
+{
+  "project_id": "toy-parity-project",
+  "can_say_publicly": [
+    "The toy replay reproduces parity labels for the finite list [0, 1, 2, 3]."
+  ],
+  "can_say_internally": [
+    "The same idea suggests an obvious general theorem, but that theorem is outside this example."
+  ],
+  "must_not_say": [
+    "The finite replay proves an unbounded parity theorem."
+  ],
+  "public_text_to_check": [
+    "The toy replay passes for the declared finite list."
+  ],
+  "last_reviewed": "2026-05-26"
+}

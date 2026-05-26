@@ -22,6 +22,8 @@ computational research easier to audit, reproduce, review, and publish.
 - `templates/` - project and paper-package templates.
 - `schemas/` - JSON schemas for core ledgers and reports.
 - `agents/` - protocol descriptions for schema-first research agents.
+- `examples/` - minimal standalone examples.
+- `scripts/` - validation utilities for the public methodology export.
 
 ## Start Here
 
@@ -31,6 +33,20 @@ computational research easier to audit, reproduce, review, and publish.
 4. Record experiments in `EXPERIMENT_LEDGER.md`.
 5. Track claim status in `CLAIM_LEDGER.md`.
 6. Run the red-team checklist before public claims are made.
+
+## Validate
+
+Run:
+
+```bash
+python scripts/validate_methodology.py
+```
+
+Expected result:
+
+```text
+papp-methodology validation: pass
+```
 
 ## Public Language
 

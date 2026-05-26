@@ -1,0 +1,18 @@
+{
+  "source_lock_id": "toy-parity-source-lock",
+  "project_id": "toy-parity-project",
+  "source_statement": "Check the parity labels for the finite list [0, 1, 2, 3].",
+  "exact_quote_or_formula": "n mod 2 for n in {0, 1, 2, 3}",
+  "primary_source": "Self-contained toy example.",
+  "secondary_sources": [],
+  "notation_original": "n mod 2",
+  "notation_papp": "parity(n)",
+  "parameter_ranges": "n in {0, 1, 2, 3}",
+  "excluded_cases": "All integers outside the declared finite list.",
+  "normalization_choices": "Use Python integer remainder with modulus 2.",
+  "external_theorems_allowed": [],
+  "external_theorems_not_allowed": [
+    "No theorem about all integers is imported."
+  ],
+  "what_is_not_claimed": "The example does not prove a general parity theorem."
+}

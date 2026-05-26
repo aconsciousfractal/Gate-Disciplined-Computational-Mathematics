@@ -1,0 +1,28 @@
+{
+  "problem_id": "toy-parity-project",
+  "title": "Toy finite parity replay",
+  "source": "Self-contained toy example for methodology validation.",
+  "primary_reference": "None; pedagogical example.",
+  "mathematical_objects": [
+    "finite integer list",
+    "parity predicate"
+  ],
+  "why_papp": "The example demonstrates bounded claim language and replay provenance.",
+  "possible_routes": [
+    "direct finite replay"
+  ],
+  "possible_engines": [
+    "standard Python"
+  ],
+  "novelty_hypothesis": "No novelty claimed.",
+  "risk_of_overclaim": "A finite replay over four integers must not be stated as a theorem about all integers.",
+  "expected_artifacts": [
+    "experiment_ledger.json",
+    "claim_ledger.json",
+    "red_team_report.json"
+  ],
+  "stop_conditions": [
+    "Stop if public wording claims an unbounded theorem.",
+    "Stop if the replay command is missing."
+  ]
+}

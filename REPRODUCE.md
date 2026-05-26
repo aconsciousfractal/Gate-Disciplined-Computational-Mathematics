@@ -5,19 +5,30 @@ schema and template validation, not a heavy computational replay.
 
 Recommended checks:
 
-```powershell
-# Validate JSON schemas and examples if a JSON validator is installed.
-# At minimum, each schema should parse as JSON.
-Get-ChildItem -Recurse -Filter *.json | ForEach-Object {
-  Get-Content -Raw -LiteralPath $_.FullName | ConvertFrom-Json | Out-Null
-}
+```bash
+python scripts/validate_methodology.py
 ```
 
 Expected result:
 
 ```text
-all JSON files parse
+papp-methodology validation: pass
 ```
 
 Paper-specific repositories should add their own `REPRODUCE.md` with exact
 commands, expected outputs, runtime notes, and artifact write policy.
+
+Optional toy replay:
+
+```bash
+python examples/finite_replay_toy/scripts/replay.py
+```
+
+Expected output:
+
+```text
+0:even
+1:odd
+2:even
+3:odd
+```

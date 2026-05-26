@@ -1,0 +1,34 @@
+{
+  "project_id": "toy-parity-project",
+  "paper_id": "toy-methodology-example",
+  "claims": [
+    {
+      "claim_id": "TOY-C001",
+      "short_name": "finite parity replay",
+      "statement": "The parity labels for the finite list [0, 1, 2, 3] are reproduced by the replay.",
+      "objects": [
+        "finite list [0, 1, 2, 3]",
+        "parity labels"
+      ],
+      "scope": "Bounded finite replay over exactly four integers.",
+      "claim_level": "CL2_finite_replay",
+      "status": "active",
+      "source_lock_id": "toy-parity-source-lock",
+      "dependencies": [
+        "toy-parity-replay-001"
+      ],
+      "evidence": {
+        "experiment_id": "toy-parity-replay-001"
+      },
+      "negative_evidence": [],
+      "proof_obligations": [
+        "A separate proof would be needed for an unbounded theorem."
+      ],
+      "red_team_status": "pass",
+      "public_claim_boundary": "Only the four declared values are covered.",
+      "what_can_be_said": "The toy finite replay passes for [0, 1, 2, 3].",
+      "what_cannot_be_said": "The replay proves a theorem about all integers.",
+      "last_reviewed": "2026-05-26"
+    }
+  ]
+}

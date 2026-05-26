@@ -1,0 +1,34 @@
+{
+  "project_id": "finite-replay-toy",
+  "experiments": [
+    {
+      "experiment_id": "FRT-E001",
+      "claim_ids": [
+        "FRT-C001"
+      ],
+      "route_id": "direct-finite-replay",
+      "input_artifacts": [
+        "examples/finite_replay_toy/scripts/replay.py"
+      ],
+      "parameters": {
+        "range": "0..3"
+      },
+      "environment": {
+        "language": "Python 3"
+      },
+      "random_seed": null,
+      "runtime": "under one second",
+      "output_artifacts": [
+        "stdout"
+      ],
+      "metrics": {
+        "lines": 4
+      },
+      "status": "pass",
+      "generated_obligations": [],
+      "generated_negatives": [],
+      "replay_command": "python examples/finite_replay_toy/scripts/replay.py",
+      "hashes": {}
+    }
+  ]
+}

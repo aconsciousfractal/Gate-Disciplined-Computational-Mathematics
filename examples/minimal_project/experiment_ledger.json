@@ -1,0 +1,39 @@
+{
+  "project_id": "toy-parity-project",
+  "experiments": [
+    {
+      "experiment_id": "toy-parity-replay-001",
+      "claim_ids": [
+        "TOY-C001"
+      ],
+      "route_id": "direct-finite-replay",
+      "input_artifacts": [
+        "source_lock.json"
+      ],
+      "parameters": {
+        "values": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "environment": {
+        "language": "Python 3"
+      },
+      "random_seed": null,
+      "runtime": "under one second",
+      "output_artifacts": [
+        "parity table"
+      ],
+      "metrics": {
+        "records_checked": 4
+      },
+      "status": "pass",
+      "generated_obligations": [],
+      "generated_negatives": [],
+      "replay_command": "python examples/finite_replay_toy/scripts/replay.py",
+      "hashes": {}
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "project_id": "toy-parity-project",
+  "routes": [
+    {
+      "route_id": "direct-finite-replay",
+      "hypothesis": "The four declared parity labels can be reproduced exactly.",
+      "dependencies": [
+        "toy-parity-source-lock"
+      ],
+      "cost": "tiny",
+      "expected_evidence": "A deterministic finite replay table.",
+      "failure_mode": "Mismatch between replay output and expected labels.",
+      "stop_condition": "Do not broaden the claim beyond the finite list.",
+      "status": "active"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "red_team_report_id": "toy-parity-red-team-001",
+  "project_id": "toy-parity-project",
+  "paper_id": "toy-methodology-example",
+  "claim_ids_checked": [
+    "TOY-C001"
+  ],
+  "tests": [
+    {
+      "rt_id": "RT-5 finite_replay_overclaim",
+      "status": "pass",
+      "finding": "The public wording is bounded to the finite list.",
+      "severity": "low",
+      "required_action": "None."
+    }
+  ],
+  "blocked_publication": false,
+  "promotion_allowed": true,
+  "reviewer": "example-maintainer",
+  "date": "2026-05-26"
+}

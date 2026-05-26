@@ -1,0 +1,31 @@
+{
+  "project_id": "finite-replay-toy",
+  "paper_id": "toy-methodology-example",
+  "claims": [
+    {
+      "claim_id": "FRT-C001",
+      "short_name": "toy replay output",
+      "statement": "The toy replay emits the expected parity labels for 0, 1, 2, and 3.",
+      "objects": [
+        "examples/finite_replay_toy/scripts/replay.py"
+      ],
+      "scope": "Finite deterministic replay only.",
+      "claim_level": "CL2_finite_replay",
+      "status": "active",
+      "source_lock_id": "toy-parity-source-lock",
+      "dependencies": [
+        "FRT-E001"
+      ],
+      "evidence": {
+        "command": "python examples/finite_replay_toy/scripts/replay.py"
+      },
+      "negative_evidence": [],
+      "proof_obligations": [],
+      "red_team_status": "pass",
+      "public_claim_boundary": "Bounded toy replay.",
+      "what_can_be_said": "The replay emits the expected four-line output.",
+      "what_cannot_be_said": "The replay establishes a theorem beyond the declared example.",
+      "last_reviewed": "2026-05-26"
+    }
+  ]
+}
