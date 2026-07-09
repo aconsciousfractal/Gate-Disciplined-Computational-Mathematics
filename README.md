@@ -48,7 +48,9 @@ boundary, and `paper/BUILD.md` to rebuild the PDF. To cite it, use the
 
 ## Validate
 
-Run:
+The validator is a smoke check: required files, required JSON keys,
+selected enums, and public-language patterns. It is not a full JSON Schema
+(Draft 2020-12) validator. Run:
 
 ```bash
 python scripts/validate_methodology.py
@@ -57,7 +59,7 @@ python scripts/validate_methodology.py
 Expected result:
 
 ```text
-papp-methodology validation: pass (17 JSON files, 9 templates, 9 example files)
+papp-methodology validation: pass (18 JSON files, 9 templates, 9 example files)
 ```
 
 ## Public Language

@@ -15,7 +15,9 @@ PAPP v4 internal methodology workbench
 Public contents:
 
 - the paper draft (`paper/`: LaTeX source, bibliography, built PDF, build
-  notes);
+  notes, artifact manifest, SHA256 sums);
+- case-study snapshot lock (full pinned commit hashes);
+- publication red-team report;
 - method documents;
 - project templates;
 - paper-package template;
@@ -23,7 +25,7 @@ Public contents:
 - agent protocol descriptions;
 - public language guardrails;
 - minimal examples;
-- validation script.
+- smoke-validation script.
 
 Excluded contents:
 
@@ -50,5 +52,7 @@ python scripts/validate_methodology.py
 Next required gate:
 
 ```text
-manual remote publication review.
+manual remote publication review; at actual release, update
+CITATION.cff date-released to the real release date and record the
+remote URL and tag here.
 ```

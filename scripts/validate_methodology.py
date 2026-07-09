@@ -1,3 +1,10 @@
+"""Smoke validator for the public methodology export.
+
+Checks required files, required JSON keys, selected enums, and
+public-language patterns. Intentionally dependency-free; NOT a full
+JSON Schema (Draft 2020-12) validator.
+"""
+
 from __future__ import annotations
 
 import json

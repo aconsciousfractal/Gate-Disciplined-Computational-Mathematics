@@ -17,6 +17,13 @@ included here so the paper and its methodology export travel together.
 - `refs.bib` - bibliography (55 entries).
 - `gate_disciplined_computational_mathematics.pdf` - built PDF (24 pages).
 - `BUILD.md` - build commands and expected output.
+- `paper_package_manifest.json` - artifact manifest (instance of
+  `schemas/paper_package_manifest.schema.json`).
+- `SHA256SUMS.txt` - hashes of the checked-in paper artifacts
+  (verify with `sha256sum -c SHA256SUMS.txt` from this directory).
+
+The evidence snapshot behind the paper's case studies is pinned with full
+commit hashes in `../docs/CASE_STUDY_SNAPSHOT_LOCK.md`.
 
 ## Relationship To This Repository
 

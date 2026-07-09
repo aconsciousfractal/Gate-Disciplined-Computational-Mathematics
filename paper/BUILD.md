@@ -11,22 +11,27 @@ pdflatex -interaction=nonstopmode gate_disciplined_computational_mathematics.tex
 bibtex gate_disciplined_computational_mathematics
 pdflatex -interaction=nonstopmode gate_disciplined_computational_mathematics.tex
 pdflatex -interaction=nonstopmode gate_disciplined_computational_mathematics.tex
+pdflatex -interaction=nonstopmode gate_disciplined_computational_mathematics.tex
 ```
 
-The two post-BibTeX passes are required to resolve table and figure
-cross-references.
+From a cold start (no `.aux` files) three post-BibTeX passes are required
+before the `Label(s) may have changed` warning clears; with a warm `.aux`
+two often suffice. Alternatively use `latexmk -pdf`.
 
 Expected output (2026-07-09 draft):
 
 ```text
-Output written on gate_disciplined_computational_mathematics.pdf (24 pages, 392921 bytes).
+Output written on gate_disciplined_computational_mathematics.pdf (24 pages, 393180 bytes).
 ```
 
 Verified transcript state: 0 errors, 0 undefined citations or references,
-0 overfull/underfull boxes, 55 bibliography entries. One benign BibTeX
-warning (empty year in `massot2020blueprint`; deliberate software
-reference). Byte size may differ slightly across TeX distributions; the
-page count and a clean transcript are the meaningful checks.
+0 overfull/underfull boxes, 0 BibTeX warnings, 55 bibliography entries.
+
+Rebuilds are not byte-reproducible: the PDF embeds a creation timestamp
+and document ID, so the byte size and hash of a fresh build will differ
+from the checked-in PDF. The page count and a clean transcript are the
+meaningful checks. `SHA256SUMS.txt` in this directory pins the exact
+checked-in artifacts, not rebuild outputs.
 
 Note: on some MiKTeX setups TeX tools return a nonzero shell code because
 MiKTeX cannot write its own local log file; the LaTeX transcript
