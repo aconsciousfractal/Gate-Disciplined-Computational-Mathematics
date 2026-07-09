@@ -14,12 +14,14 @@ PAPP v4 internal methodology workbench
 
 Public contents:
 
+- companion methodology paper draft (`paper/`: LaTeX source, bibliography,
+  built PDF, build notes);
 - method documents;
 - project templates;
 - paper-package template;
 - JSON schemas;
 - agent protocol descriptions;
-- public language guardrails.
+- public language guardrails;
 - minimal examples;
 - validation script.
 
@@ -35,7 +37,8 @@ Excluded contents:
 Public-safe status:
 
 ```text
-initial standalone local repo skeleton
+standalone local repository including the companion paper draft;
+remote publication pending
 ```
 
 Validation command:

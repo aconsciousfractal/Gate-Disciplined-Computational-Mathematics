@@ -1,0 +1,36 @@
+# Companion Methodology Paper
+
+```text
+Gate-Disciplined Computational Mathematics:
+A Provenance-First Protocol for Claim-Safe Research Artifacts
+```
+
+Author: Oleksiy Babanskyy.
+
+Status: public draft (preprint candidate). Not yet published in a journal or
+preprint archive; no release tag or DOI has been minted. The draft is
+included here so the methodology export and its companion paper travel
+together.
+
+## Contents
+
+- `papp_methodology.tex` - canonical LaTeX source.
+- `refs.bib` - bibliography (55 entries).
+- `papp_methodology.pdf` - built PDF (24 pages).
+- `BUILD.md` - build commands and expected output.
+
+## Relationship To This Repository
+
+The paper introduces PAPP v4, the protocol whose public methodology export
+is this repository (docs, templates, schemas, agent protocols, examples).
+The paper is the reference description; the repository is the reusable
+tooling. To cite the paper, use the `preferred-citation` entry in the
+repository's `CITATION.cff`.
+
+## Claim Boundary
+
+The paper presents a claim-governance protocol, exercised through two
+first-pass case-study retrofits and supporting vignettes. It does not claim
+autonomous theorem proving, external replication, or independent adoption;
+the paper's own non-claims table (Limitations section) is the authoritative
+boundary.

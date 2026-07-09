@@ -13,4 +13,4 @@ preferred-citation:
     - family-names: "Babanskyy"
       given-names: "Oleksiy"
   year: 2026
-  notes: "Companion methodology paper (public-draft candidate); this repository is its methodology export."
+  notes: "Companion methodology paper (public-draft candidate); a draft is included in the paper/ directory, and this repository is its methodology export."

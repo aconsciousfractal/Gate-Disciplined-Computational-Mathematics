@@ -18,12 +18,22 @@ computational research easier to audit, reproduce, review, and publish.
 
 ## Contents
 
+- `paper/` - the companion methodology paper (public draft: LaTeX source, bibliography, built PDF, build notes).
 - `docs/` - public method documents.
 - `templates/` - project and paper-package templates.
 - `schemas/` - JSON schemas for core ledgers and reports.
 - `agents/` - protocol descriptions for schema-first research agents.
 - `examples/` - minimal standalone examples.
 - `scripts/` - validation utilities for the public methodology export.
+
+## Companion Paper
+
+The methodology is described in the companion paper "Gate-Disciplined
+Computational Mathematics: A Provenance-First Protocol for Claim-Safe
+Research Artifacts" (public draft included in `paper/`; see
+`paper/README.md` for status and claim boundary, and `paper/BUILD.md` to
+rebuild the PDF). To cite it, use the `preferred-citation` entry in
+`CITATION.cff`.
 
 ## Start Here
 
@@ -45,7 +55,7 @@ python scripts/validate_methodology.py
 Expected result:
 
 ```text
-papp-methodology validation: pass
+papp-methodology validation: pass (17 JSON files, 9 templates, 9 example files)
 ```
 
 ## Public Language
@@ -66,7 +76,7 @@ bounded replay alone establishes a general theorem
 
 ## Status
 
-This export is the public-methodology skeleton for PAPP v4. It intentionally
-contains methodology, templates, schemas, and gate language only. It does not
-contain private project workspaces, unstable engines, heavy routes, or internal
-research logs.
+This export is the public-methodology package for PAPP v4. It intentionally
+contains methodology, templates, schemas, gate language, and the companion
+paper draft only. It does not contain private project workspaces, unstable
+engines, heavy routes, or internal research logs.

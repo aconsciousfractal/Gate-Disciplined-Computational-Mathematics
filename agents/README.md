@@ -1,6 +1,6 @@
 # Agent Protocols
 
-This public skeleton describes agent packages as protocols only.
+This public export describes agent packages as protocols only.
 
 An implementation must provide:
 

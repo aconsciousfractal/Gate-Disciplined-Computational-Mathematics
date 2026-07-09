@@ -11,6 +11,6 @@ This folder contains JSON schemas for core PAPP methodology artifacts:
 - `route_plan.schema.json`
 - `paper_package_manifest.schema.json`
 
-The schemas are intentionally small in this initial public skeleton. They
+The schemas are intentionally small in this public export. They
 stabilize field names and artifact boundaries before any executable agent
 workflow is introduced.

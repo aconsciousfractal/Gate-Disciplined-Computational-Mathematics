@@ -1,0 +1,8 @@
+# LaTeX build byproducts from paper/BUILD.md
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc

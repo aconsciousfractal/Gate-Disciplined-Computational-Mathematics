@@ -66,7 +66,7 @@ SCHEMA_MAP = {
     "paper_package_manifest.json": "paper_package_manifest.schema.json",
 }
 
-TEXT_EXTENSIONS = {".cff", ".json", ".md", ".py", ".txt", ".yaml", ".yml"}
+TEXT_EXTENSIONS = {".bib", ".cff", ".json", ".md", ".py", ".tex", ".txt", ".yaml", ".yml"}
 
 PRIVATE_PATTERNS = [
     re.compile(r"\bP:/", re.IGNORECASE),
