@@ -6,3 +6,11 @@ authors:
     given-names: "Oleksiy"
 year: 2026
 license: "MIT"
+preferred-citation:
+  type: unpublished
+  title: "Gate-Disciplined Computational Mathematics: A Provenance-First Protocol for Claim-Safe Research Artifacts"
+  authors:
+    - family-names: "Babanskyy"
+      given-names: "Oleksiy"
+  year: 2026
+  notes: "Companion methodology paper (public-draft candidate); this repository is its methodology export."
