@@ -625,7 +625,7 @@ PAPP v4 is a protocol, not proof automation. It cannot make a false theorem true
 
 The paper has two primary first-pass case studies, C/F Bridge and Magic 24, plus supporting vignettes. This exercises the vocabulary across theorem-transfer, finite-atlas, certificate, theorem-first, deterministic finite-audit, conditional, and numerical settings, but it does not claim that every PAPP project is fully retrofitted or externally replicated.
 
-The public-draft methodology export candidate is a protocol and template slice, not the internal PAPP workbench. Controlled public-core contract slices can contain stable schemas, demo surfaces, route-safety models, and examples, but they are not the complete private runtime. The public website is deliberately deferred until methodology, case-study, public-language, and export boundaries are stable.
+The public methodology export is a protocol and template slice, not the internal PAPP workbench. Controlled public-core contract slices can contain stable schemas, demo surfaces, route-safety models, and examples, but they are not the complete private runtime. The public website is deliberately deferred until methodology, case-study, public-language, and export boundaries are stable.
 
 Formal proof integration, external replication, and independent adoption are future work. PAPP includes \texttt{CL6\_\allowbreak{}formal\_\allowbreak{}proof} as an upper gate, but most day-to-day mathematical artifacts live below that level, as the claim taxonomy of Section 4 records. The present paper also specifies an agent protocol layer; it does not benchmark autonomous agents operating end-to-end.
 
@@ -652,7 +652,7 @@ website & future narrative layer with claim gate & launched product \\
 \end{tabularx}
 \end{table}
 
-Near-term future work has six parts. First, finish the methodology paper and convert it from Markdown drafts to a stable manuscript. Second, publish or stabilize the release-candidate methodology export with templates, schemas, and examples. Third, apply the retrofit to additional case studies such as Sudoku, Latin Squares, Bonnet, and Tetra/Coxeter. Fourth, promote selected project-local tools into controlled engine or recipe packages only when contracts and tests exist. Fifth, define project cards, paper cards, and a typed research-memory graph as governance artifacts rather than mathematical evidence. Sixth, build the public PAPP website as a claim-gated navigation layer after the methodology gates are stable.
+Near-term future work has six parts. First, finish the methodology paper and convert it from Markdown drafts to a stable manuscript. Second, keep the published methodology export stable with templates, schemas, and examples. Third, apply the retrofit to additional case studies such as Sudoku, Latin Squares, Bonnet, and Tetra/Coxeter. Fourth, promote selected project-local tools into controlled engine or recipe packages only when contracts and tests exist. Fifth, define project cards, paper cards, and a typed research-memory graph as governance artifacts rather than mathematical evidence. Sixth, build the public PAPP website as a claim-gated navigation layer after the methodology gates are stable.
 
 The larger goal is external usability. A future reader should be able to take the PAPP templates, initialize a project, classify claims, record experiments, package artifacts, red-team public language, and prepare a reviewer kit without knowing the private history of the original workbench.
 
@@ -660,9 +660,9 @@ The larger goal is external usability. A future reader should be able to take th
 
 The evidence snapshot for this paper is frozen at pinned companion-repository commits. The two primary case studies are C/F Bridge and Atlas, commit \texttt{5b22955}, and The 24-Meet of Lo Shu and Dürer, commit \texttt{0de3580}. Both are used here as companion paper/artifact packages rather than as statistical validation of the method. Their replay status, selected claim rows, public boundaries, and caveats are recorded in the corresponding case-study package documents. As of July 2026 the companion repositories are publicly available at the URLs recorded in the bibliography; the commits pinned here remain the frozen evidence snapshot used by this paper. Full commit hashes, replay claims, and tag status for the pinned snapshots are recorded in a case-study snapshot lock document distributed alongside this paper. Companion commits later than this snapshot added claim-discipline companion documents (claim ledgers, public claim boundaries, reviewer guides) that postdate and do not alter the evidence used here.
 
-The supporting vignettes are illustrative rather than full V4 retrofits. They come from public or public-draft companion packages for Sun conjectures, Sudoku, Latin squares, Coxeter-pure partitions, tetrahedron dissections, and Bonnet pairs. The release-candidate methodology export and controlled public-core contract slice are treated as standalone export candidates unless or until remote publication and release tags are completed.
+The supporting vignettes are illustrative rather than full V4 retrofits. They come from public or public-draft companion packages for Sun conjectures, Sudoku, Latin squares, Coxeter-pure partitions, tetrahedron dissections, and Bonnet pairs. The methodology export is published (see below); the controlled public-core contract slice is treated as a standalone export candidate unless or until its remote publication and release tag are completed.
 
-At this draft stage, artifact commits are frozen internally. Reviewer-facing URLs and README files for the companion case-study packages are live; release tags, archival DOIs, and the publication of the methodology export itself remain pending the final release checklist. The two primary case-study repositories are available at \url{https://github.com/aconsciousfractal/C-F_Bridge_and_Atlas} and \url{https://github.com/aconsciousfractal/The-24-Meet-of-Lo-Shu-and-Durer}. Table~\ref{tab:availability} records the reviewer-facing availability status.
+At this draft stage, artifact commits are frozen internally. Reviewer-facing URLs and README files for the companion case-study packages are live, and the methodology export distributing this paper is published at \url{https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics}; release tags for the companion packages and archival DOIs remain pending the final release checklist. The two primary case-study repositories are available at \url{https://github.com/aconsciousfractal/C-F_Bridge_and_Atlas} and \url{https://github.com/aconsciousfractal/The-24-Meet-of-Lo-Shu-and-Durer}. Table~\ref{tab:availability} records the reviewer-facing availability status.
 
 \begin{table}[htbp]
 \footnotesize
@@ -674,7 +674,7 @@ Package & URL/DOI & Commit/tag & Replay command & Expected status & Claim scope 
 \midrule
 C/F Bridge and Atlas & public URL live; tag/DOI pending & 5b22955 & all-in-one replay & return code 0 & companion theorem-transfer package \\
 The 24-Meet of Lo Shu and Dürer & public URL live; tag/DOI pending & 0de3580 & all-in-one replay & return code 0; 141 tests & companion finite-atlas package \\
-PAPP methodology export & pending & local export candidate & methodology validator & pass & template slice \\
+PAPP methodology export & public URL live; DOI pending & \texttt{v0.1.0-\allowbreak{}public-\allowbreak{}draft} & methodology validator & pass & template slice \\
 PAPP public-core contract slice & pending & local export candidate & public-core validator & pass & contract slice \\
 \bottomrule
 \end{tabularx}

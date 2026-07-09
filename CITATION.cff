@@ -5,6 +5,7 @@ authors:
   - family-names: "Babanskyy"
     given-names: "Oleksiy"
 date-released: "2026-07-09"
+repository-code: "https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics"
 license: "MIT"
 preferred-citation:
   type: unpublished

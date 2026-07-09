@@ -1,17 +1,17 @@
 {
   "paper_id": "gate-disciplined-computational-mathematics",
   "title": "Gate-Disciplined Computational Mathematics: A Provenance-First Protocol for Claim-Safe Research Artifacts",
-  "version": "public-draft-2026-07-09",
+  "version": "v0.1.0-public-draft",
   "authors": [
     "Oleksiy Babanskyy"
   ],
-  "public_repo": "local repository Gate-Disciplined-Computational-Mathematics; remote publication pending",
+  "public_repo": "https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics",
   "license": "MIT",
   "artifacts": [
     {
       "path": "paper/gate_disciplined_computational_mathematics.tex",
       "artifact_type": "manuscript_source",
-      "sha256": "2e926f575a1c3a63d55d710ac8c4bb8d9e79f9b41d5ec18ce744936de5be7fe9"
+      "sha256": "fa4a17d9154d5245e73f04dbdae11f6ec44170f6dad1e286a985be0af32f769f"
     },
     {
       "path": "paper/refs.bib",
@@ -21,18 +21,18 @@
     {
       "path": "paper/gate_disciplined_computational_mathematics.pdf",
       "artifact_type": "built_pdf",
-      "sha256": "5949b66feb7c74b47d87370fda4a8cc97a8ec723ecfbadf44919892cf2e75515",
+      "sha256": "8a3c6f572fb8436b29287a171562535fb67719854be3c1a4d4323f781fe0ef68",
       "replay_command": "see paper/BUILD.md (rebuilds are not byte-reproducible)"
     },
     {
       "path": "paper/BUILD.md",
       "artifact_type": "build_notes",
-      "sha256": "b539cb0f25ef922a9c5c0778c9094bddafce81c6b342bfa16f7db95dc2257c16"
+      "sha256": "90f9db22a6639b5d2fac21b5650ec74a48eb857bd727355c6ebfbe7f1cd83b95"
     },
     {
       "path": "paper/README.md",
       "artifact_type": "reviewer_guide",
-      "sha256": "0436c8c05081099fc8600dbcd18953aca36c988397a30b8f812886838342969b"
+      "sha256": "1f3ea5375a1dc763ec3021cb10018a093f2ecbb6e10fef83ed13195488c85fd8"
     },
     {
       "path": "docs/CASE_STUDY_SNAPSHOT_LOCK.md",

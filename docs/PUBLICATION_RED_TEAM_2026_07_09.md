@@ -65,3 +65,13 @@ plus an external reviewer pass. Checks were re-run after every fix.
 - Archival DOI decision for the paper and, optionally, the repository.
 - Release tags / DOIs for the case-study repositories (tracked in
   `CASE_STUDY_SNAPSHOT_LOCK.md`).
+
+## Post-Report Update (same day, 2026-07-09)
+
+The maintainer published the repository at
+`https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics`
+and release tag `v0.1.0-public-draft` was created; `CITATION.cff`
+`date-released` (2026-07-09) matches the actual release date, and the
+paper's availability section was updated to reflect publication. Still
+pending: archival DOI decision, and release tags/DOIs for the case-study
+repositories.

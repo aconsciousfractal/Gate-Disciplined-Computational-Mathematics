@@ -8,8 +8,10 @@ A Provenance-First Protocol for Claim-Safe Research Artifacts
 Author: Oleksiy Babanskyy.
 
 Status: public draft (preprint candidate). Not yet published in a journal or
-preprint archive; no release tag or DOI has been minted. The draft is
-included here so the paper and its methodology export travel together.
+preprint archive, and no DOI has been minted; this repository is public at
+`https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics`
+with release tag `v0.1.0-public-draft`. The draft is included here so the
+paper and its methodology export travel together.
 
 ## Contents
 

@@ -21,7 +21,7 @@ two often suffice. Alternatively use `latexmk -pdf`.
 Expected output (2026-07-09 draft):
 
 ```text
-Output written on gate_disciplined_computational_mathematics.pdf (24 pages, 393180 bytes).
+Output written on gate_disciplined_computational_mathematics.pdf (24 pages, 399129 bytes).
 ```
 
 Verified transcript state: 0 errors, 0 undefined citations or references,

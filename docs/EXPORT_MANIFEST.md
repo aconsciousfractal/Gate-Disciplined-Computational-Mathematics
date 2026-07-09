@@ -39,8 +39,9 @@ Excluded contents:
 Public-safe status:
 
 ```text
-standalone local repository including the companion paper draft;
-remote publication pending
+published public repository (paper public draft + methodology export)
+at https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics
+release tag: v0.1.0-public-draft (2026-07-09)
 ```
 
 Validation command:
@@ -52,7 +53,7 @@ python scripts/validate_methodology.py
 Next required gate:
 
 ```text
-manual remote publication review; at actual release, update
-CITATION.cff date-released to the real release date and record the
-remote URL and tag here.
+archival DOI decision for the paper (and optionally the repository);
+release tags/DOIs for the companion case-study packages; keep
+CITATION.cff date-released aligned with any future re-release.
 ```
