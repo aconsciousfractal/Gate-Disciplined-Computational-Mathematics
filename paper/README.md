@@ -1,4 +1,4 @@
-# Companion Methodology Paper
+# The Paper
 
 ```text
 Gate-Disciplined Computational Mathematics:
@@ -9,14 +9,13 @@ Author: Oleksiy Babanskyy.
 
 Status: public draft (preprint candidate). Not yet published in a journal or
 preprint archive; no release tag or DOI has been minted. The draft is
-included here so the methodology export and its companion paper travel
-together.
+included here so the paper and its methodology export travel together.
 
 ## Contents
 
-- `papp_methodology.tex` - canonical LaTeX source.
+- `gate_disciplined_computational_mathematics.tex` - canonical LaTeX source.
 - `refs.bib` - bibliography (55 entries).
-- `papp_methodology.pdf` - built PDF (24 pages).
+- `gate_disciplined_computational_mathematics.pdf` - built PDF (24 pages).
 - `BUILD.md` - build commands and expected output.
 
 ## Relationship To This Repository

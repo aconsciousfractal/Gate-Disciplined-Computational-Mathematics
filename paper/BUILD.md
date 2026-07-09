@@ -7,10 +7,10 @@ is loaded for searchable PDF text.
 Run from this directory:
 
 ```bash
-pdflatex -interaction=nonstopmode papp_methodology.tex
-bibtex papp_methodology
-pdflatex -interaction=nonstopmode papp_methodology.tex
-pdflatex -interaction=nonstopmode papp_methodology.tex
+pdflatex -interaction=nonstopmode gate_disciplined_computational_mathematics.tex
+bibtex gate_disciplined_computational_mathematics
+pdflatex -interaction=nonstopmode gate_disciplined_computational_mathematics.tex
+pdflatex -interaction=nonstopmode gate_disciplined_computational_mathematics.tex
 ```
 
 The two post-BibTeX passes are required to resolve table and figure
@@ -19,7 +19,7 @@ cross-references.
 Expected output (2026-07-09 draft):
 
 ```text
-Output written on papp_methodology.pdf (24 pages, 394658 bytes).
+Output written on gate_disciplined_computational_mathematics.pdf (24 pages, 392921 bytes).
 ```
 
 Verified transcript state: 0 errors, 0 undefined citations or references,
@@ -30,4 +30,5 @@ page count and a clean transcript are the meaningful checks.
 
 Note: on some MiKTeX setups TeX tools return a nonzero shell code because
 MiKTeX cannot write its own local log file; the LaTeX transcript
-(`papp_methodology.log`) is authoritative for build health.
+(`gate_disciplined_computational_mathematics.log`) is authoritative for
+build health.

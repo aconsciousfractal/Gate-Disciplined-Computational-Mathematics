@@ -1,4 +1,8 @@
-# PAPP Methodology
+# Gate-Disciplined Computational Mathematics
+
+Companion repository for the paper "Gate-Disciplined Computational
+Mathematics: A Provenance-First Protocol for Claim-Safe Research Artifacts"
+(public draft in `paper/`) and home of the public PAPP Methodology export.
 
 PAPP Methodology is a public, reusable protocol for gate-disciplined
 computational research.
@@ -18,7 +22,7 @@ computational research easier to audit, reproduce, review, and publish.
 
 ## Contents
 
-- `paper/` - the companion methodology paper (public draft: LaTeX source, bibliography, built PDF, build notes).
+- `paper/` - the paper (public draft: LaTeX source, bibliography, built PDF, build notes).
 - `docs/` - public method documents.
 - `templates/` - project and paper-package templates.
 - `schemas/` - JSON schemas for core ledgers and reports.
@@ -26,14 +30,12 @@ computational research easier to audit, reproduce, review, and publish.
 - `examples/` - minimal standalone examples.
 - `scripts/` - validation utilities for the public methodology export.
 
-## Companion Paper
+## Paper
 
-The methodology is described in the companion paper "Gate-Disciplined
-Computational Mathematics: A Provenance-First Protocol for Claim-Safe
-Research Artifacts" (public draft included in `paper/`; see
-`paper/README.md` for status and claim boundary, and `paper/BUILD.md` to
-rebuild the PDF). To cite it, use the `preferred-citation` entry in
-`CITATION.cff`.
+The paper is included as a public draft in `paper/` (LaTeX source,
+bibliography, built PDF); see `paper/README.md` for status and claim
+boundary, and `paper/BUILD.md` to rebuild the PDF. To cite it, use the
+`preferred-citation` entry in `CITATION.cff`.
 
 ## Start Here
 

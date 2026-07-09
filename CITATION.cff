@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use PAPP Methodology, please cite this repository."
-title: "PAPP Methodology: Gate-Disciplined Computational Research"
+message: "If you use this repository or the PAPP Methodology, please cite it."
+title: "Gate-Disciplined Computational Mathematics: Paper and PAPP Methodology Export"
 authors:
   - family-names: "Babanskyy"
     given-names: "Oleksiy"

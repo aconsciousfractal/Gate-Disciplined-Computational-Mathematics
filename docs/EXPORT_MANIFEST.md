@@ -3,7 +3,7 @@
 Repository name:
 
 ```text
-papp-methodology
+Gate-Disciplined-Computational-Mathematics
 ```
 
 Export source:
@@ -14,8 +14,8 @@ PAPP v4 internal methodology workbench
 
 Public contents:
 
-- companion methodology paper draft (`paper/`: LaTeX source, bibliography,
-  built PDF, build notes);
+- the paper draft (`paper/`: LaTeX source, bibliography, built PDF, build
+  notes);
 - method documents;
 - project templates;
 - paper-package template;

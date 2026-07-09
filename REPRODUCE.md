@@ -33,15 +33,16 @@ Expected output:
 3:odd
 ```
 
-Optional companion-paper build (requires a LaTeX distribution; commands,
-expected output, and caveats in `paper/BUILD.md`):
+Optional paper build (requires a LaTeX distribution; commands, expected
+output, and caveats in `paper/BUILD.md`):
 
 ```bash
 cd paper
-pdflatex -interaction=nonstopmode papp_methodology.tex
-bibtex papp_methodology
-pdflatex -interaction=nonstopmode papp_methodology.tex
-pdflatex -interaction=nonstopmode papp_methodology.tex
+pdflatex -interaction=nonstopmode gate_disciplined_computational_mathematics.tex
+bibtex gate_disciplined_computational_mathematics
+pdflatex -interaction=nonstopmode gate_disciplined_computational_mathematics.tex
+pdflatex -interaction=nonstopmode gate_disciplined_computational_mathematics.tex
 ```
 
-Expected result: `papp_methodology.pdf`, 24 pages, clean transcript.
+Expected result: `gate_disciplined_computational_mathematics.pdf`, 24 pages,
+clean transcript.
