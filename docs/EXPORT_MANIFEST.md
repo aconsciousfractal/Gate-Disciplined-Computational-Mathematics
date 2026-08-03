@@ -6,10 +6,10 @@ Repository name:
 Gate-Disciplined-Computational-Mathematics
 ```
 
-Export source:
+Export scope:
 
 ```text
-PAPP v4 internal methodology workbench
+self-contained PAPP v4 public methodology and companion paper
 ```
 
 Public contents:
@@ -17,7 +17,6 @@ Public contents:
 - the paper draft (`paper/`: LaTeX source, bibliography, built PDF, build
   notes, artifact manifest, SHA256 sums);
 - case-study snapshot lock (full pinned commit hashes);
-- publication red-team report;
 - method documents;
 - project templates;
 - paper-package template;
@@ -41,7 +40,7 @@ Public-safe status:
 ```text
 published public repository (paper public draft + methodology export)
 at https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics
-release tag: v0.1.0-public-draft (2026-07-09)
+release tag: v0.1.1-public-draft (2026-08-03)
 ```
 
 Validation command:
@@ -50,10 +49,9 @@ Validation command:
 python scripts/validate_methodology.py
 ```
 
-Next required gate:
+Open publication metadata:
 
 ```text
-archival DOI decision for the paper (and optionally the repository);
-release tags/DOIs for the companion case-study packages; keep
-CITATION.cff date-released aligned with any future re-release.
+no archival DOI has been assigned to the paper or repository;
+the companion case-study snapshots remain pinned by commit rather than tag.
 ```

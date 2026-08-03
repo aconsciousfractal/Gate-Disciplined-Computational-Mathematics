@@ -8,6 +8,7 @@ JSON Schema (Draft 2020-12) validator.
 from __future__ import annotations
 
 import json
+import hashlib
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -122,6 +123,96 @@ def load_json(path: Path) -> Any:
         return json.load(handle)
 
 
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def safe_package_path(base: Path, raw: str) -> Path | None:
+    candidate = Path(raw)
+    if not raw or candidate.drive or candidate.is_absolute() or ".." in candidate.parts or "\\" in raw:
+        return None
+    target = (base / candidate).resolve()
+    root = ROOT.resolve()
+    if target != root and root not in target.parents:
+        return None
+    return target
+
+
+def validate_paper_integrity() -> tuple[list[Issue], int]:
+    issues: list[Issue] = []
+    manifest_path = ROOT / "paper" / "paper_package_manifest.json"
+    checksums_path = ROOT / "paper" / "SHA256SUMS.txt"
+
+    try:
+        manifest = load_json(manifest_path)
+    except (OSError, json.JSONDecodeError) as exc:
+        return [Issue("fail", rel(manifest_path), f"cannot read manifest: {exc}")], 0
+
+    for artifact in manifest.get("artifacts", []):
+        expected = artifact.get("sha256")
+        if expected is None:
+            continue
+        raw = str(artifact.get("path", ""))
+        target = safe_package_path(ROOT, raw)
+        if target is None or not target.is_file():
+            issues.append(Issue("fail", rel(manifest_path), f"unsafe or missing artifact path: {raw}"))
+            continue
+        if not re.fullmatch(r"[0-9a-f]{64}", str(expected)):
+            issues.append(Issue("fail", rel(manifest_path), f"malformed sha256 for {raw}"))
+            continue
+        actual = sha256(target)
+        if actual != expected:
+            issues.append(Issue("fail", rel(manifest_path), f"sha256 mismatch for {raw}"))
+
+    expected_names = {
+        "gate_disciplined_computational_mathematics.tex",
+        "refs.bib",
+        "gate_disciplined_computational_mathematics.pdf",
+        "BUILD.md",
+        "README.md",
+        "paper_package_manifest.json",
+    }
+    observed: dict[str, str] = {}
+    try:
+        lines = checksums_path.read_text(encoding="utf-8").splitlines()
+    except OSError as exc:
+        return issues + [Issue("fail", rel(checksums_path), f"cannot read checksums: {exc}")], 0
+
+    for line in lines:
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        match = re.fullmatch(r"([0-9a-f]{64})  ([^\\]+)", line)
+        if match is None:
+            issues.append(Issue("fail", rel(checksums_path), f"malformed row: {line}"))
+            continue
+        digest, name = match.groups()
+        if name in observed:
+            issues.append(Issue("fail", rel(checksums_path), f"duplicate path: {name}"))
+            continue
+        observed[name] = digest
+
+    if set(observed) != expected_names:
+        issues.append(
+            Issue(
+                "fail",
+                rel(checksums_path),
+                f"payload mismatch: expected {sorted(expected_names)}, observed {sorted(observed)}",
+            )
+        )
+    for name, expected in observed.items():
+        target = safe_package_path(ROOT / "paper", name)
+        if target is None or not target.is_file():
+            issues.append(Issue("fail", rel(checksums_path), f"unsafe or missing path: {name}"))
+            continue
+        if sha256(target) != expected:
+            issues.append(Issue("fail", rel(checksums_path), f"sha256 mismatch for {name}"))
+    return issues, len(observed)
+
+
 def schema_required_keys(schema: dict[str, Any]) -> set[str]:
     required = schema.get("required", [])
     if not isinstance(required, list):
@@ -221,6 +312,8 @@ def main() -> int:
     issues.extend(validate_json_files())
     issues.extend(validate_claim_level_doc())
     issues.extend(scan_public_language())
+    integrity_issues, paper_checksum_count = validate_paper_integrity()
+    issues.extend(integrity_issues)
 
     if issues:
         print("papp-methodology validation: fail")
@@ -229,6 +322,7 @@ def main() -> int:
         return 1
 
     json_count = len(list(ROOT.rglob("*.json")))
+    print(f"paper-package integrity: pass ({paper_checksum_count} files)")
     print(
         "papp-methodology validation: pass "
         f"({json_count} JSON files, {len(REQUIRED_TEMPLATE_FILES)} templates, "

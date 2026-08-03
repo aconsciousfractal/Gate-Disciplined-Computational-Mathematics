@@ -30,6 +30,10 @@ computational research easier to audit, reproduce, review, and publish.
 - `examples/` - minimal standalone examples.
 - `scripts/` - validation utilities for the public methodology export.
 
+The agent and red-team materials in this repository are normative public
+protocols, schemas, and examples. They are not agent records, private-project
+logs, or authority to promote mathematical claims.
+
 ## Paper
 
 The paper is included as a public draft in `paper/` (LaTeX source,
@@ -59,6 +63,7 @@ python scripts/validate_methodology.py
 Expected result:
 
 ```text
+paper-package integrity: pass (6 files)
 papp-methodology validation: pass (18 JSON files, 9 templates, 9 example files)
 ```
 
@@ -80,7 +85,7 @@ bounded replay alone establishes a general theorem
 
 ## Status
 
-This export is the public-methodology package for PAPP v4. It intentionally
-contains methodology, templates, schemas, gate language, and the companion
-paper draft only. It does not contain private project workspaces, unstable
-engines, heavy routes, or internal research logs.
+This export is the self-contained public-methodology package for PAPP v4. It
+contains methodology, templates, schemas, gate language, examples, validation
+code, and the companion paper draft. No private path or undistributed project
+workspace is required to read or validate it.

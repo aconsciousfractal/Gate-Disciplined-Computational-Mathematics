@@ -4,7 +4,7 @@ title: "Gate-Disciplined Computational Mathematics: Paper and PAPP Methodology E
 authors:
   - family-names: "Babanskyy"
     given-names: "Oleksiy"
-date-released: "2026-07-09"
+date-released: "2026-08-03"
 repository-code: "https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics"
 license: "MIT"
 preferred-citation:
@@ -14,4 +14,4 @@ preferred-citation:
     - family-names: "Babanskyy"
       given-names: "Oleksiy"
   year: 2026
-  notes: "Companion methodology paper (public-draft candidate); a draft is included in the paper/ directory, and this repository is its methodology export."
+  notes: "Companion methodology paper, public-draft maintenance release v0.1.1-public-draft; the draft is included in paper/, and this repository is its self-contained methodology export."

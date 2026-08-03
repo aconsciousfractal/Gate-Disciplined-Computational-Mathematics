@@ -29,17 +29,19 @@ the pinned commits:
   public commits added further tests; those postdate this snapshot and are
   not part of the paper's evidence.
 
-## Verification Status (2026-07-09)
+## Verification Status
 
-- Both pinned commits verified as ancestors of the public `origin/main`
-  heads (`git merge-base --is-ancestor`) on 2026-07-09.
-- Both repository URLs verified live on 2026-07-09.
+- Both pinned commits were verified again on 2026-08-03 as ancestors of the
+  public `main` heads. The current heads were
+  `02eed0b15fa6991725af4e7607e71173463e2a6e` for C/F Bridge and
+  `b596956e2c84706c2cafac695bc582b773d5eee7` for The 24-Meet.
+- Both repository URLs were verified live on 2026-08-03.
 - Release tags: neither case-study repository has release tags yet;
   archival DOIs are pending. This matches the paper's availability
   section ("tag/DOI pending").
 - The replay commands were executed at the pins during the paper's
-  internal review; they were not re-executed at the time this lock file
-  was written.
+  preparation; they were not re-executed during the 2026-08-03 availability
+  recheck.
 
 ## Scope Boundary
 

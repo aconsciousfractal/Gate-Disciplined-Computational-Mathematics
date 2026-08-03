@@ -14,6 +14,7 @@ python scripts/validate_methodology.py
 Expected result:
 
 ```text
+paper-package integrity: pass (6 files)
 papp-methodology validation: pass (18 JSON files, 9 templates, 9 example files)
 ```
 
@@ -35,7 +36,8 @@ Expected output:
 3:odd
 ```
 
-Paper artifact integrity check:
+The validator above checks the manifest and every entry in the paper checksum
+file. The same paper-artifact integrity check can also be run directly:
 
 ```bash
 cd paper

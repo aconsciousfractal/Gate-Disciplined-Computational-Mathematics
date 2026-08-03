@@ -43,7 +43,7 @@ Computational mathematics now routinely produces research objects that are not w
 
 This drift is subtle. A bounded check over a finite range may become described as evidence for an unrestricted theorem. A replay command may become treated as if it were a proof. A metadata registry may become cited as a mathematical certificate. A theorem imported from the literature may become mixed with an internal proof. An agent-generated route may be promoted from useful guidance to public authority. These failures are different from ordinary bugs. They are failures of claim governance.
 
-This paper introduces PAPP v4 as a gate-disciplined protocol for provenance-first computational research. In this paper, PAPP denotes the v4 methodology layer of a broader computation-heavy mathematical research workbench; it is discussed here as a claim-governance protocol, not as a public runtime claim. PAPP is designed for mathematical workflows in which computation and agent assistance are useful, but where the epistemic status of each object must remain visible. Its purpose is not to turn an agent into a theorem prover. Its purpose is to preserve the chain from source statement to normalization, experiment, replay, certificate, proof obligation, negative audit, red-team report, paper package, and public claim.
+This paper introduces PAPP v4 as a gate-disciplined protocol for provenance-first computational research. In this paper, PAPP denotes the self-contained methodology defined here; it is a claim-governance protocol, not a runtime system. PAPP is designed for mathematical workflows in which computation and agent assistance are useful, but where the epistemic status of each object must remain visible. Its purpose is not to turn an agent into a theorem prover. Its purpose is to preserve the chain from source statement to normalization, experiment, replay, certificate, proof obligation, negative audit, red-team report, paper package, and public claim.
 
 The protocol is organized around a simple principle:
 
@@ -474,7 +474,7 @@ The 24-Meet of Lo Shu and Dürer & companion repo, commit 0de3580 & run\_\allowb
 \end{tabularx}
 \end{table}
 
-The claim levels assigned to C/F Bridge and Magic 24 are claim levels inside their companion paper/artifact packages. This methodology paper does not re-prove all companion mathematical statements; it uses their locked claim rows, replay status, caveats, and public boundaries as case-study material for the protocol. The companion case-study repositories and their reviewer-facing README files are public; until release tags, archival DOIs, and the publication of the methodology export itself are finalized, the present package should be read as a public-draft candidate rather than a completed public release.
+The claim levels assigned to C/F Bridge and Magic 24 are claim levels inside their companion paper/artifact packages. This methodology paper does not re-prove all companion mathematical statements; it uses their locked claim rows, replay status, caveats, and public boundaries as case-study material for the protocol. The companion case-study repositories and their reviewer-facing README files are public. This paper remains a public draft because it has not been deposited in a preprint archive or assigned a DOI; the methodology export itself is already available as a tagged public repository.
 
 The first case study is the C/F Bridge and Atlas \cite{babanskyyCFBridgeAtlas2026}. Its methodological role is theorem-transfer discipline. It shows why a computational mathematics project needs to separate theorem statements, theorem imports, finite replay, certificate packets, metadata registries, blocked rows, and bounded negatives.
 
@@ -625,7 +625,7 @@ PAPP v4 is a protocol, not proof automation. It cannot make a false theorem true
 
 The paper has two primary first-pass case studies, C/F Bridge and Magic 24, plus supporting vignettes. This exercises the vocabulary across theorem-transfer, finite-atlas, certificate, theorem-first, deterministic finite-audit, conditional, and numerical settings, but it does not claim that every PAPP project is fully retrofitted or externally replicated.
 
-The public methodology export is a protocol and template slice, not the internal PAPP workbench. Controlled public-core contract slices can contain stable schemas, demo surfaces, route-safety models, and examples, but they are not the complete private runtime. The public website is deliberately deferred until methodology, case-study, public-language, and export boundaries are stable.
+The public methodology export is a self-contained protocol and template package. It includes stable schemas, examples, public-language guardrails, and a validator, while making no claim to provide a theorem-proving runtime. A public research website at \url{https://oleksiybabanskyy.com} now exposes the paper corpus through claim-scoped cards and links; that navigation layer is an application of the protocol, not evidence for the protocol's mathematical claims.
 
 Formal proof integration, external replication, and independent adoption are future work. PAPP includes \texttt{CL6\_\allowbreak{}formal\_\allowbreak{}proof} as an upper gate, but most day-to-day mathematical artifacts live below that level, as the claim taxonomy of Section 4 records. The present paper also specifies an agent protocol layer; it does not benchmark autonomous agents operating end-to-end.
 
@@ -646,23 +646,23 @@ case studies & two first-pass retrofits & universal validation \\
 replay & bounded rerunnability & theorem proof \\
 metadata & registry or manifest structure & mathematical evidence by itself \\
 agents & artifact-producing assistants behind gates & claim authority \\
-public core & controlled contract slice & complete private runtime \\
-website & future narrative layer with claim gate & launched product \\
+methodology export & public protocol, templates, examples, and validator & theorem-proving runtime \\
+website & claim-scoped navigation over the public corpus & independent validation of PAPP \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Near-term future work has six parts. First, finish the methodology paper and convert it from Markdown drafts to a stable manuscript. Second, keep the published methodology export stable with templates, schemas, and examples. Third, apply the retrofit to additional case studies such as Sudoku, Latin Squares, Bonnet, and Tetra/Coxeter. Fourth, promote selected project-local tools into controlled engine or recipe packages only when contracts and tests exist. Fifth, define project cards, paper cards, and a typed research-memory graph as governance artifacts rather than mathematical evidence. Sixth, build the public PAPP website as a claim-gated navigation layer after the methodology gates are stable.
+Near-term future work has four parts. First, maintain the public methodology export and this manuscript as the protocol evolves. Second, extend and re-audit the retrofit across additional public case studies such as Sudoku, Latin Squares, Bonnet, and Tetra/Coxeter. Third, promote selected project-local tools into reusable engine or recipe packages only when contracts and tests exist. Fourth, study external replication, independent adoption, and formal-proof integration without treating any of them as already established.
 
-The larger goal is external usability. A future reader should be able to take the PAPP templates, initialize a project, classify claims, record experiments, package artifacts, red-team public language, and prepare a reviewer kit without knowing the private history of the original workbench.
+The larger goal is external usability. A reader can take the public PAPP templates, initialize a project, classify claims, record experiments, package artifacts, red-team public language, and prepare a reviewer kit using only this repository.
 
 \section{Artifact Availability}
 
 The evidence snapshot for this paper is frozen at pinned companion-repository commits. The two primary case studies are C/F Bridge and Atlas, commit \texttt{5b22955}, and The 24-Meet of Lo Shu and Dürer, commit \texttt{0de3580}. Both are used here as companion paper/artifact packages rather than as statistical validation of the method. Their replay status, selected claim rows, public boundaries, and caveats are recorded in the corresponding case-study package documents. As of July 2026 the companion repositories are publicly available at the URLs recorded in the bibliography; the commits pinned here remain the frozen evidence snapshot used by this paper. Full commit hashes, replay claims, and tag status for the pinned snapshots are recorded in a case-study snapshot lock document distributed alongside this paper. Companion commits later than this snapshot added claim-discipline companion documents (claim ledgers, public claim boundaries, reviewer guides) that postdate and do not alter the evidence used here.
 
-The supporting vignettes are illustrative rather than full V4 retrofits. They come from public or public-draft companion packages for Sun conjectures, Sudoku, Latin squares, Coxeter-pure partitions, tetrahedron dissections, and Bonnet pairs. The methodology export is published (see below); the controlled public-core contract slice is treated as a standalone export candidate unless or until its remote publication and release tag are completed.
+The supporting vignettes are illustrative rather than full V4 retrofits. They come from public or public-draft companion packages for Sun conjectures, Sudoku, Latin squares, Coxeter-pure partitions, tetrahedron dissections, and Bonnet pairs. The methodology export is published at the public repository recorded below.
 
-At this draft stage, artifact commits are frozen internally. Reviewer-facing URLs and README files for the companion case-study packages are live, and the methodology export distributing this paper is published at \url{https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics}; release tags for the companion packages and archival DOIs remain pending the final release checklist. The two primary case-study repositories are available at \url{https://github.com/aconsciousfractal/C-F_Bridge_and_Atlas} and \url{https://github.com/aconsciousfractal/The-24-Meet-of-Lo-Shu-and-Durer}. Table~\ref{tab:availability} records the reviewer-facing availability status.
+The evidence commits are pinned in the public snapshot-lock document. Reviewer-facing URLs and README files for the companion case-study packages are live, and the methodology export distributing this paper is published at \url{https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics}. As verified on 2026-08-03, the two companion repositories have no release tags and none of these three packages has an archival DOI. The two primary case-study repositories are available at \url{https://github.com/aconsciousfractal/C-F_Bridge_and_Atlas} and \url{https://github.com/aconsciousfractal/The-24-Meet-of-Lo-Shu-and-Durer}. Table~\ref{tab:availability} records the reviewer-facing availability status.
 
 \begin{table}[htbp]
 \footnotesize
@@ -674,8 +674,7 @@ Package & URL/DOI & Commit/tag & Replay command & Expected status & Claim scope 
 \midrule
 C/F Bridge and Atlas & public URL live; tag/DOI pending & 5b22955 & all-in-one replay & return code 0 & companion theorem-transfer package \\
 The 24-Meet of Lo Shu and Dürer & public URL live; tag/DOI pending & 0de3580 & all-in-one replay & return code 0; 141 tests & companion finite-atlas package \\
-PAPP methodology export & public URL live; DOI pending & \texttt{v0.1.0-\allowbreak{}public-\allowbreak{}draft} & methodology validator & pass & template slice \\
-PAPP public-core contract slice & pending & local export candidate & public-core validator & pass & contract slice \\
+PAPP methodology export & public URL live; DOI pending & \texttt{v0.1.1-\allowbreak{}public-\allowbreak{}draft} & methodology validator & pass & public protocol package \\
 \bottomrule
 \end{tabularx}
 \end{table}

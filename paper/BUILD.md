@@ -18,10 +18,10 @@ From a cold start (no `.aux` files) three post-BibTeX passes are required
 before the `Label(s) may have changed` warning clears; with a warm `.aux`
 two often suffice. Alternatively use `latexmk -pdf`.
 
-Expected output (2026-07-09 draft):
+Expected output (2026-08-03 maintenance build, MiKTeX-pdfTeX 4.23):
 
 ```text
-Output written on gate_disciplined_computational_mathematics.pdf (24 pages, 399129 bytes).
+Output written on gate_disciplined_computational_mathematics.pdf (24 pages, 398930 bytes).
 ```
 
 Verified transcript state: 0 errors, 0 undefined citations or references,
