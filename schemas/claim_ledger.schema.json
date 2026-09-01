@@ -1,42 +1,91 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics/schemas/claim_ledger.schema.json",
   "title": "PAPP Claim Ledger",
   "type": "object",
+  "$defs": {
+    "claim_level": {
+      "enum": [
+        "CL0_observation", "CL1_computational_evidence", "CL2_finite_replay",
+        "CL3_certified_finite_result", "CL4_theorem_import", "CL5_internal_theorem",
+        "CL6_formal_proof", "CLB_blocked", "CLO_obligation",
+        "CLN_bounded_negative", "CLW_watch", "CLM_metadata"
+      ]
+    },
+    "structured_scope": {
+      "type": "object",
+      "required": ["domain", "bounds", "assumptions", "exclusions", "version"],
+      "properties": {
+        "domain": {"type": "string", "minLength": 1},
+        "bounds": {"type": "string", "minLength": 1},
+        "assumptions": {"type": "array", "items": {"type": "string"}},
+        "exclusions": {"type": "array", "items": {"type": "string"}},
+        "version": {"type": "string", "minLength": 1}
+      }
+    }
+  },
   "required": ["project_id", "claims"],
   "properties": {
-    "project_id": {"type": "string"},
+    "method_version": {"type": "string"},
+    "record_type": {"const": "claim_ledger"},
+    "record_id": {"type": "string", "minLength": 1},
+    "lifecycle_status": {"enum": ["draft", "active", "hold", "superseded", "retired"]},
+    "project_id": {"type": "string", "minLength": 1},
     "paper_id": {"type": "string"},
     "claims": {
       "type": "array",
+      "minItems": 1,
       "items": {
         "type": "object",
         "required": ["claim_id", "statement", "claim_level", "status", "scope"],
         "properties": {
-          "claim_id": {"type": "string"},
+          "claim_id": {"type": "string", "minLength": 1},
+          "statement_id": {"type": "string", "minLength": 1},
           "short_name": {"type": "string"},
-          "statement": {"type": "string"},
+          "statement": {"type": "string", "minLength": 1},
           "objects": {"type": "array", "items": {"type": "string"}},
-          "scope": {"type": "string"},
-          "claim_level": {
-            "type": "string",
-            "enum": [
-              "CL0_observation",
-              "CL1_computational_evidence",
-              "CL2_finite_replay",
-              "CL3_certified_finite_result",
-              "CL4_theorem_import",
-              "CL5_internal_theorem",
-              "CL6_formal_proof",
-              "CLB_blocked",
-              "CLO_obligation",
-              "CLN_bounded_negative",
-              "CLW_watch",
-              "CLM_metadata"
-            ]
+          "scope": {"oneOf": [{"type": "string", "minLength": 1}, {"$ref": "#/$defs/structured_scope"}]},
+          "claim_level": {"$ref": "#/$defs/claim_level"},
+          "status": {"enum": ["draft", "active", "promoted", "blocked", "retired"]},
+          "knowledge_status": {"enum": ["known_supported", "known_unsupported", "unknown", "not_applicable"]},
+          "claim_ceiling": {"$ref": "#/$defs/claim_level"},
+          "support_ceiling": {"$ref": "#/$defs/claim_level"},
+          "support_refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["record_id", "relation", "support_ceiling"],
+              "properties": {
+                "record_id": {"type": "string", "minLength": 1},
+                "relation": {"enum": ["supports", "contradicts", "qualifies", "imports", "reviews", "executes"]},
+                "support_ceiling": {"$ref": "#/$defs/claim_level"},
+                "scope_note": {"type": "string"}
+              }
+            }
           },
-          "status": {
-            "type": "string",
-            "enum": ["draft", "active", "promoted", "blocked", "retired"]
+          "defeaters_or_blockers": {"type": "array", "items": {"type": "string"}},
+          "public_language": {
+            "type": "object",
+            "required": ["allowed", "qualified", "forbidden"],
+            "properties": {
+              "allowed": {"type": "array", "items": {"type": "string"}},
+              "qualified": {"type": "array", "items": {"type": "string"}},
+              "forbidden": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "review_refs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "authority_ref": {"type": ["string", "null"]},
+          "denominator": {
+            "type": "object",
+            "required": ["declared", "unit"],
+            "properties": {
+              "declared": {"type": "boolean"},
+              "unit": {"type": "string", "minLength": 1},
+              "value": {"type": ["integer", "number", "null"], "minimum": 0}
+            },
+            "allOf": [
+              {"if": {"properties": {"declared": {"const": true}}, "required": ["declared"]}, "then": {"required": ["value"]}}
+            ]
           },
           "source_lock_id": {"type": "string"},
           "normalization_id": {"type": "string"},
@@ -48,9 +97,52 @@
           "public_claim_boundary": {"type": "string"},
           "what_can_be_said": {"type": "string"},
           "what_cannot_be_said": {"type": "string"},
+          "promotion_authority": {"enum": ["owner_required", "human_reviewer_required", "not_applicable"]},
           "last_reviewed": {"type": "string"}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"status": {"const": "promoted"}}, "required": ["status"]},
+            "then": {
+              "required": ["knowledge_status", "support_refs", "review_refs", "authority_ref"],
+              "properties": {
+                "knowledge_status": {"const": "known_supported"},
+                "support_refs": {"minItems": 1},
+                "review_refs": {"minItems": 1},
+                "authority_ref": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        ]
+      }
+    },
+    "nonclaims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["nonclaim_id", "statement"],
+        "properties": {
+          "nonclaim_id": {"type": "string", "minLength": 1},
+          "statement": {"type": "string", "minLength": 1}
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"method_version": {"const": "v0.2.0"}}, "required": ["method_version"]},
+      "then": {
+        "required": ["record_type", "record_id", "lifecycle_status", "nonclaims"],
+        "properties": {
+          "claims": {
+            "items": {
+              "required": ["statement_id", "knowledge_status", "claim_ceiling", "support_ceiling", "support_refs", "defeaters_or_blockers", "public_language", "review_refs", "authority_ref", "denominator"],
+              "properties": {"scope": {"$ref": "#/$defs/structured_scope"}}
+            }
+          }
+        }
+      }
+    }
+  ]
 }

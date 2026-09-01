@@ -1,0 +1,28 @@
+{
+  "method_version": "v0.2.0",
+  "record_type": "public_claim_boundary",
+  "record_id": "PMR-BOUNDARY-001",
+  "lifecycle_status": "active",
+  "project_id": "papp-method-reference-publication",
+  "can_say_publicly": [
+    "Version v0.2.0 is a PAPP method specification with an executable reference implementation.",
+    "The manifest exhaustively lists the declared public payload under an explicit control-file policy.",
+    "The declared verification operations pass for the exact candidate in the declared environment.",
+    "The two exact public pins are bounded illustrations under the recorded metadata-only audit.",
+    "Review, owner authority, and distribution events are external to the content-addressed payload and must be checked against an exact Git identity."
+  ],
+  "must_not_say": [
+    "PAPP is empirically superior, more usable, more effective, independently adopted, or proven to reduce research errors.",
+    "The validator or external receipt proves mathematical truth, owner identity, or automatically grants release authority.",
+    "The two illustrative repositories' later GitHub Release objects replace the earlier evidence pins or independently validate PAPP.",
+    "The payload alone establishes that the v0.2.0 is reviewed, committed, pushed, published, released, or authorized for release."
+  ],
+  "public_text_to_check": [
+    "The candidate is a versioned specification with an executable reference implementation.",
+    "The exact declared checks pass without asserting an external review, authority, or distribution event."
+  ],
+  "private_material_excluded": true,
+  "claim_ids": ["PMR-C001", "PMR-C002", "PMR-C003", "PMR-C004"],
+  "nonclaim_ids": ["PMR-NC001", "PMR-NC002", "PMR-NC003", "PMR-NC004", "PMR-NC005", "PMR-NC006"],
+  "last_reviewed": "2026-09-01; public claim and external-state boundary checked"
+}

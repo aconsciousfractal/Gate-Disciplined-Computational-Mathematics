@@ -1,0 +1,82 @@
+{
+  "method_version": "v0.2.0",
+  "record_type": "experiment_ledger",
+  "record_id": "PMR-EXPERIMENT-LEDGER-001",
+  "lifecycle_status": "active",
+  "project_id": "papp-method-reference-publication",
+  "experiments": [
+    {
+      "experiment_id": "PMR-EXP-001",
+      "claim_ids": ["PMR-C002", "PMR-C003"],
+      "route_id": "PMR-ROUTE-001",
+      "input_artifacts": [
+        "method_profile.json",
+        "records/method_reference/claim_ledger.json",
+        "paper/paper_package_manifest.json"
+      ],
+      "parameters": {
+        "optimized_mode": true,
+        "schema_mode": "draft-2020-12-full",
+        "network": false
+      },
+      "environment": {
+        "language": "Python 3.10 or newer",
+        "typesetter": "MiKTeX pdfTeX and BibTeX"
+      },
+      "random_seed": null,
+      "runtime": "bounded local verification",
+      "output_artifacts": [
+        "paper/gate_disciplined_computational_mathematics.pdf",
+        "paper/SHA256SUMS.txt"
+      ],
+      "metrics": {
+        "declared_verification_operations": 7,
+        "failed_operations": 0
+      },
+      "status": "pass",
+      "generated_obligations": ["Any external review must bind the exact content-addressed subject."],
+      "generated_negatives": ["No scientific truth, usability, superiority, adoption, or release claim follows."],
+      "replay_command": "See REPRODUCE.md for the seven declared verification operations.",
+      "hashes": {},
+      "evidence_class": "computational_evidence",
+      "knowledge_status": "known_supported",
+      "denominator": {
+        "declared": true,
+        "unit": "declared verification operations",
+        "value": 7
+      }
+    },
+    {
+      "experiment_id": "PMR-EXP-002",
+      "claim_ids": ["PMR-C004"],
+      "route_id": "PMR-ROUTE-002",
+      "input_artifacts": ["docs/CASE_STUDY_SNAPSHOT_LOCK.md"],
+      "parameters": {
+        "inspection": "metadata_only",
+        "scientific_replay": false
+      },
+      "environment": {
+        "observation_date": "2026-08-31"
+      },
+      "random_seed": null,
+      "runtime": "bounded metadata refresh",
+      "output_artifacts": ["docs/CASE_STUDY_SNAPSHOT_LOCK.md"],
+      "metrics": {
+        "pinned_repositories_checked": 2,
+        "scientific_replays": 0
+      },
+      "status": "pass",
+      "generated_obligations": [],
+      "generated_negatives": ["The examples do not validate PAPP and are not independent adoption evidence."],
+      "replay_command": "not_applicable: metadata-only evidence inherited from the recorded 2026-08-31 refresh",
+      "hashes": {},
+      "evidence_class": "observation",
+      "knowledge_status": "known_supported",
+      "denominator": {
+        "declared": true,
+        "unit": "pinned public repositories",
+        "value": 2
+      }
+    }
+  ]
+}

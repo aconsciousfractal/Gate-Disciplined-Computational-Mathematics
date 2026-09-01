@@ -1,0 +1,347 @@
+{
+  "method_version": "v0.2.0",
+  "record_type": "claim_ledger",
+  "record_id": "PMR-CLAIM-LEDGER-001",
+  "lifecycle_status": "active",
+  "project_id": "papp-method-reference-publication",
+  "paper_id": "gate-disciplined-computational-mathematics",
+  "claims": [
+    {
+      "claim_id": "PMR-C001",
+      "statement_id": "PMR-S001",
+      "short_name": "method reference specification identity",
+      "statement": "The v0.2.0 manuscript specifies the declared PAPP typed spine, claim vocabulary, gates, proportional profiles, authority boundary, and release boundary.",
+      "objects": [
+        "v0.2.0 manuscript",
+        "PAPP method profile"
+      ],
+      "scope": {
+        "domain": "The exact v0.2.0 manuscript.",
+        "bounds": "Descriptive specification and experience report only.",
+        "assumptions": [
+          "The manuscript and method_profile.json are read together."
+        ],
+        "exclusions": [
+          "Empirical effectiveness, usability, adoption, novelty, and release claims."
+        ],
+        "version": "PMR-A001"
+      },
+      "claim_level": "CL0_observation",
+      "status": "active",
+      "knowledge_status": "known_supported",
+      "claim_ceiling": "CL0_observation",
+      "support_ceiling": "CL0_observation",
+      "support_refs": [
+        {
+          "record_id": "PMR-SL-001",
+          "relation": "supports",
+          "support_ceiling": "CL0_observation",
+          "scope_note": "Binds the exact candidate manuscript and its declared scope."
+        }
+      ],
+      "defeaters_or_blockers": [
+        "Any mismatch between manuscript, method profile, records, or public boundary blocks the claim."
+      ],
+      "public_language": {
+        "allowed": [
+          "The v0.2.0 is a coherent method specification and implementation candidate."
+        ],
+        "qualified": [
+          "The document is a versioned specification and experience report; external review and distribution state are not asserted by its bytes."
+        ],
+        "forbidden": [
+          "The method is proven superior, effective, adopted, or released."
+        ]
+      },
+      "review_refs": [],
+      "authority_ref": null,
+      "denominator": {
+        "declared": true,
+        "unit": "governed method-reference manuscript",
+        "value": 1
+      },
+      "source_lock_id": "PMR-SL-001",
+      "dependencies": [
+        "PMR-SL-001"
+      ],
+      "evidence": {
+        "artifact_id": "papp-artifact-paper-gate-disciplined-computational-mathematics-tex"
+      },
+      "negative_evidence": [],
+      "proof_obligations": [
+        "Any external review must bind the exact subject; any owner or distribution decision must remain a separate event."
+      ],
+      "red_team_status": "review_not_claimed_by_payload",
+      "public_claim_boundary": "Descriptive specification identity only.",
+      "what_can_be_said": "The candidate specifies the declared PAPP method components.",
+      "what_cannot_be_said": "The candidate proves that PAPP improves research outcomes.",
+      "promotion_authority": "owner_required",
+      "last_reviewed": "2026-09-01 method specification and claim boundary checked"
+    },
+    {
+      "claim_id": "PMR-C002",
+      "statement_id": "PMR-S002",
+      "short_name": "exhaustive public payload inventory",
+      "statement": "The candidate manifest enumerates every regular public payload file selected by its declared exhaustive rule and maps those files to the governed claim set.",
+      "objects": [
+        "public payload",
+        "paper package manifest",
+        "checksum set"
+      ],
+      "scope": {
+        "domain": "The exact current public working-tree candidate.",
+        "bounds": "All regular files except the two declared control files and generated build/cache exclusions.",
+        "assumptions": [
+          "The author-only identity refresh command is run with --write after all substantive edits."
+        ],
+        "exclusions": [
+          "Git metadata, ignored build auxiliaries, caches, detached external review/authority/event controls, and later mutations."
+        ],
+        "version": "PMR-A002"
+      },
+      "claim_level": "CL0_observation",
+      "status": "active",
+      "knowledge_status": "known_supported",
+      "claim_ceiling": "CL0_observation",
+      "support_ceiling": "CL0_observation",
+      "support_refs": [
+        {
+          "record_id": "PMR-SL-001",
+          "relation": "supports",
+          "support_ceiling": "CL0_observation",
+          "scope_note": "Defines the candidate identity boundary."
+        },
+        {
+          "record_id": "PMR-EXP-001",
+          "relation": "executes",
+          "support_ceiling": "CL1_computational_evidence",
+          "scope_note": "Runs the declared inventory and integrity checks."
+        }
+      ],
+      "defeaters_or_blockers": [
+        "A missing, stale, extra, unsafe, or control-file-misclassified path blocks the claim."
+      ],
+      "public_language": {
+        "allowed": [
+          "The manifest exhaustively lists the declared public payload."
+        ],
+        "qualified": [
+          "Manifest exhaustiveness is relative to the explicit payload and control-file policy."
+        ],
+        "forbidden": [
+          "A complete manifest proves the method correct."
+        ]
+      },
+      "review_refs": [],
+      "authority_ref": null,
+      "denominator": {
+        "declared": true,
+        "unit": "manifest payload files",
+        "value": 79
+      },
+      "source_lock_id": "PMR-SL-001",
+      "dependencies": [
+        "PMR-EXP-001"
+      ],
+      "evidence": {
+        "experiment_id": "PMR-EXP-001"
+      },
+      "negative_evidence": [],
+      "proof_obligations": [
+        "Any external receipt must cover payload, manifest, and checksum exactly; it cannot grant owner authority or assert a Git/distribution event."
+      ],
+      "red_team_status": "review_not_claimed_by_payload",
+      "public_claim_boundary": "Inventory and byte identity only.",
+      "what_can_be_said": "The declared candidate payload is exhaustively inventoried.",
+      "what_cannot_be_said": "Inventory completeness establishes epistemic or methodological validity.",
+      "promotion_authority": "owner_required",
+      "last_reviewed": "2026-09-01 exhaustive subject and external-state contracts checked"
+    },
+    {
+      "claim_id": "PMR-C003",
+      "statement_id": "PMR-S003",
+      "short_name": "bounded executable verification",
+      "statement": "The seven declared verification operations for the exact candidate complete successfully in the declared local environment.",
+      "objects": [
+        "reference validator",
+        "hostile tests",
+        "toy replay",
+        "manuscript build"
+      ],
+      "scope": {
+        "domain": "The exact v0.2.0 working-tree candidate and declared local environment.",
+        "bounds": "Unit tests normal and optimized, validator normal and optimized, identity refresh, toy replay, and clean manuscript build.",
+        "assumptions": [
+          "jsonschema Draft 2020-12 validation is available.",
+          "The declared TeX toolchain is installed."
+        ],
+        "exclusions": [
+          "Mathematical truth, independent replication, other runtimes, usability, effectiveness, and release authority."
+        ],
+        "version": "PMR-A003"
+      },
+      "claim_level": "CL1_computational_evidence",
+      "status": "active",
+      "knowledge_status": "known_supported",
+      "claim_ceiling": "CL1_computational_evidence",
+      "support_ceiling": "CL1_computational_evidence",
+      "support_refs": [
+        {
+          "record_id": "PMR-EXP-001",
+          "relation": "executes",
+          "support_ceiling": "CL1_computational_evidence",
+          "scope_note": "Records the exact bounded verification denominator."
+        },
+        {
+          "record_id": "PMR-CAP-001",
+          "relation": "supports",
+          "support_ceiling": "CL1_computational_evidence",
+          "scope_note": "Binds validator identity, command, diagnostics, and test evidence."
+        }
+      ],
+      "defeaters_or_blockers": [
+        "Any failed command, stale digest, optimized-mode bypass, or incomplete subject check blocks this claim."
+      ],
+      "public_language": {
+        "allowed": [
+          "The declared verification operations pass for the exact candidate."
+        ],
+        "qualified": [
+          "The result is bounded to the declared environment, commands, and subject."
+        ],
+        "forbidden": [
+          "Validator success proves scientific truth or method effectiveness."
+        ]
+      },
+      "review_refs": [],
+      "authority_ref": null,
+      "denominator": {
+        "declared": true,
+        "unit": "declared verification operations",
+        "value": 7
+      },
+      "source_lock_id": "PMR-SL-001",
+      "dependencies": [
+        "PMR-EXP-001",
+        "PMR-CAP-001"
+      ],
+      "evidence": {
+        "experiment_id": "PMR-EXP-001"
+      },
+      "negative_evidence": [],
+      "proof_obligations": [
+        "A new run is required after any substantive candidate mutation."
+      ],
+      "red_team_status": "review_not_claimed_by_payload",
+      "public_claim_boundary": "Execution of declared checks only.",
+      "what_can_be_said": "The exact declared checks pass for this candidate.",
+      "what_cannot_be_said": "The checks establish general reproducibility, truth, usability, or release readiness.",
+      "promotion_authority": "owner_required",
+      "last_reviewed": "2026-09-01 executable verification contract checked"
+    },
+    {
+      "claim_id": "PMR-C004",
+      "statement_id": "PMR-S004",
+      "short_name": "bounded illustrative snapshot metadata",
+      "statement": "The two inherited example repositories remain usable only as bounded illustrations at their exact evidence pins after the recorded metadata-only refresh of 2026-08-31.",
+      "objects": [
+        "C/F Bridge and Atlas evidence pin",
+        "24-Meet evidence pin"
+      ],
+      "scope": {
+        "domain": "Two exact public Git commit pins and their recorded metadata state.",
+        "bounds": "Visibility, reachability, MIT license, citation metadata, lifecycle markers, and annotated-tag distinction.",
+        "assumptions": [
+          "The 2026-08-31 metadata-only audit record is preserved."
+        ],
+        "exclusions": [
+          "Scientific replay, source-project reinterpretation, current-head equivalence, GitHub release status, independent validation, and adoption."
+        ],
+        "version": "PMR-A004"
+      },
+      "claim_level": "CL0_observation",
+      "status": "active",
+      "knowledge_status": "known_supported",
+      "claim_ceiling": "CL0_observation",
+      "support_ceiling": "CL0_observation",
+      "support_refs": [
+        {
+          "record_id": "PMR-SL-002",
+          "relation": "supports",
+          "support_ceiling": "CL0_observation",
+          "scope_note": "Binds the exact two pins and metadata-only scope."
+        },
+        {
+          "record_id": "PMR-EXP-002",
+          "relation": "supports",
+          "support_ceiling": "CL0_observation",
+          "scope_note": "Records the two-item metadata denominator and zero scientific replays."
+        }
+      ],
+      "defeaters_or_blockers": [
+        "A stale lock, unreachable pin, withdrawal marker, license/citation failure, or overbroad example wording blocks the claim."
+      ],
+      "public_language": {
+        "allowed": [
+          "The two pinned packages are bounded illustrations of the taxonomy."
+        ],
+        "qualified": [
+          "The later v1.0.0 and v1.0.1 GitHub Release objects are availability metadata and do not replace the earlier evidence pins."
+        ],
+        "forbidden": [
+          "The examples independently validate, adopt, or release PAPP."
+        ]
+      },
+      "review_refs": [],
+      "authority_ref": null,
+      "denominator": {
+        "declared": true,
+        "unit": "pinned public repositories",
+        "value": 2
+      },
+      "source_lock_id": "PMR-SL-002",
+      "dependencies": [
+        "PMR-EXP-002"
+      ],
+      "evidence": {
+        "experiment_id": "PMR-EXP-002"
+      },
+      "negative_evidence": [],
+      "proof_obligations": [
+        "Refresh time-sensitive snapshot metadata only when an explicit claim depends on a later observation date."
+      ],
+      "red_team_status": "review_not_claimed_by_payload",
+      "public_claim_boundary": "Illustrative metadata at two exact pins only.",
+      "what_can_be_said": "The exact pins remain bounded illustrative examples under the recorded metadata audit.",
+      "what_cannot_be_said": "The projects or their later GitHub Release objects independently validate or adopt PAPP, or replace the two earlier evidence pins.",
+      "promotion_authority": "owner_required",
+      "last_reviewed": "2026-09-01 source-lock wording retained; later release objects acknowledged without replacing the evidence pins"
+    }
+  ],
+  "nonclaims": [
+    {
+      "nonclaim_id": "PMR-NC001",
+      "statement": "The v0.2.0 payload neither grants nor records review approval, owner authority, commit, push, tag, submission, DOI, publication, or release events."
+    },
+    {
+      "nonclaim_id": "PMR-NC002",
+      "statement": "The work does not demonstrate usability, superiority, effectiveness, error reduction, maintenance reduction, or burden reduction."
+    },
+    {
+      "nonclaim_id": "PMR-NC003",
+      "statement": "Materially participating agents do not by themselves establish reviewer independence or independent replication."
+    },
+    {
+      "nonclaim_id": "PMR-NC004",
+      "statement": "Digests, schemas, tests, validator success, and a clean PDF build do not establish mathematical truth or methodological validity."
+    },
+    {
+      "nonclaim_id": "PMR-NC005",
+      "statement": "The two same-program public examples and their later GitHub Release objects are illustrations, not independent adoption or external validation of PAPP."
+    },
+    {
+      "nonclaim_id": "PMR-NC006",
+      "statement": "A measurement-integrity lesson does not support a comparative usability or superiority conclusion."
+    }
+  ]
+}

@@ -1,18 +1,66 @@
 {
-  "project_id": "finite-replay-toy",
+  "method_version": "v0.2.0",
+  "record_type": "claim_ledger",
+  "record_id": "finite-replay-toy-claim-ledger",
+  "lifecycle_status": "active",
+  "project_id": "toy-parity-project",
   "paper_id": "toy-methodology-example",
   "claims": [
     {
       "claim_id": "FRT-C001",
+      "statement_id": "finite-replay-toy-output-statement",
       "short_name": "toy replay output",
       "statement": "The toy replay emits the expected parity labels for 0, 1, 2, and 3.",
       "objects": [
         "examples/finite_replay_toy/scripts/replay.py"
       ],
-      "scope": "Finite deterministic replay only.",
+      "scope": {
+        "domain": "The four declared values 0, 1, 2, and 3.",
+        "bounds": "Exactly four output lines.",
+        "assumptions": [
+          "The declared Python runtime executes the checked-in script."
+        ],
+        "exclusions": [
+          "All values outside the declared range."
+        ],
+        "version": "finite-replay-toy-scope-v0.2"
+      },
       "claim_level": "CL2_finite_replay",
       "status": "active",
-      "source_lock_id": "toy-parity-source-lock",
+      "knowledge_status": "known_supported",
+      "claim_ceiling": "CL2_finite_replay",
+      "support_ceiling": "CL2_finite_replay",
+      "support_refs": [
+        {
+          "record_id": "FRT-E001",
+          "relation": "supports",
+          "support_ceiling": "CL2_finite_replay",
+          "scope_note": "Exactly the four-line replay."
+        }
+      ],
+      "defeaters_or_blockers": [
+        "No theorem beyond the four-value replay is supplied."
+      ],
+      "public_language": {
+        "allowed": [
+          "The replay emits the expected four-line output."
+        ],
+        "qualified": [
+          "The claim is limited to the declared finite run."
+        ],
+        "forbidden": [
+          "The replay establishes a theorem beyond the declared example."
+        ]
+      },
+      "review_refs": [
+        "toy-parity-review-receipt-001"
+      ],
+      "authority_ref": null,
+      "denominator": {
+        "declared": true,
+        "unit": "output lines",
+        "value": 4
+      },
       "dependencies": [
         "FRT-E001"
       ],
@@ -25,7 +73,14 @@
       "public_claim_boundary": "Bounded toy replay.",
       "what_can_be_said": "The replay emits the expected four-line output.",
       "what_cannot_be_said": "The replay establishes a theorem beyond the declared example.",
-      "last_reviewed": "2026-05-26"
+      "promotion_authority": "human_reviewer_required",
+      "last_reviewed": "2026-08-31"
+    }
+  ],
+  "nonclaims": [
+    {
+      "nonclaim_id": "FRT-NC001",
+      "statement": "The four-line replay does not establish a result beyond the declared finite example."
     }
   ]
 }

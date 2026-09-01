@@ -1,4 +1,8 @@
 {
+  "method_version": "v0.2.0",
+  "record_type": "source_lock",
+  "record_id": "toy-parity-source-lock",
+  "lifecycle_status": "active",
   "source_lock_id": "toy-parity-source-lock",
   "project_id": "toy-parity-project",
   "source_statement": "Check the parity labels for the finite list [0, 1, 2, 3].",
@@ -14,5 +18,35 @@
   "external_theorems_not_allowed": [
     "No theorem about all integers is imported."
   ],
-  "what_is_not_claimed": "The example does not prove a general parity theorem."
+  "what_is_not_claimed": "The example does not prove a general parity theorem.",
+  "source_lifecycle": "current",
+  "observed_at": "2026-08-31T00:00:00Z",
+  "as_of": "2026-08-31T00:00:00Z",
+  "support_credit": "allowed",
+  "citation": "Self-contained pedagogical source; no external citation.",
+  "license": "MIT",
+  "source_locator": {
+    "locator": "self-contained:toy-parity-source-statement",
+    "revision": "v0.2.0-example",
+    "digest_algorithm": "sha256",
+    "digest": "10f2c4f7a58bf3097987f321c7765be3e0b89268ec6189fe0d7c2cd6c8a78887",
+    "digest_subject": "source_statement_utf8"
+  },
+  "provenance_chain": {
+    "source_id": "toy-self-contained-source",
+    "work_id": "toy-parity-problem-intake",
+    "production_id": "toy-parity-replay-001",
+    "artifact_id": "toy-replay-script",
+    "statement_id": "toy-parity-statement",
+    "applicability_id": "toy-parity-scope-v0.2",
+    "claim_id": "TOY-C001"
+  },
+  "relations": [
+    {
+      "relation_id": "toy-source-supports-claim",
+      "relation_type": "supports",
+      "target_id": "TOY-C001",
+      "scope": "The finite list [0, 1, 2, 3] only."
+    }
+  ]
 }

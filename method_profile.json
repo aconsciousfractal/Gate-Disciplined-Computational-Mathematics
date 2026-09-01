@@ -1,0 +1,306 @@
+{
+  "profile_id": "papp-method-reference",
+  "reader_facing_name": "PAPP Method Reference",
+  "document_version": "v0.2.0",
+  "document_status": "versioned_reference",
+  "distribution_state_source": "external_git_history_or_distribution_receipt",
+  "owner_authority_source": "separate_external_owner_event",
+  "predecessor_public_baseline": {
+    "version": "v0.1.1-public-draft",
+    "commit": "8c591454ef62d06fd024c196e002b60f068b2b09",
+    "release_date": "2026-08-03"
+  },
+  "compatibility": {
+    "claim_level_identifiers_stable": true,
+    "new_properties_additive": true,
+    "legacy_instances_remain_schema_valid": true,
+    "automatic_migration": false,
+    "automatic_adoption": false
+  },
+  "authority_model": {
+    "human_owner_required_for": [
+      "claim_promotion",
+      "profile_adoption",
+      "release"
+    ],
+    "agents_may": [
+      "propose_records",
+      "run_declared_checks",
+      "report_findings",
+      "prepare_handoffs"
+    ],
+    "agents_must_not": [
+      "promote_claims",
+      "infer_independence_from_agent_count",
+      "authorize_release",
+      "widen_public_claims"
+    ]
+  },
+  "record_spine": {
+    "contract_note": "Logical entity types describe the research graph. Serialized record contracts are the eleven JSON Schemas in public_inventory.schemas. The exhaustive candidate is frozen as payload plus manifest and checksum; any final review receipt remains detached so the reviewed bytes are never rewritten after review.",
+    "required_for_v0_2_records": [
+      "method_version",
+      "record_type",
+      "record_id",
+      "lifecycle_status"
+    ],
+    "document_record_types": [
+      "problem_intake",
+      "source_lock",
+      "route_plan",
+      "experiment_ledger",
+      "claim_ledger",
+      "red_team_report",
+      "review_receipt",
+      "public_claim_boundary",
+      "paper_package_manifest",
+      "software_capability",
+      "agent_exposure"
+    ],
+    "logical_entities": {
+      "work": {
+        "representation": ["problem_intake", "route_plan"],
+        "note": "A bounded intended unit; it is not evidence."
+      },
+      "source": {
+        "representation": ["source_lock"],
+        "note": "An identified input with locator, observation time, lifecycle, and support-credit state."
+      },
+      "production": {
+        "representation": ["experiment_ledger.experiments[]", "software_capability"],
+        "note": "The act or capability that produces an artifact; production_id maps to experiment_ledger.experiments[].experiment_id when an experiment is the load-bearing production. Identity does not establish successful execution."
+      },
+      "artifact": {
+        "representation": ["experiment_ledger", "paper_package_manifest", "software_capability"],
+        "note": "A produced or captured object; identity and support are separate."
+      },
+      "statement": {
+        "representation": ["claim_ledger.claims[].statement_id"],
+        "note": "A nested logical entity governed by a claim row; no standalone public schema."
+      },
+      "applicability": {
+        "representation": ["source_lock.provenance_chain.applicability_id", "claim_ledger.claims[].scope", "claim_ledger.claims[].support_refs[].scope_note"],
+        "note": "The applies_to mapping from a statement and its support to the exact domain, bounds, assumptions, exclusions, and version of a claim."
+      },
+      "claim": {
+        "representation": ["claim_ledger.claims[]"],
+        "note": "A statement plus scope, knowledge, support, blockers, public language, review, and authority."
+      },
+      "review": {
+        "representation": ["review_receipt", "red_team_report"],
+        "note": "A scoped assessment and its exact receipt."
+      },
+      "authority": {
+        "representation": ["problem_intake.authority", "route_plan.routes[].human_reopen", "claim_ledger.claims[].authority_ref"],
+        "note": "Human governance remains distinct from review. Reviewers report on exact subjects; the owner separately decides whether to promote claims or release a version."
+      },
+      "release": {
+        "representation": ["paper_package_manifest.distribution_contract[]"],
+        "note": "The manifest records a stable distribution contract, not mutable review, authority, commit, push, tag, or publication state. Those events belong to detached review/owner records and external Git or distribution history."
+      }
+    },
+    "relation_types": [
+      "derived_from",
+      "supports",
+      "applies_to",
+      "reviews",
+      "packages",
+      "executes",
+      "supersedes"
+    ],
+    "knowledge_statuses": [
+      "known_supported",
+      "known_unsupported",
+      "unknown",
+      "not_applicable"
+    ],
+    "materialization_policy": {
+      "always_materialize": ["statement", "applicability", "claim"],
+      "materialize_when_load_bearing": ["source", "work", "production", "artifact"],
+      "absent_trigger_rule": "Declare the profile or logical node not_applicable at the profile boundary; do not manufacture empty records."
+    },
+    "typed_spine_edges": [
+      "source->work",
+      "work->production",
+      "production->artifact",
+      "artifact->statement",
+      "statement->applicability",
+      "applicability->claim"
+    ]
+  },
+  "profiles": [
+    {
+      "profile_id": "core",
+      "status": "required",
+      "feature_refs": [
+        "typed_logical_spine_and_mapping",
+        "explicit_unknown_and_claim_ceiling",
+        "exact_review_receipt",
+        "scoped_evidence_vocabulary",
+        "human_authority_separation"
+      ],
+      "trigger": "every record that declares method_version v0.2.0"
+    },
+    {
+      "profile_id": "source_provenance",
+      "status": "conditional",
+      "feature_refs": [
+        "source_lifecycle_locator_digest",
+        "source_work_production_artifact_statement_applicability_claim_custody"
+      ],
+      "trigger": "source, work, production, or artifact identity is load-bearing support"
+    },
+    {
+      "profile_id": "replay",
+      "status": "conditional",
+      "feature_refs": [
+        "bounded_replay_command_environment_and_denominator"
+      ],
+      "trigger": "a public claim relies on a computational replay"
+    },
+    {
+      "profile_id": "certificate",
+      "status": "conditional",
+      "feature_refs": [
+        "certificate_claim_checker_trusted_base_crosswalk"
+      ],
+      "trigger": "a certificate or checker is load-bearing support"
+    },
+    {
+      "profile_id": "theorem_import",
+      "status": "conditional",
+      "feature_refs": [
+        "theorem_identity_hypothesis_and_scope_mapping"
+      ],
+      "trigger": "a public claim imports an external theorem"
+    },
+    {
+      "profile_id": "formal_proof",
+      "status": "conditional",
+      "feature_refs": [
+        "proof_artifact_checker_and_trusted_base"
+      ],
+      "trigger": "a public claim relies on a machine-checked formal proof"
+    },
+    {
+      "profile_id": "negative_route",
+      "status": "conditional",
+      "feature_refs": [
+        "terminal_route_residue_and_human_reopen"
+      ],
+      "trigger": "a route is closed, blocked, retired, or eligible for human reopening"
+    },
+    {
+      "profile_id": "agent_exposure",
+      "status": "conditional",
+      "feature_refs": [
+        "five_axis_exposure_disclosure"
+      ],
+      "trigger": "an agent materially produces or reviews governed work"
+    },
+    {
+      "profile_id": "software_capability",
+      "status": "conditional",
+      "feature_class": "software_only",
+      "feature_refs": [
+        "stable_diagnostic_mapping",
+        "software_capability_identity"
+      ],
+      "trigger": "software behavior or executable capability is claimed"
+    },
+    {
+      "profile_id": "public_release",
+      "status": "conditional",
+      "feature_refs": [
+        "external_distribution_evidence_contract",
+        "public_claim_boundary_and_owner_release_decision"
+      ],
+      "trigger": "a package is proposed for a named public audience, version, tag, or archive"
+    }
+  ],
+  "nonclaims": [
+    "The method reference does not demonstrate usability, superiority, error reduction, maintenance reduction, or independent adoption.",
+    "A digest binds identity; it does not establish review quality, independence, truth, or validity.",
+    "Source lifecycle controls support credit; it does not determine whether a source statement is true.",
+    "Capability identity does not demonstrate execution or reproducibility.",
+    "Heterogeneous evidence is not converted into an authority score or automatic adoption decision.",
+    "Private cases are not public examples or public evidence.",
+    "A review receipt does not grant release authority or prove that a commit, tag, archive, or publication event occurred."
+  ],
+  "public_inventory": {
+    "schemas": [
+      "schemas/problem_intake.schema.json",
+      "schemas/source_lock.schema.json",
+      "schemas/route_plan.schema.json",
+      "schemas/experiment_ledger.schema.json",
+      "schemas/claim_ledger.schema.json",
+      "schemas/red_team_report.schema.json",
+      "schemas/review_receipt.schema.json",
+      "schemas/public_claim_boundary.schema.json",
+      "schemas/paper_package_manifest.schema.json",
+      "schemas/software_capability.schema.json",
+      "schemas/agent_exposure.schema.json"
+    ],
+    "templates": [
+      "templates/project/PROBLEM_INTAKE.md",
+      "templates/project/SOURCE_LOCK.md",
+      "templates/project/ROUTE_PLAN.md",
+      "templates/project/EXPERIMENT_LEDGER.md",
+      "templates/project/CLAIM_LEDGER.md",
+      "templates/project/RED_TEAM_REPORT.md",
+      "templates/project/REVIEW_RECEIPT.md",
+      "templates/project/AGENT_EXPOSURE.md",
+      "templates/project/PUBLIC_CLAIM_BOUNDARY.md",
+      "templates/project/README_REVIEWER.md",
+      "templates/paper_package/README.md",
+      "templates/README.md"
+    ],
+    "examples": [
+      "examples/minimal_project/problem_intake.json",
+      "examples/minimal_project/source_lock.json",
+      "examples/minimal_project/route_plan.json",
+      "examples/minimal_project/experiment_ledger.json",
+      "examples/minimal_project/claim_ledger.json",
+      "examples/minimal_project/red_team_report.json",
+      "examples/minimal_project/review_receipt.json",
+      "examples/minimal_project/public_claim_boundary.json",
+      "examples/minimal_project/paper_package_manifest.json",
+      "examples/minimal_project/software_capability.json",
+      "examples/finite_replay_toy/claim_ledger.json",
+      "examples/finite_replay_toy/experiment_ledger.json"
+    ],
+    "documents": [
+      "README.md",
+      "REPRODUCE.md",
+      "CHANGELOG.md",
+      "README_REVIEWER.md",
+      "docs/README.md",
+      "docs/RESEARCH_PROTOCOL.md",
+      "docs/CLAIM_LEVELS.md",
+      "docs/PUBLIC_LANGUAGE_GUARDRAILS.md",
+      "docs/PUBLIC_CLAIM_BOUNDARY.md",
+      "docs/RED_TEAM_STANDARD.md",
+      "docs/PAPER_PACKAGE_STANDARD.md",
+      "docs/AGENT_PROTOCOLS.md",
+      "docs/CASE_STUDIES.md",
+      "docs/CASE_STUDY_SNAPSHOT_LOCK.md",
+      "docs/EXPORT_MANIFEST.md"
+    ],
+    "tooling": [
+      "scripts/validate_methodology.py",
+      "scripts/refresh_candidate_identity.py",
+      "tests/test_validate_methodology.py"
+    ],
+    "records": [
+      "records/method_reference/problem_intake.json",
+      "records/method_reference/route_plan.json",
+      "records/method_reference/experiment_ledger.json",
+      "records/method_reference/candidate_source_lock.json",
+      "records/method_reference/case_study_source_lock.json",
+      "records/method_reference/claim_ledger.json",
+      "records/method_reference/public_claim_boundary.json",
+      "records/method_reference/software_capability.json",
+      "records/method_reference/agent_exposure.json"
+    ]
+  }
+}

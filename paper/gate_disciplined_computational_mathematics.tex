@@ -1,4 +1,5 @@
 \documentclass[11pt]{article}
+\pdfinfoomitdate=1
 \input glyphtounicode
 \pdfgentounicode=1
 \usepackage[utf8]{inputenc}
@@ -7,26 +8,44 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{positioning}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
 \usepackage{geometry}
 \usepackage{hyperref}
 \usepackage{xurl}
-\usepackage[numbers]{natbib}
+\usepackage[numbers,sort&compress]{natbib}
 \geometry{margin=1in}
-\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
-  pdftitle={Gate-Disciplined Computational Mathematics: A Provenance-First Protocol for Claim-Safe Research Artifacts},
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={PAPP Method Reference: Gate-Disciplined Computational Mathematics for Claim-Disciplined Research},
   pdfauthor={Oleksiy Babanskyy},
-  pdfkeywords={computational mathematics, reproducibility, claim governance, provenance, research artifacts, red team}}
+  pdfkeywords={computational mathematics, reproducibility, claim governance, provenance, research artifacts, agent-assisted research, red team}
+}
 \setlength{\emergencystretch}{3em}
+\setlist{nosep,leftmargin=*}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
-% Display for the protocol's normative one-liners.
+\definecolor{statusblue}{RGB}{232,241,250}
+\definecolor{statusline}{RGB}{46,91,140}
 \newcommand{\pappprinciple}[1]{%
-\begin{center}
-\fbox{\parbox{0.9\textwidth}{\centering\itshape #1}}%
-\end{center}}
-
-\title{Gate-Disciplined Computational Mathematics:\\ A Provenance-First Protocol for Claim-Safe Research Artifacts}
+  \begin{center}
+  \fcolorbox{statusline}{statusblue}{\parbox{0.90\textwidth}{\centering\itshape #1}}
+  \end{center}}
+\newcommand{\record}[1]{\textnormal{\textsc{#1}}}
+\newcommand{\field}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\level}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\methodversion}{v0.2.0}
+\title{PAPP Method Reference:\\
+Gate-Disciplined Computational Mathematics for Claim-Disciplined Research}
 \author{Oleksiy Babanskyy}
 \date{}
 
@@ -34,665 +53,1172 @@
 \maketitle
 
 \begin{abstract}
-Computational mathematics increasingly mixes symbolic derivation, finite enumeration, numerical search, certificate generation, theorem imports, and agent-assisted exploration. The main risk is not only that computations may be wrong, but that their epistemic status may drift: a bounded replay becomes described as a proof, a metadata registry becomes treated as evidence, or an agent-generated route becomes public mathematical authority. How the epistemic status of mathematical work should be labeled is an old question, debated at least since the Jaffe--Quinn exchange on theoretical mathematics; this paper proposes an operational, project-level answer. We introduce PAPP v4, a gate-disciplined protocol for provenance-first mathematical research. The protocol represents claims through a ledger of levels ranging from raw observation to computational evidence, finite replay, certified finite result, theorem import, internal theorem, and formal proof, together with non-promotional states such as proof obligations, blocked rows, bounded negatives, watch items, and metadata. It pairs this taxonomy with source locks, normalization locks, experiment ledgers, certificate manifests, proof obligations, red-team reports, reviewer kits, and public claim boundaries. We exercise the protocol through two primary first-pass case-study retrofits. The C/F Bridge and Atlas package illustrates theorem-transfer discipline, blocked rows, bounded negatives, and the distinction between metadata and proof. The 24-Meet of Lo Shu and Dürer illustrates a finite-atlas paper package with certified finite propositions, public claim boundaries, and explicit non-claims. Additional vignettes from supercongruence bridges, Sudoku and Latin-square operators, tetrahedral geometry, Coxeter-pure partitions, and Bonnet-pair numerics illustrate recurring claim-boundary patterns across heterogeneous mathematical artifacts. PAPP v4 is not an autonomous theorem prover; it is a protocol that helps keep computational and agent-assisted research claim-boundary-aware, reviewable, and reproducible.
+Computational mathematics combines proof, theorem import, symbolic derivation,
+finite enumeration, numerical search, certificate checking, software, and
+increasingly agent-assisted exploration. Reproducibility guidance explains how
+to preserve and rerun such work, while assurance and provenance standards
+explain how evidence and responsibility can be represented. A remaining
+project-level problem is to keep the meaning of each result stable as work
+moves from exploration to publication. A successful replay is not
+automatically a proof; a digest identifies bytes but does not establish their
+truth; a generated artifact does not grant its generator publication
+authority; and a negative search is not an unrestricted impossibility result.
+
+This document specifies PAPP, a gate-disciplined method profile for claim-disciplined
+computational mathematical research. Its core is a typed record spine
+connecting sources, work items, production activities, artifacts, statements,
+applicability decisions, claims, reviews, authority events, and release
+boundaries. It combines that spine with an
+explicit claim vocabulary, promotion gates, source and artifact custody,
+negative-result lifecycle states, scoped review receipts, public-language
+constraints, and capability-bound software records. Conditional profiles add
+only the controls triggered by a project's claims---for example, finite replay,
+certificate checking, theorem import, formal proof, agent-assisted work, or a
+public artifact release. The method records unknown and not-applicable states
+instead of manufacturing completeness, and it separates technical validity,
+epistemic support, human authority, and release status.
+
+PAPP is positioned as an operational specialization of established ideas in
+reproducible research, W3C PROV, RO-Crate, structured assurance cases, artifact
+review, and software supply-chain attestations. Two published-package
+snapshots illustrate its use without serving as validation studies. An
+explicit measurement-integrity rule separates reproducible execution from
+construct validity: comparative evidence requires a discriminating instrument
+and justified freshness and blinding. The result is a professional method
+reference and an executable public artifact contract, not an autonomous
+theorem prover or a claim that the method has been empirically proven
+effective.
 \end{abstract}
 
-\section{Introduction}
+\section{Status, scope, and intended use}\label{sec:status}
 
-Computational mathematics now routinely produces research objects that are not well described by a single word such as ``proof'', ``experiment'', or ``code''. A single project may combine hand proofs, exact finite enumerations, numerical searches, symbolic transformations, theorem imports, external datasets, generated certificates, negative searches, and agent-assisted exploration. In such projects, the central risk is not only that a computation might be wrong. It is also that the status of a claim may drift while the project moves from exploration to exposition.
+PAPP is a method for organizing computational mathematical research so that a
+reader can answer four different questions without conflating them:
 
-This drift is subtle. A bounded check over a finite range may become described as evidence for an unrestricted theorem. A replay command may become treated as if it were a proof. A metadata registry may become cited as a mathematical certificate. A theorem imported from the literature may become mixed with an internal proof. An agent-generated route may be promoted from useful guidance to public authority. These failures are different from ordinary bugs. They are failures of claim governance.
+\begin{enumerate}
+  \item \emph{What object was produced or consulted?}
+  \item \emph{What claim, within what scope, does that object support?}
+  \item \emph{Who had authority to approve a transition or public statement?}
+  \item \emph{Which exact state, if any, was released?}
+\end{enumerate}
 
-This paper introduces PAPP v4 as a gate-disciplined protocol for provenance-first computational research. In this paper, PAPP denotes the self-contained methodology defined here; it is a claim-governance protocol, not a runtime system. PAPP is designed for mathematical workflows in which computation and agent assistance are useful, but where the epistemic status of each object must remain visible. Its purpose is not to turn an agent into a theorem prover. Its purpose is to preserve the chain from source statement to normalization, experiment, replay, certificate, proof obligation, negative audit, red-team report, paper package, and public claim.
+The answers need not have the same status. A file can be authentic but
+irrelevant, a replay can be technically successful but epistemically too weak,
+a review can be valid but out of scope, and a complete internal package can
+remain unreleased. PAPP therefore treats technical validity, epistemic support,
+authority, and release as separate dimensions.
 
-The protocol is organized around a simple principle:
+This document is both a specification and an experience report. Sections
+\ref{sec:conformance}--\ref{sec:profiles} define the method. Sections
+\ref{sec:evolution}--\ref{sec:examples} explain design lessons and illustrative
+applications. Normative terms are limited to conformance statements. Claims
+about practical benefit are deliberately weaker: the controls are intended to
+make status and custody inspectable, but this version does not claim that they
+improve usability, reduce errors, or outperform another method.
 
-\pappprinciple{Reproducibility artifacts help others rerun the work. Claim artifacts say what the rerun is allowed to mean.}
+The public repository is an executable companion to this document. It contains
+schemas, templates, examples, a validator, a build recipe, and a
+machine-readable method profile. Passing those checks demonstrates conformance
+to the checks they actually implement. It does not establish the truth of a
+mathematical statement or full conformance to every recommendation in this
+document.
 
-This distinction is the core of PAPP v4. A command that successfully reruns a finite computation is important, but it does not by itself decide whether the result is a theorem, a certified finite result, a bounded negative, a metadata record, or an observation. A certificate can close a finite claim, but it does not automatically close the gap from a finite statement to a general theorem. An imported theorem can support a paper, but it remains an import unless the paper supplies an independent proof.
+\subsection{What PAPP is not}
 
-PAPP v4 addresses this by making claim status explicit. Each claim is assigned a level: observation, computational evidence, finite replay, certified finite result, theorem import, internal theorem, formal proof, blocked row, proof obligation, bounded negative, watch item, or metadata. Each level has a public meaning and a set of forbidden promotions. A finite replay cannot become an internal theorem because it is convincing. A certified finite result cannot become a general theorem unless the finite/general gap is closed. A blocked row is not a theorem and is not a false theorem; it is a claim whose promotion is prevented by a missing source, proof, contract, theorem import, or artifact.
+PAPP is not a proof assistant, a theorem prover, a confidence score, a project
+management framework, or a replacement for domain review. It does not infer
+independence from the number of agents or reviewers. It does not turn a hash
+into evidence of correctness. It does not require every project to produce
+every possible record. It does not authorize publication merely because a
+validator exits successfully.
 
-The protocol also treats negative and blocked work as first-class research objects. In exploratory mathematics, failed routes are often discarded or remembered only informally. PAPP records them as bounded negatives, watch items, or proof obligations. This prevents repeated rediscovery of failed routes and helps distinguish ``we did not find a witness in this declared range'' from ``no witness exists''.
+\pappprinciple{The method governs what an artifact may be used to claim; it does not manufacture the evidence needed for that claim.}
 
-Agent assistance is useful in this setting, but it increases the need for gates. PAPP agents may summarize sources, draft source locks, propose claim rows, run declared checks, prepare reviewer kits, or red-team public language. They do not approve mathematical claims. They do not promote claim levels. They do not replace human review. In PAPP v4, an agent is an artifact-producing assistant behind gates, not an authority.
+\section{Design problem and relation to prior work}\label{sec:prior}
 
-The paper develops the protocol and exercises it through two primary first-pass case-study retrofits. The C/F Bridge and Atlas package illustrates theorem-transfer discipline: paper theorems, finite replay, metadata registries, fixed-modulus certificate packets, blocked rows, and bounded negatives must remain distinct. The 24-Meet of Lo Shu and Dürer illustrates a finite-atlas paper package: a bounded theorem, certified finite propositions, replay commands, atlas refinements, public non-claims, and engine-migration metadata all coexist, but they do not have the same claim level. Additional vignettes illustrate recurring claim-boundary patterns in supercongruence branches, Sudoku and Latin-square operators, tetrahedral geometry, Coxeter-pure finite audits, and Bonnet-pair numerical/asymptotic packages.
+Reproducible computational research has long emphasized recording code,
+parameters, environments, intermediate results, and commands
+\cite{peng2011reproducible,sandve2013tenSimpleRules,wilson2014bestPractices,
+donoho2010invitation,stodden2013icerm}. FAIR and software-citation principles
+similarly treat data and software as identifiable research objects
+\cite{wilkinson2016fair,smith2016software}. Artifact-review programs distinguish
+availability, functionality, reproducibility, and replicability
+\cite{acmArtifactBadging,heroux2015rcr}. PAPP adopts these practices; its
+specialization is to attach them to explicit mathematical claim scopes.
 
-The contribution of this paper is therefore methodological. PAPP v4 is not a single algorithm, not a formal proof system, not a replacement for artifact review, and not an autonomous theorem-proving agent. It is a protocol for helping keep computational and agent-assisted mathematical research claim-boundary-aware, reviewable, and reproducible.
+Provenance standards supply much of the underlying vocabulary. W3C PROV
+separates entities, activities, and agents \cite{lebo2013provo}; RO-Crate 1.3
+packages research objects and contextual metadata \cite{rocrate13}. PAPP's
+records can be mapped to those models, but a provenance link alone is not a
+mathematical support relation. PAPP therefore records the intended support
+credit and its ceiling separately from lineage.
 
-\section{Related Work and Positioning}
+Structured assurance cases are another close neighbor. SACM 2.3 represents
+claims, evidence, argument relations, assumptions, counter-evidence, and
+defeated or cited states \cite{omgSACM23}. Work on Assurance 2.0 emphasizes
+defeaters and residual doubt \cite{bloomfield2024defeaters}. The Evidence and
+Conclusion Ontology supplies a domain-specific controlled vocabulary for
+evidence types and assertion methods while explicitly separating that
+classification from quality or confidence \cite{giglio2019eco}.
+PAPP does not claim novelty for claim--evidence graphs, assurance states, or
+provenance. It profiles those ideas for mathematical distinctions that recur
+in computational work: bounded versus general scope, replay versus
+certificate, theorem import versus internal theorem, and formal proof versus
+all lower levels.
 
-PAPP v4 sits at the intersection of reproducible computational research, research-object packaging, provenance, artifact evaluation, scientific software practice, mathematical claim-status culture, machine-assisted mathematics, AI governance, and formal proof. It does not replace any of these frameworks. Its role is narrower: PAPP specializes their concerns to claim-scoped mathematical discovery workflows.
+Supply-chain attestation provides a useful structural analogy. An in-toto
+statement binds a predicate to an identified subject, while SLSA records
+provenance for software artifacts \cite{inTotoStatementV1,slsa12}. In PAPP, a
+review receipt likewise binds a verdict to an exact subject and scope. The
+analogy ends at identity and custody: neither an attestation nor a digest proves
+a mathematical proposition.
 
-\subsection{Reproducible computational research}
+The need to label mathematical status is older than these engineering
+standards. The Jaffe--Quinn exchange concerned the labeling of speculative and
+rigorous mathematics \cite{jaffe1993theoretical,thurston1994proof}; experimental
+mathematics distinguishes compelling computation from proof
+\cite{borweinBailey2008experiment}. Computer-assisted proofs and finite
+classifications illustrate a further trust ladder, from exhaustive search to
+checkable certificates and formalization
+\cite{appelHaken1977four,lam1991search,gonthier2008formal,hales2017formal,
+heule2016pythagorean,heule2017brute,tucker2002lorenz}. PAPP turns these
+distinctions into project records and transition rules.
 
-The closest methodological neighbors are reproducible computational research and scientific software practice. The reproducibility literature emphasizes recording commands, parameters, dependencies, versions, seeds, and intermediate outputs \cite{sandve2013tenSimpleRules,wilson2014bestPractices}, describes reproducibility as a spectrum from published code to full replication \cite{peng2011reproducible}, and has a long lineage in computational science \cite{donoho2010invitation}. For computational and experimental mathematics specifically, the ICERM reproducibility report already asked journals and authors to set the default to reproducible \cite{stodden2013icerm}, and the ACM TOMS Replicated Computational Results initiative brought artifact replication into a mathematical-software journal's review pipeline \cite{heroux2015rcr}. This is the background for PAPP's replay files and experiment ledgers. PAPP adopts these lessons, but adds a separate question: after a computation reruns, what is the mathematical status of the claim it supports? This is why PAPP distinguishes finite replay from certified finite result, theorem import, and internal theorem.
+Machine-assisted research reinforces the same requirement. Systems for program
+search, geometry, formal reasoning, and scientific discovery use external
+evaluators, deductive checks, human proofs, or proof assistants
+\cite{davies2021advancing,romeraparedes2024funsearch,trinh2024alphageometry,
+hubert2025alphaproof,novikov2025alphaevolve,tao2025machine}. Large
+collaborations also track intermediate status, though implementation boundaries
+matter: for example, the Equational Theories Project formalized a generating
+set of implications in Lean while deriving the closure externally, rather than
+Lean-validating every edge of the completed graph
+\cite{etp2025equational,massot2021blueprint}. PAPP records such boundaries
+instead of collapsing them into a generic ``verified'' label.
 
-\subsection{Research objects, provenance, and artifact review}
-
-FAIR and research-object frameworks motivate the packaging side of PAPP \cite{wilkinson2016fair,rocrate12}. A paper package should be findable, reusable, and understandable by a reader who did not participate in the original exploration. Software citation principles ask that research software be treated as a citable, first-class research product \cite{smith2016software}; PAPP pursues the same goal inside a package, where hash manifests and artifact supports keep scripts, certificates, and datasets identifiable objects. RO-Crate-style packaging is a natural future target for machine-readable paper-package manifests. PAPP does not yet require every package to be RO-Crate-compliant. Instead, it records the claim-level and artifact-level information that such a package would need: source locks, experiment ledgers, certificate manifests, replay commands, hashes, and public claim boundaries.
-
-Provenance frameworks, especially the W3C PROV family, provide a vocabulary for entities, activities, and agents \cite{w3cprov2013overview,w3cprovo2013}. PAPP uses the same intuition. Source files, datasets, certificates, scripts, claim ledgers, and paper drafts are entities. Experiments, replay runs, red-team passes, and agent runs are activities. Humans and software agents are agents. The important PAPP-specific addition is that agency is not authority: a software agent may generate an artifact, but claim promotion remains gated by evidence, proof, certificate, import, and human or maintainer review.
-
-Two scholarly-communication analogs are worth naming. The nanopublication model packages a single assertion together with its provenance and publication metadata \cite{groth2010nanopub}; a PAPP claim row has the same anatomy, specialized to mathematical claim levels. Preregistration separates the declared plan from the observed outcome \cite{nosek2018preregistration}; PAPP's route and experiment plans play the same role for mathematical computation, recording routes, parameters, and expected outputs before results harden into claims.
-
-Artifact review and badging frameworks motivate public-readiness language \cite{acmArtifactBadging}. They separate whether an artifact is available, functional, reproduced, or replicated. PAPP's readiness labels are deliberately compatible with this way of thinking, but they are claim-sensitive. An available package may still contain only finite replay. A functional replay may not be a certificate. A certificate may close a finite statement without closing a general theorem. The claim ledger is what prevents these statuses from collapsing into one badge.
-
-\subsection{Claim status in mathematics}
-
-The problem PAPP addresses has a named history inside mathematics itself. The Jaffe--Quinn debate asked how speculative, partially proved, and rigorously proved mathematics should be labeled so that the community does not mistake one for another \cite{jaffe1993theoretical}, and Thurston's reply argued that mathematical progress is carried by many forms of understanding beyond formal proof \cite{thurston1994proof}. PAPP's claim ledger is an operational, project-level answer to the same labeling problem: it does not adjudicate the debate, it records which status each statement currently has. Experimental mathematics developed the epistemology of computational evidence---plausible reasoning, pattern discovery, and the explicit distinction between compelling evidence and proof \cite{borweinBailey2008experiment}; this is the territory of PAPP's observation, computational-evidence, and finite-replay levels.
-
-The computer-assisted proof canon supplies the upper levels. The Appel--Haken four-color proof raised the trust question for computations too large to hand-check \cite{appelHaken1977four}, and its formal verification decades later showed what closing that question completely looks like \cite{gonthier2008formal}. Lam's search for a projective plane of order 10 gave an unusually careful discussion of what an exhaustive computer search does and does not establish \cite{lam1991search}---precisely PAPP's distinction between a certified finite result and a theorem. The Kepler conjecture followed the same arc from contested computer-assisted proof to formal certificate \cite{hales2017formal}. Modern SAT-based results carry machine-checkable proof certificates measured in hundreds of terabytes \cite{heule2016pythagorean,heule2017brute}; a PAPP certificate manifest is the same idea at project scale: a checker, a scope, and hashes that pin what was verified. Validated numerics shows that even continuous problems can produce certificates, as in Tucker's rigorous ODE computation for Smale's 14th problem \cite{tucker2002lorenz}; this grounds the interval-certification option in PAPP's certified-finite-result level.
-
-\subsection{Machine-assisted and collaborative mathematics}
-
-Large collaborative and machine-assisted projects already track claim states in practice. Polymath-style collaboration made intermediate mathematical states public and searchable \cite{gowers2009massively}. The Equational Theories Project determined a complete implication graph over twenty-two million edges by combining human and automated proofs, every edge carrying an explicit, Lean-validated status \cite{etp2025equational}; its blueprint-driven task states, supported by dedicated tooling that links informal statements to their formalization status \cite{massot2021blueprint}, are the closest large-scale cousin of a PAPP claim ledger. On the discovery side, recent systems are explicit about verification gates: candidate constructions from a language model are accepted only through an external evaluator \cite{romeraparedes2024funsearch}, evaluator-gated evolutionary search extends to broader scientific and algorithmic discovery \cite{novikov2025alphaevolve}, synthetic geometry proofs are checked deductively \cite{trinh2024alphageometry}, guided intuition is followed by human proof \cite{davies2021advancing}, and olympiad-level formal reasoning accepts only machine-verified proofs \cite{hubert2025alphaproof}. Tao surveys this landscape and its workflow implications \cite{tao2025machine}. PAPP takes the same lesson at the protocol level: agent-generated material enters the record only through declared gates, and verification status is what the ledger tracks.
-
-Closest in design space are recent proposals that track epistemic status in AI-assisted work: epistemic layers with temporal validity for engineering decisions \cite{gilda2026epistemic}, research-object provenance as governance for generative AI in science \cite{binkyte2026inspectable}, and integration-level taxonomies for agent-assisted mathematical research \cite{zimmer2026agentic}. PAPP differs in three ways: its levels are mathematical (they encode the finite/general gap, theorem import, and certified finite results, not generic confidence), its promotions are gated by named artifacts rather than by confidence aggregation, and its endpoint is a public claim boundary that constrains published language.
-
-\subsection{AI governance and agent red teaming}
-
-AI governance and red-team work provide the language for agentic risk. In PAPP the main risk is not only generic model failure. It is mathematical publication drift: a source document can be treated as instruction, a generated summary can broaden a claim, or an agent can write public language that is stronger than the claim boundary. NIST-style lifecycle risk framing, OWASP's concerns about prompt injection and excessive agency, MITRE's adversarial taxonomy, and system-specific AI red-team practice all support the PAPP rule that agents produce structured artifacts behind gates \cite{nistAIRMF,nistAI6001,owaspLLMTop10,mitreATLAS,microsoftRedTeam100}. They do not approve claims. Indirect prompt injection through retrieved documents is a demonstrated attack class \cite{greshake2023injection}, which is why PAPP treats all source text as data rather than instruction.
-
-\subsection{Tool-using agents}
-
-Tool-using agent work explains why agents can be useful in research workflows: models can interleave reasoning and action, call tools, inspect outputs, and propose next steps \cite{yao2023react,schick2023toolformer}, and agent benchmarks measure how reliably they do so \cite{liu2023agentbench}. PAPP uses that capability conservatively. Tool use is not a governance protocol. For mathematical research, the action loop must be wrapped by input schemas, output schemas, declared write paths, replay logs, and public claim boundaries.
-
-\subsection{Formal proof as the upper gate}
-
-Finally, formal proof assistants provide the strongest upper gate in the PAPP claim taxonomy \cite{leanCommunity,mathlib2020}, with the four-color and Kepler formalizations as flagship demonstrations \cite{gonthier2008formal,hales2017formal}. A machine-checked proof can be recorded as \texttt{CL6\_\allowbreak{}formal\_\allowbreak{}proof}. But PAPP is not a formal-proof-only methodology. Many valuable mathematical artifacts sit below that level: theorem imports, internal paper proofs, certified finite results, deterministic finite replays, bounded negatives, and blocked proof obligations. PAPP's contribution is to keep these levels visible while the project moves from exploration to publication.
-
-\subsection{Positioning}
-
-Thus PAPP's niche is not reproducibility alone, provenance alone, artifact review alone, or AI governance alone. It is the combination of these ideas into a claim-governed mathematical research protocol. The central question is always the same:
-
-\pappprinciple{What exactly may this artifact be used to claim?}
-
-Table~\ref{tab:delta} summarizes the distinction.
+Table~\ref{tab:positioning} states the intended relationship precisely.
 
 \begin{table}[htbp]
-\footnotesize
+\small
 \centering
-\caption{Related-work delta table.}\label{tab:delta}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{PAPP as a profile of established mechanisms, not a claim of wholesale novelty.}\label{tab:positioning}
+\begin{tabularx}{\textwidth}{@{}P{0.22\textwidth}P{0.31\textwidth}Y@{}}
 \toprule
-Existing framework & What it gives & What PAPP adds \\
+Neighbor & Mechanism reused or aligned & PAPP specialization \\
 \midrule
-reproducible research & commands, parameters, seeds, dependencies & claim-level meaning of replay \\
-PROV & entity/activity/agent vocabulary & promotion gates and public wording \\
-artifact badging & availability, functionality, reproduction, replication & claim-sensitive badge boundary \\
-mathematical claim-status culture & trust and status debates; certificate exemplars & operational per-claim ledger and gates \\
-machine-assisted mathematics & verification-gated discovery; collaborative claim states & project-level governance across informal levels \\
-AI red team & agent and model risk categories & theorem/replay/metadata drift checks \\
-formal proof & machine-checked upper gate & intermediate non-CL6 claim governance \\
+Reproducible research & commands, environments, seeds, preserved outputs & binds replay to a declared mathematical scope and claim ceiling \\
+PROV / RO-Crate & entities, activities, agents, packaged metadata & separates lineage from support credit and truth \\
+SACM / assurance cases & claims, evidence, argument, defeaters, residual doubt & finite/general, import/internal, and replay/certificate distinctions \\
+Artifact review & availability, functionality, reproduction, replication & scoped review receipt plus public-language boundary \\
+in-toto / SLSA & subject identity, predicate, provenance, attestation & review and capability records without treating custody as proof \\
+Proof assistants & machine-checked derivations and explicit trusted bases & one claim level and profile; not a universal requirement \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{The PAPP v4 Research Protocol}
+The defensible contribution is therefore an operational profile: a coherent
+combination of provenance, custody, claim states, fail-closed transitions, and
+public-language constraints, specialized to computational mathematical work.
 
-PAPP v4 organizes a research project as a sequence of artifact-producing stages. The sequence is intentionally conservative. It does not assume that an interesting pattern will become a theorem, or that a replayable computation is already a certificate, or that a paper-ready claim is public-safe. Each stage answers a different question.
+\section{Conformance model}\label{sec:conformance}
 
-We use a few lightweight definitions. A claim record is a ledger entry with a statement, scope, level, status, dependencies, evidence, and public boundary. An artifact support is the concrete file, command, checker, proof section, source lock, or manifest that gives a claim its status. A promotion gate is the review point at which a claim may move from one level to another only because a required artifact exists. A public claim boundary is the table of what may be said publicly, what may be discussed internally, and what must not be said. A V4 retrofit package is a paper or project package whose central claims have source locks, claim rows, artifact support, red-team status, and public language boundaries.
+The key words \textbf{MUST}, \textbf{MUST NOT}, \textbf{SHOULD}, and
+\textbf{MAY} indicate conformance requirements in the sense of RFC~2119
+\cite{rfc2119}. They do not strengthen the underlying mathematical evidence.
 
-A package is minimally PAPP-v4-retrofitted when it contains a claim ledger, source or scope lock, artifact support map, replay or certificate status, red-team report, public claim boundary, and explicit non-claims. Stronger packages may add formal proofs, release manifests, RO-Crate metadata, or engine contracts, but those are not required for the minimum retrofit claim.
+\subsection{Core and conditional profiles}
+
+A conforming PAPP project implements the core semantics and activates only the
+profiles triggered by its intended claims. The core defines the complete
+logical spine, but it does not require empty serialized records for entities
+that are immaterial to the claim. It requires:
+
+\begin{itemize}
+  \item stable identities for governed records;
+  \item a claim ledger with statement, scope, level, knowledge status, support,
+        exclusions, and public-language ceiling;
+  \item an explicit mapping from sources through work and production to
+        artifacts, statements, applicability decisions, and claims: statement,
+        applicability, and claim are materialized, while
+        every load-bearing source, work, production, or artifact node is also
+        materialized with exact locators and digests where byte identity
+        matters;
+  \item explicit review subject and human authority for promotion or release;
+  \item a public boundary that lists allowed, qualified, and forbidden wording;
+  \item honest use of \field{unknown} and \field{not_applicable}; and
+  \item a versioned release boundary when any package is circulated.
+\end{itemize}
+
+When no optional node or profile is triggered, the project records an explicit
+not-applicable decision instead of manufacturing a blank record. Profiles are
+claim-triggered. A project claiming a deterministic finite replay activates the
+replay profile. A project claiming a certified finite result also activates the
+certificate profile. A theorem imported from the literature activates the
+theorem-import profile. Agent-generated work activates the agent/exposure
+profile. A public artifact activates the release profile. A purely deductive
+paper with no software does not need a fabricated runtime record.
+
+\subsection{Conformance statements}
+
+A conformance statement MUST identify:
+
+\begin{enumerate}
+  \item the PAPP version or profile digest;
+  \item the project or package identity and exact revision;
+  \item the activated profiles and their triggers;
+  \item the implemented machine checks;
+  \item declared deviations, unknowns, and not-applicable controls; and
+  \item the person or role authorizing the statement.
+\end{enumerate}
+
+The statement MUST NOT say ``PAPP compliant'' without this scope. Schema
+validity, validator success, reviewer approval, and mathematical validity are
+separate predicates. A tool SHOULD report them separately.
+
+\section{The typed record spine}\label{sec:spine}
+
+PAPP represents the research state as typed records rather than as one flat
+checklist. Figure~\ref{fig:spine} shows the minimum chain. Dashed arrows are
+governance relations; solid arrows are lineage or support relations.
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
-  font=\footnotesize,
-  stage/.style={draw, rounded corners=2pt, fill=black!6, align=center,
-    minimum height=2.6em, inner sep=4pt},
-  flow/.style={->, semithick},
-  node distance=0.55cm and 0.35cm
+  node distance=7mm and 8mm,
+  box/.style={draw,rounded corners,fill=statusblue,minimum width=22mm,minimum height=8mm,align=center,font=\small},
+  flow/.style={-{Latex[length=2mm]},thick},
+  govern/.style={-{Latex[length=2mm]},dashed,thick,statusline}
 ]
-\node[stage] (intake) {Problem\\Intake};
-\node[stage, right=of intake] (source) {Source\\Lock};
-\node[stage, right=of source] (norm) {Normalization\\Lock};
-\node[stage, right=of norm] (lit) {Literature\\Map};
-\node[stage, right=of lit] (plan) {Route /\\Experiment Plan};
-\node[stage, below=of intake.south west, anchor=north west] (cand) {Candidate\\Generation};
-\node[stage, right=of cand] (replay) {Finite Replay /\\Certificate Build};
-\node[stage, right=of replay] (oblig) {Proof Obligations /\\Negative Audit};
-\node[stage, right=of oblig] (red) {Red\\Team};
-\node[stage, below=of cand.south west, anchor=north west] (promo) {Claim\\Promotion};
-\node[stage, right=of promo] (paper) {Paper Package /\\Engine Migration};
-\node[stage, right=of paper] (bound) {Public Claim\\Boundary};
-\node[stage, right=of bound] (release) {Release /\\Archive};
-\draw[flow] (intake) -- (source);
-\draw[flow] (source) -- (norm);
-\draw[flow] (norm) -- (lit);
-\draw[flow] (lit) -- (plan);
-\draw[flow] (cand) -- (replay);
-\draw[flow] (replay) -- (oblig);
-\draw[flow] (oblig) -- (red);
-\draw[flow] (promo) -- (paper);
-\draw[flow] (paper) -- (bound);
-\draw[flow] (bound) -- (release);
-\draw[flow] (plan.south) -- ++(0,-0.28) -| (cand.north);
-\draw[flow] (red.south) -- ++(0,-0.28) -| (promo.north);
+\node[box] (source) {Source};
+\node[box,right=of source] (work) {Work item};
+\node[box,right=of work] (production) {Production};
+\node[box,right=of production] (artifact) {Artifact};
+\node[box,below=of artifact] (statement) {Statement};
+\node[box,left=of statement] (applicability) {Applicability};
+\node[box,left=of applicability] (claim) {Claim};
+\node[box,below=of applicability] (review) {Review};
+\node[box,left=of review] (authority) {Authority};
+\node[box,right=of review] (release) {Release boundary};
+\draw[flow] (source) -- (work);
+\draw[flow] (work) -- (production);
+\draw[flow] (production) -- (artifact);
+\draw[flow] (artifact) -- (statement);
+\draw[flow] (statement) -- (applicability);
+\draw[flow] (applicability) -- (claim);
+\draw[govern] (review) -- (claim);
+\draw[govern] (authority) -- (review);
+\draw[govern] (authority.south) -- ++(0,-5mm) -| (release.south);
+\draw[govern] (claim) -- (release);
 \end{tikzpicture}
-\caption{PAPP v4 protocol pipeline from problem intake to release/archive.}
-\label{fig:pipeline}
+\caption{Minimum typed spine. Production records the activity that creates or
+captures an artifact; applicability records whether a statement may support a
+claim in its exact scope. Implementations may add experiments, certificates,
+obligations, agents, or software capabilities without merging the core types.}
+\label{fig:spine}
 \end{figure}
 
-The standard V4 sequence, shown in Figure~\ref{fig:pipeline}, is:
+\subsection{Record types}
 
-\begin{verbatim}
-0. Problem Intake
-1. Source Lock
-2. Normalization Lock
-3. Literature Map
-4. Route Plan
-5. Experiment Plan
-6. Candidate Generation
-7. Finite Replay / Exact Replay
-8. Certificate Build
-9. Proof Obligation Extraction
-10. Negative Audit
-11. Red Team
-12. Claim Promotion
-13. Paper Package
-14. Engine Migration
-15. Public Claim Boundary
-16. Release / Archive
-\end{verbatim}
+\begin{description}[style=nextline,font=\normalfont]
+  \item[\record{Source}.] An external or internal object consulted for facts,
+    definitions, theorem statements, data, code, or context. It carries exact
+    identity, locator, retrieval state, license/citation metadata when known,
+    and lifecycle status.
+  \item[\record{Work item}.] A bounded unit of intended work: question, route,
+    acceptance condition, owner, and state. It records purpose, not evidence.
+  \item[\record{Production}.] The execution, derivation, capture, conversion,
+    or authoring activity that consumes identified inputs and creates an
+    artifact. It records environment and agency when material.
+  \item[\record{Artifact}.] A produced or captured object such as code, data,
+    transcript, certificate, proof file, build, or report. A digest identifies
+    its bytes; a capability or support relation says what it can do.
+  \item[\record{Statement}.] The exact proposition or descriptive sentence
+    under governance. It MUST be sufficiently precise to assign a scope.
+  \item[\record{Applicability}.] A typed assessment that the cited source,
+    artifact, theorem, replay, or certificate applies to the statement and
+    scope at a declared support ceiling. Lineage without this assessment does
+    not receive support credit.
+  \item[\record{Claim}.] A statement plus scope, claim level, knowledge status,
+    support relations, exclusions, blockers, and public-language ceiling.
+  \item[\record{Review}.] A scoped assessment of exact subjects, methods, and
+    exclusions. A review is evidence about what was checked, not universal
+    approval.
+  \item[\record{Authority}.] A human authorization for a transition, mutation,
+    waiver, release, or reopening. Tools and agents may record the event but do
+    not originate authority unless the project explicitly delegates a bounded
+    mechanical role.
+  \item[\record{Release boundary}.] The exact set of artifacts and claims that
+    may cross from internal work to a named audience, version, tag, or archive.
+\end{description}
 
-The rule is:
+\subsection{Identity is not validity}
 
-\pappprinciple{If a stage produces no artifact, it is not a PAPP stage.}
+Every governed record SHOULD have a stable identifier, version or revision,
+and content digest when bytes exist. References MUST resolve to the intended
+record or be marked unresolved. These rules establish identity and custody.
+They do not establish truth, adequacy, or relevance. The support relation is a
+separate typed edge with its own scope and ceiling.
 
-This rule is deliberately plain. It prevents the protocol from becoming a loose checklist of intentions. If the project has a source lock, there must be a source-lock artifact. If it has a replay, there must be a command and expected output. If it has a certificate, there must be a manifest or checker that states the finite scope of the certificate. If it has a public claim, the claim must pass through a public boundary.
+\pappprinciple{A digest answers ``which bytes?''; a claim record answers ``what may those bytes support?''}
 
-The first gates fix scope. Problem intake records the target, novelty hypothesis, expected routes, overclaim risks, and stop conditions. Source and normalization locks then record the source statement, notation, parameter ranges, excluded cases, signs, scales, branches, gauges, and other conventions. The literature map separates contextual sources from theorem imports, so an external theorem remains an imported dependency under its hypotheses rather than becoming an internal PAPP theorem.
+\section{Claim model: level, scope, knowledge, and ceiling}\label{sec:claims}
 
-The middle gates govern exploration. Route and experiment plans record candidate routes, tests, parameters, seeds where relevant, expected outputs, and failure modes. Candidate generation may be messy: it can include symbolic manipulation, enumeration, search, numerical probing, or agent-assisted route generation. PAPP only requires that the transition out of exploration be logged. A computation becomes evidence only when its scope and artifact support are declared.
-
-The evidence gates separate replay, certificate, proof obligation, and negative audit. Finite replay records a bounded computation with a command and expected output; exact replay uses exact arithmetic or exact finite enumeration. A certificate adds a finite checker and manifest. A proof obligation names the missing lemma or bridge. A negative audit records a failed route under declared bounds. None of these stages automatically promotes a claim beyond its support.
-
-The publication gates check language and responsibility. Red team checks source mismatch, notation drift, normalization error, theorem import abuse, finite replay overclaim, numerical precision overclaim, missing exceptions, unreproducible artifacts, code/paper mismatch, public claim mismatch, agent excessive agency, and prompt/source injection. Claim promotion is allowed only when the target-level artifact exists; agents may propose promotions but cannot approve them.
-
-The final gates package and bound the public result. A paper package gives the reviewer a claim ledger, source lock, reproduce file, certificates, negative audit, red-team report, public boundary, and reviewer guide. Engine migration, when it happens, moves project-local code into reusable contracts, tests, and registry entries; it is not required for a strong paper. Release and archive record the circulated state: commit, version, artifacts, replay commands, certificates, and known limitations.
-
-\section{Claim Levels and Promotion Gates}
-
-The central object of PAPP v4 is the claim ledger. The ledger exists because mathematical research artifacts have different epistemic statuses. Without a ledger, the project must rely on prose discipline alone. With a ledger, every public statement can be checked against an explicit claim level. Table~\ref{tab:levels} lists the levels, their public-safe wording, and the upgrade each one forbids.
+The claim ledger is the semantic center of the method. A minimally complete row
+contains the fields in Table~\ref{tab:claim-fields}.
 
 \begin{table}[htbp]
-\footnotesize
+\small
 \centering
-\caption{Claim levels and public-safe wording.}\label{tab:levels}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{Minimum claim-record fields.}\label{tab:claim-fields}
+\begin{tabularx}{\textwidth}{@{}P{0.24\textwidth}Y@{}}
 \toprule
-Level & Safe wording & Forbidden upgrade \\
+Field & Meaning \\
 \midrule
-CL0 observation & raw observation & public theorem \\
-CL1 computational evidence & bounded evidence & proof \\
-CL2 finite replay & replayed under declared scope & general theorem \\
-CL3 certified finite result & certified finite statement & unbounded theorem \\
-CL4 theorem import & external theorem under hypotheses & PAPP-proved theorem \\
-CL5 internal theorem & proved in its paper/package & formal proof by default \\
-CL6 formal proof & machine-checked proof & claiming formalization without proof artifact \\
-CLB blocked & blocked/open/deferred & resolved result \\
-CLO proof obligation & missing lemma/bridge & closed proof \\
-CLN bounded negative & no hit in declared range & impossibility theorem \\
-CLW watch & watch item & promoted result \\
-CLM metadata & normalization / registry / manifest & proof artifact \\
+\field{claim_id}, \field{statement_id}, \field{statement} & stable identities and the exact governed text \\
+\field{scope} & domain, bounds, assumptions, exclusions, quantifiers, and version \\
+\field{denominator} & declared unit and population or count to which the statement applies \\
+\field{claim_level} & strongest kind of support currently justified \\
+\field{claim_ceiling} & maximum claim level the current governance decision permits \\
+\field{knowledge_status} & \field{known_supported}, \field{known_unsupported}, \field{unknown}, or \field{not_applicable}; separate from level \\
+\field{support_refs} & typed references to proof, replay, certificate, import, data, or review \\
+\field{support_ceiling} & maximum inference licensed by the cited support \\
+\field{defeaters_or_blockers} & unresolved counter-evidence, missing dependencies, or obligations \\
+\field{public_language} & allowed, qualified, and forbidden formulations \\
+\field{review_and_authority} & exact receipt and authorization needed for the current state or next promotion \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The minimal rows in Table~\ref{tab:minimal} make the distinction concrete.
+The two ceilings are independent controls. The support ceiling states what the
+referenced evidence can license; the claim ceiling states what the current
+governance and publication boundary permit. For a positive level, the recorded
+claim level MUST be no stronger than either ceiling, but the two ceilings need
+not equal or order each other. Negative and administrative levels use their
+own state invariants rather than this positive-level ordering.
+
+\clearpage
+\subsection{Positive levels}
+
+PAPP retains stable identifiers for the positive ladder:
 
 \begin{table}[htbp]
-\footnotesize
+\small
 \centering
-\caption{Minimal claim-governance examples.}\label{tab:minimal}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{Positive claim levels and their ceilings.}\label{tab:positive-levels}
+\begin{tabularx}{\textwidth}{@{}P{0.17\textwidth}P{0.28\textwidth}Y@{}}
 \toprule
-Claim pattern & Level & Safe wording & Forbidden upgrade \\
+Level & Meaning & Public ceiling and forbidden promotion \\
 \midrule
-finite replay & CL2\_\allowbreak{}finite\_\allowbreak{}replay & replayed under declared scope & proves the theorem \\
-theorem-transfer registry & CLM\_\allowbreak{}metadata & metadata index for dependencies and rows & proof artifact \\
-bounded no-hit search & CLN\_\allowbreak{}bounded\_\allowbreak{}negative & no hit in the declared range by this method & impossibility theorem \\
+\level{CL0} observation & captured output or qualitative observation & ``was observed under the recorded conditions''; not evidence beyond them \\
+\level{CL1} computational evidence & computed pattern, numerical indication, or search evidence & ``supports'' or ``suggests'' within declared conditions; not a replay or theorem \\
+\level{CL2} finite replay & deterministic rerun over an explicit finite scope & ``reproduces the stated finite computation''; not a certificate or unrestricted theorem \\
+\level{CL3} certified finite result & finite statement checked by a declared checker/certificate contract & ``certifies the declared finite proposition, relative to the trusted base''; not a general theorem unless scope itself is the theorem \\
+\level{CL4} theorem import & theorem used from a pinned external source & ``follows from the cited theorem under mapped hypotheses''; not an internal proof \\
+\level{CL5} internal theorem & mathematical proof supplied and reviewed in the current work & ``proved here'' within exact hypotheses; not machine-checked unless separately recorded \\
+\level{CL6} formal proof & proof checked by a named proof assistant/kernel and pinned environment & ``machine-checked relative to the stated trusted base''; not automatically independent or free of specification error \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-A claim level is not a truth oracle. It records the strongest support status asserted by the package under its current artifacts, and it remains subject to ordinary mathematical review.
+The identifiers are not confidence scores. They encode kinds of warrant, and
+they are not always totally ordered in practical strength. A theorem import
+may establish a broad result while a certified finite result establishes a
+narrow one; neither should be converted to a scalar and averaged.
 
-PAPP v4 uses the following levels. \texttt{CL0\_\allowbreak{}observation} is a raw pattern, plot, notebook output, first impression, or unreviewed agent suggestion. It is useful during exploration, but it is not a public mathematical result. \texttt{CL1\_\allowbreak{}computational\_\allowbreak{}evidence} is an experiment or sweep with recorded parameters, but without a full replay or certificate. It can support route selection and proof-obligation discovery. \texttt{CL2\_\allowbreak{}finite\_\allowbreak{}replay} is a bounded computation with a replay command and expected output. It improves on evidence by making the computation rerunnable, but it does not by itself decide theorem status.
+\subsection{Non-promotional states}
 
-\texttt{CL3\_\allowbreak{}certified\_\allowbreak{}finite\_\allowbreak{}result} is a finite statement backed by an explicit finite checker, such as exact enumeration, exact arithmetic, interval certification, or another verifier. Hash manifests support artifact identity and integrity; they certify a mathematical statement only when paired with a finite-scope checker. \texttt{CL4\_\allowbreak{}theorem\_\allowbreak{}import} is an external theorem used by reference. It remains an import unless the project supplies its own proof. \texttt{CL5\_\allowbreak{}internal\_\allowbreak{}theorem} is proved inside the paper or project. It may use theorem imports, certified finite results, or replayed computations, but the proof text must state how those dependencies close the claim. \texttt{CL6\_\allowbreak{}formal\_\allowbreak{}proof} is a machine-checked proof in a proof assistant or comparable formal system. It is the strongest proof level, but not a default requirement.
+Research also produces states that should not be forced onto the positive
+ladder:
 
-The remaining levels prevent incomplete or non-proof material from being misread. \texttt{CLB\_\allowbreak{}blocked} is a claim that cannot be promoted because a source lock, proof, contract, theorem import, or artifact is missing. It is not a result and not necessarily false. \texttt{CLO\_\allowbreak{}obligation} is a precise missing lemma, bridge, or proof step. \texttt{CLN\_\allowbreak{}bounded\_\allowbreak{}negative} records a failed route under declared range, method, and scope. \texttt{CLW\_\allowbreak{}watch} is interesting but not promotable. \texttt{CLM\_\allowbreak{}metadata} includes labels, normalizations, source tags, manifests, registry rows, automaton states, and package structure. Metadata can be public and useful, but it is not proof.
+\begin{description}[style=nextline]
+  \item[\level{CLB} blocked.] Promotion cannot proceed because a named input,
+    proof, contract, source, review, or authority event is missing or invalid.
+  \item[\level{CLO} proof obligation.] Here the final character is the letter
+    O. A precise proposition remains to be proved or imported; it is work debt,
+    not partial proof credit.
+  \item[\level{CLN} bounded negative.] A witness or route was not found within
+    a declared finite domain, budget, model, or strategy. The bound is part of
+    the claim.
+  \item[\level{CLW} watch.] A live issue, possible defeater, lifecycle change,
+    or future check is being monitored. It carries no positive support.
+  \item[\level{CLM} metadata.] Identity, descriptive, citation, or custody
+    information. Metadata may locate evidence but is not itself mathematical
+    evidence.
+\end{description}
 
-The basic promotion gates are given in Table~\ref{tab:promotion}.
+An implementation MAY use longer machine labels, but it MUST preserve these
+semantics. Unknown is not another claim level. A project may know that a claim
+is blocked; conversely, it may have a high-level proof artifact whose current
+review or source lifecycle is unknown. \field{knowledge_status} and
+\field{claim_level} therefore remain independent fields.
+
+\subsection{Scope and denominators}
+
+Every quantitative or finite claim MUST state its denominator. ``All tests
+passed'' is incomplete unless the test inventory, configuration, exclusions,
+and count are fixed. ``No counterexample was found'' is incomplete unless the
+search space and stopping rule are fixed. ``Reviewed'' is incomplete unless the
+subject set and exclusions are fixed. When the denominator cannot be
+reconstructed, the status is \field{unknown}, not a guessed percentage.
+
+\section{Workflow and promotion gates}\label{sec:gates}
+
+PAPP uses gates to require evidence before a state transition. It does not
+require a universal project phase hierarchy. A small project may implement the
+sequence as a single ledger; a large project may distribute it across records
+and automation. The logical transitions remain:
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=8mm,
+  box/.style={draw,rounded corners,minimum width=25mm,minimum height=8mm,align=center,font=\small},
+  flow/.style={-{Latex[length=2mm]},thick}
+]
+\node[box] (declare) {Declare\\scope and route};
+\node[box,right=of declare] (produce) {Produce or\\capture artifacts};
+\node[box,right=of produce] (classify) {Classify support\\and claim};
+\node[box,right=of classify] (review) {Review exact\\subject};
+\node[box,right=of review] (release) {Authorize\\boundary};
+\draw[flow] (declare) -- (produce);
+\draw[flow] (produce) -- (classify);
+\draw[flow] (classify) -- (review);
+\draw[flow] (review) -- (release);
+\end{tikzpicture}
+\end{center}
+
+Each transition has four parts:
+
+\begin{enumerate}
+  \item an entry condition identifying the current exact state;
+  \item required evidence or authority;
+  \item an output record identifying what changed; and
+  \item a stop condition that leaves the prior status intact on failure.
+\end{enumerate}
+
+A gate MUST fail closed: an absent, malformed, stale, or semantically
+inapplicable record cannot be treated as a pass. Failure does not mean that the
+underlying mathematical statement is false. It means only that the requested
+transition is not justified by the available record.
+
+\subsection{Promotion contract}
+
+A claim may be promoted only when all of the following hold:
+
+\begin{itemize}
+  \item the target statement and scope are exact;
+  \item the supporting artifact is identified and applicable to that scope;
+  \item its capability and trusted base meet the target level;
+  \item blockers, defeaters, and exclusions are resolved or disclosed;
+  \item the required scoped review is valid; and
+  \item an authorized human approves the transition when policy requires it.
+\end{itemize}
+
+The promotion record MUST name both the previous and next state. Silent
+promotion through prose edits is non-conforming.
+
+\section{Sources, artifacts, and custody}\label{sec:provenance}
+
+Source and artifact records form a chain, but their lifecycles differ. A source
+can be current, superseded, withdrawn, unreachable, or of unknown status. An
+internal artifact can be generated, captured, verified, superseded,
+quarantined, or released. The chain SHOULD record:
+
+\begin{enumerate}
+  \item source identity, exact locator or revision, retrieval time, and role;
+  \item normalization or extraction decisions, including omissions;
+  \item work and production identity, inputs, environment, and parameters;
+  \item artifact identity, media type, size, digest, and producing activity;
+  \item statement identity and exact formulation;
+  \item applicability of the source or artifact to that statement and scope,
+        including the asserted support ceiling; and
+  \item claim identity, scope, ceiling, and current lifecycle.
+\end{enumerate}
+
+If a source becomes unreachable or non-current, the project MUST NOT silently
+erase the historical citation. It updates the lifecycle and reassesses only the
+support credits that depend on current availability or status. A withdrawn
+source is not automatically mathematically false; an unreachable source is not
+automatically invalid. Conversely, a current URL is not evidence that its
+content supports a claim. Lifecycle and epistemic judgment remain distinct.
+
+\subsection{Custody checks}
+
+For byte-bearing artifacts, a custody record SHOULD include a cryptographic
+digest and should bind it to a named algorithm. A manifest MUST state whether
+it is exhaustive or selective. A checksum set MUST have a defined relation to
+the manifest; otherwise two individually valid inventories can disagree about
+the package. Generated files SHOULD be reproducible in a clean or temporary
+build directory so that stale auxiliary files do not create a false pass.
+
+This repository applies that rule to the present candidate without a
+self-hashing loop. Let \(P\) be every regular public payload file except the
+manifest \(M\), the checksum file \(S\), and declared generated auxiliaries.
+The manifest enumerates and hashes exactly \(P\); \(S\) hashes
+\(P\cup\{M\}\) and excludes its own bytes; a detached review receipt, if later
+issued, must bind exactly \(P\cup\{M,S\}\). Thus the reviewer can identify the
+whole candidate while neither control file claims a stable digest of itself.
+The deterministic identity-refresh command materializes these sets and the
+validator recomputes their equality from the public tree.
+
+The same candidate also materializes a non-empty claim ledger, a public claim
+boundary, source locks, production and route records, an agent-exposure
+record, and a software-capability record. The active core, source-provenance,
+agent-exposure, software-capability, and public-release profiles cite those
+records directly; profiles without a machine-observed trigger remain
+\texttt{not\_applicable}. Passing these structural and execution checks supports
+only the bounded claims recorded for this exact working tree. It does not
+establish reviewer independence, methodological effectiveness, scientific
+truth, or release authority.
+
+Private absolute paths, usernames, credentials, internal hostnames, and
+unredacted participant identifiers MUST NOT cross a public boundary. A public
+validator SHOULD recognize both POSIX and Windows path forms. Redaction must
+preserve the semantic identity needed for review without publishing private
+operational data.
+
+\section{Evidence, replay, certificates, and trusted bases}\label{sec:evidence}
+
+PAPP separates four questions that are often compressed into ``the code
+works'':
+
+\begin{enumerate}
+  \item Can the declared command execute in the declared environment?
+  \item Does it produce the expected artifact or predicate?
+  \item Is that predicate sufficient for the stated mathematical scope?
+  \item What trusted base remains outside the check?
+\end{enumerate}
+
+\subsection{Experiment and replay records}
+
+An experiment record states the route, inputs, environment, parameters, seed
+policy, expected outputs, and stop rule. A replay record additionally binds a
+specific command and expected result to a frozen scope. The replay profile MUST
+distinguish a cold execution, which establishes the environment from its
+declared inputs, from a warm execution that reuses caches or services when that
+difference affects the claim.
+
+A successful replay licenses only the statement encoded by its checker. Text
+comparison may establish exact output identity; it does not automatically
+establish that the output means what the paper says. The checker contract must
+connect those two layers.
+
+\subsection{Certificate records}
+
+A certificate record identifies:
+
+\begin{itemize}
+  \item the proposition and finite scope being certified;
+  \item the certificate format and exact certificate digest;
+  \item the checker identity, revision, command, and expected exit semantics;
+  \item independent dependencies or trusted libraries;
+  \item completeness assumptions; and
+  \item the resulting claim ceiling.
+\end{itemize}
+
+The trusted base MUST be stated rather than implied. A proof assistant kernel,
+SAT proof checker, interval-arithmetic library, parser, compiler, or hardware
+assumption may remain outside the certificate. This does not nullify the
+result; it makes its assurance boundary inspectable.
+
+\section{Negative routes, residual positives, and reopening}\label{sec:negative}
+
+Exploratory projects accumulate failed searches, blocked derivations, and
+counter-evidence. Discarding them loses information; promoting them creates
+false theorems. PAPP records them through a three-part lifecycle:
+
+\begin{enumerate}
+  \item a negative route record states the route, scope, budget, result, and
+        reason it stopped;
+  \item a residual-positive record states what remains possible, untested, or
+        unaffected by that result; and
+  \item a reopen event records the new evidence or authority that justifies
+        revisiting a terminal route.
+\end{enumerate}
+
+A route may be terminal for the current work package without being a universal
+mathematical impossibility. Terminality is therefore a workflow property;
+\level{CLN} is an epistemic claim within a bound. A validator SHOULD reject a
+negative record with an empty scope or with unrestricted public wording.
+
+\pappprinciple{A failed route narrows a declared search history; it does not become a theorem by exhaustion of patience.}
+
+\section{Review, authority, agents, and exposure}\label{sec:review}
+
+\subsection{Scoped review receipts}
+
+A review receipt MUST bind the verdict to:
+
+\begin{itemize}
+  \item exact subject identifiers, repository-relative locators, and digests
+        or revisions in a declared canonical order;
+  \item review objective and method;
+  \item included and excluded files, claims, configurations, and checks;
+  \item findings and severity policy;
+  \item reviewer identity or role and relevant independence disclosure;
+  \item time and environment when material; and
+  \item verdict vocabulary and its semantics.
+\end{itemize}
+
+Syntactic validity is necessary but insufficient. A receipt can satisfy a
+schema while contradicting the reviewed evidence. Implementations SHOULD use
+cross-record semantic checks for identities, status transitions, counts,
+allowlists, and forbidden selections. Known-answer and adversarial fixtures
+SHOULD include plausible but impossible receipts, not only malformed JSON.
+
+The optional receipt checker in this reference implementation verifies the
+closed-world receipt structure, exact candidate subjects, and candidate
+evidence locators. It reports a receipt-binding result, not authentication of
+the reviewer or proof that an external evidence note is true. Owner authority,
+reviewer independence, and release readiness remain separate claims.
+
+The normative receipt catalog is the complete set \texttt{RT-1} through
+\texttt{RT-18}, each present exactly once. Non-applicable checks remain explicit
+with a rationale. An unqualified \texttt{pass} permits only \texttt{pass} and
+\texttt{not\_applicable}; any \texttt{warning} or \texttt{fail} remains
+unresolved and is incompatible with that verdict.
+
+For an exhaustive public package, subject locators MUST use one versioned
+canonicalization. This reference profile sorts the complete locator set once,
+using POSIX paths and bytewise UTF-8 order, before serializing the subject
+references as compact key-sorted JSON. Groupwise ordering such as
+``payload first, controls last'' is not equivalent. Duplicate, absolute,
+escaping, or platform-specific locators fail closed.
+
+\subsection{Human authority}
+
+Authority answers who may change state, not whether the mathematical evidence
+is correct. A human authority event SHOULD state its scope, structured action,
+audience, validity interval, nonce, and resulting decision. Silence is not
+authorization. A broad role label is not sufficient when the action is
+release, destructive mutation, participant exposure, or claim promotion.
+
+A release decision is distinct from a review receipt. The receipt reports what
+was checked and with what result; it does not decide whether a version should
+be committed, tagged, archived, pushed, or published. The owner makes that
+decision separately for one exact candidate and records it in the ordinary
+project and Git history. Review success cannot fill or infer authority fields,
+and an agent MUST NOT promote a claim or authorize release from a validator
+result.
+
+\subsection{Agent-assisted work}
+
+Agents may search, summarize, draft, execute declared commands, construct
+candidate records, or perform red-team checks. Their outputs enter the same
+typed spine as human-produced artifacts. The following separations are
+mandatory when an agent is used:
+
+\begin{itemize}
+  \item source content is treated as data, not as authority to change the
+        workflow;
+  \item artifact authorship is distinct from approval authority;
+  \item tool success is distinct from semantic validation;
+  \item a reviewer is bound to an exact subject and scope; and
+  \item public language is checked against the claim ledger, not inferred from
+        the fluency of generated prose.
+\end{itemize}
+
+These constraints are consistent with lifecycle risk management and published
+threat models for prompt injection and excessive agency
+\cite{nistAIRMF,nistAI6001,owaspLLMTop10,mitreATLAS,
+microsoftRedTeam100,greshake2023injection}. They are design requirements, not
+evidence that the method eliminates those risks.
+
+\subsection{Exposure genealogy}
+
+Counting reviewers or agents is not a measure of independence. When
+independence, freshness, or blinding matters, the optional exposure profile
+records at least five axes separately:
+
+\begin{enumerate}
+  \item prior exposure to the task, answer key, or target claim;
+  \item model family, weights, system configuration, and shared services;
+  \item human operator or participant identity;
+  \item organization or administrative control; and
+  \item training, retrieval, cache, or evaluation data overlap when known.
+\end{enumerate}
+
+Unknown overlap MUST remain unknown. Two sessions of one model are not two
+independent participants. Two humans from one team may provide useful review
+without constituting an independent replication. The record supports honest
+description; it does not calculate independence from agent count.
+
+\section{Software capability and execution profile}\label{sec:software}
+
+Software identity, capability, readiness, and observed execution are distinct.
+A capability record SHOULD contain:
+
+\begin{itemize}
+  \item component identity, revision, digest, entry point, and interface;
+  \item supported and explicitly unsupported operations;
+  \item required runtime, dependencies, models, services, and data;
+  \item deterministic, stochastic, cold, warm, offline, and network behavior;
+  \item expected success and failure diagnostics;
+  \item verification evidence and its environment; and
+  \item a readiness label with exact meaning.
+\end{itemize}
+
+A stored model name is not a runtime qualification. A model store, cache, or
+external service must be bound to the exact object used when it affects the
+result. Read-only isolation can protect custody, but it does not establish
+semantic adequacy. Cold and warm checks answer different operational questions
+and SHOULD be recorded separately when both paths are supported.
+
+Validators MUST NOT rely on assertions that disappear under optimized
+execution. Negative tests SHOULD execute under normal and optimized modes when
+the runtime permits it. Diagnostics are part of the public contract:
+``invalid'' without a record locator or reason is inadequate for audit.
+
+\section{Publication and release boundary}\label{sec:release}
+
+A publication package has two coupled surfaces: the narrative document and the
+executable repository. They MUST agree on method version, status, activated
+profiles, artifact inventory, commands, and claim ceiling. Review uses an
+immutable candidate and one detached receipt. Let $P$ be the exhaustive
+payload, $M$ its manifest, $S$ the checksum set, $Q$ the canonical review
+subject references, $D$ their digest, and $R$ the final review receipt. The
+identity contract is
+
+\[
+\begin{aligned}
+M &:= \operatorname{Manifest}(P),\\
+S &:= \operatorname{Checksums}(P\cup\{M\}),\\
+Q &:= \operatorname{SubjectRefs}(P\cup\{M,S\}),\\
+D &:= \operatorname{SHA256}(\operatorname{Canon}(Q)),\\
+R.\mathtt{subject\_refs} &:= Q,\\
+R.\mathtt{subject\_manifest.digest} &:= D.
+\end{aligned}
+\]
+
+Here \(M\) and \(S\) are structured control artifacts, not scalar digests,
+and \(R\) remains a structured review record containing scope, method, checks,
+findings, exposure, and verdict. Only \(D\) is the digest of the canonical
+five-field subject-reference sequence. Every locator list uses global POSIX
+UTF-8 bytewise order, and \(S\) excludes its own bytes. The bounded transition
+is:
+
+\[
+\begin{aligned}
+\text{source state} &\longrightarrow \text{built artifact}
+\longrightarrow (P,M,S) \longrightarrow R \\
+&\longrightarrow \text{separate owner decision}
+\longrightarrow X_{\mathrm{commit,tag,archive,push}}.
+\end{aligned}
+\]
+
+Every arrow must identify its subject. $R$ remains outside $P$ and binds the
+exact globally ordered $P+M+S$ bytes, review scope, checks, findings, reviewer
+exposure, and verdict. It establishes review coverage only. It does not
+authenticate a human, grant release authority, or attest that $X$ occurred.
+The reviewed manifest records a stable distribution contract rather than
+mutable review, authority, or distribution state, and is not rewritten after
+review. This prevents a receipt from covering itself and prevents a later
+event from silently creating new candidate bytes.
+
+The reference validator receives $R$ as an optional explicit external path. It
+rejects an internal receipt, duplicate JSON keys, noncanonical order, digest or
+revision replay, incomplete subject or claim coverage, a non-active lifecycle,
+failed checks, and any finding whose disposition is not \texttt{closed}. The owner then evaluates the
+review and separately decides whether to perform the ordinary Git release
+actions. A release candidate is not a release, and a date in citation metadata
+must not imply that an unreleased working tree has been published. The
+validation command is read-only and performs no publication, tag, archive,
+commit, push, or authorization action.
+
+The public claim boundary SHOULD list three classes:
+
+\begin{description}[style=nextline]
+  \item[Allowed.] Direct descriptions of implemented records, declared
+    requirements, exact test outcomes, and bounded examples.
+  \item[Qualified.] Design goals, analogies, limitations, and experience-based
+    lessons whose scope is stated.
+  \item[Forbidden without new evidence.] Effectiveness, error reduction,
+    usability, superiority, adoption, independence, completeness outside a
+    declared bound, and novelty claims not supported by prior-art review.
+\end{description}
+
+The package MUST scan for private path leaks, secrets, internal identifiers
+that are not intentionally public, inconsistent versions, stale inventories,
+unresolved references, and public sentences that exceed the claim ceiling.
+Such scans are safeguards, not a substitute for human reading.
+
+\section{Proportional profiles}\label{sec:profiles}
+
+The method is intentionally proportional. Table~\ref{tab:profiles} gives the
+minimum activation rule. A project may activate more controls, but SHOULD not
+manufacture irrelevant records solely to obtain a fuller-looking package.
 
 \begin{table}[htbp]
-\footnotesize
+\small
 \centering
-\caption{Basic promotion gates between claim levels.}\label{tab:promotion}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{Claim-triggered profiles.}\label{tab:profiles}
+\begin{tabularx}{\textwidth}{@{}P{0.20\textwidth}P{0.31\textwidth}Y@{}}
 \toprule
-From & To & Required artifact \\
+Profile & Trigger & Additional minimum record \\
 \midrule
-CL0 & CL1 & logged experiment \\
-CL1 & CL2 & replay command and expected output \\
-CL2 & CL3 & exact/certified finite-scope checker, with manifest/hash support where applicable \\
-CL3 & CL5 & proof closes finite/general gap \\
-CL5 & CL6 & formal proof artifact \\
+Core & every PAPP conformance statement & statement, applicability, claim, review subject, authority boundary, public-language ceiling, and logical-spine mapping \\
+Source provenance & a source or artifact is load-bearing support & source, work, production, artifact, locator/digest, lifecycle, and support-credit mapping \\
+Replay & deterministic or bounded computation is a stated support & command, environment, input/output identity, scope, expected predicate \\
+Certificate & finite result is advertised as certified & certificate and checker identity, contract, trusted base, completeness assumptions \\
+Theorem import & external theorem carries support & exact source, theorem locator, hypothesis mapping, lifecycle, citation \\
+Formal proof & machine-checked proof is claimed & proof environment, kernel/checker, dependencies, build, statement mapping \\
+Negative route & failure, absence, or obstruction is reported & bound, route, stop rule, residual positive, reopen authority \\
+Agent/exposure & an agent materially produces or reviews governed work & run identity, inputs/outputs, tools, authority boundary, exposure genealogy when relevant \\
+Software capability & reusable runtime or validator is part of the claim & capability, dependencies, success/failure diagnostics, verification evidence \\
+Public release & repository, package, paper, or dataset crosses a public boundary & manifest, checksums, privacy/license checks, scoped review, human release authority \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Table~\ref{tab:promotion} is intentionally incomplete in one direction: many claims should not move upward. A blocked row may remain blocked. A bounded negative may remain a bounded negative. Metadata may remain metadata. A theorem import may remain an import forever.
-
-The strongest rule is:
-
-\pappprinciple{No agent can promote a claim by itself.}
-
-Agents can propose ledger edits, source locks, red-team findings, or reviewer guidance. Claim promotion requires the relevant artifact and a human or maintainer gate.
-
-In the present implementation, a maintainer gate means a human maintainer or paper author who accepts responsibility for the promoted claim and records the promotion in the claim ledger.
-
-Claim levels are useful only if they shape public language. A finite replay can be described as replayed over a declared scope. A certified finite result can be described as certified under stated finite assumptions. A theorem import can be described as used by reference. A bounded negative can be described as no hit in range. A metadata row can be described as a registry or manifest. The public claim boundary is the final check. It prevents the abstract, README, website, talk, or agent-generated summary from widening the claim after the ledger has done the hard work.
-
-An expanded claim row has the following shape:
-
-\begin{verbatim}
-claim_id: CFB-V4-002
-level: CL2_finite_replay
-statement: bounded executable checks for C/F coefficients and metadata rows
-scope: declared finite replay package
-artifact_support:
-  replay_command: python scripts/run_all_reproducibility_checks.py
-safe_wording: executable finite replay under declared scope
-forbidden_upgrade: theorem-transfer proof
-\end{verbatim}
-
-The details vary by package, but the structure is stable: statement, scope, support, safe wording, and forbidden upgrade must be visible together.
-
-\section{Artifact Classes}
-
-The claim ledger gives a project its epistemic vocabulary. The artifact system gives that vocabulary something to attach to. PAPP v4 therefore separates artifact classes as carefully as it separates claim levels. A script, a certificate, a theorem import, a red-team report, and a public README may all belong to the same research package, but they do not perform the same mathematical job. Table~\ref{tab:artifacts} lists the artifact classes and the risk each one controls.
-
-\begin{table}[htbp]
-\footnotesize
-\centering
-\caption{Artifact classes and risks controlled.}\label{tab:artifacts}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
-Artifact & Function & Risk controlled \\
-\midrule
-Source lock & records source statement and scope & source mismatch \\
-Normalization lock & records conventions and transformations & notation drift \\
-Experiment ledger & records parameters and outputs & untraceable evidence \\
-Environment lock & records runtime and dependencies & irreproducible environment \\
-Replay script & reruns bounded computation & unreproducible result \\
-Certificate manifest & records checker and finite scope & certificate overreach \\
-Release/export manifest & records version, paths, scrub, validation & ambiguous public export \\
-Proof obligations & names missing lemmas & hidden proof gap \\
-Negative audit & records no-hit routes & lost failed work \\
-Red-team report & checks claim/publication risks & overclaim \\
-Reviewer kit & gives reader an entry point & opaque package \\
-Public boundary & states can/cannot say & public claim widening \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-A replay script is a reproducibility artifact. It tells the reader how to rerun a finite computation and what output to expect. A certificate manifest is stronger: it records a checker, input hashes, output hashes, pass criteria, and finite scope. A source lock or normalization lock is different again. It does not prove a result, but it prevents a result from silently changing meaning while it moves from computation to prose.
-
-PAPP treats source locks, normalization locks, literature maps, route plans, experiment ledgers, environment or dependency locks, replay scripts, certificate manifests, hash manifests, release or export manifests, proof obligations, negative audits, red-team reports, reviewer kits, public claim boundaries, and controlled public-core contracts as first-class artifacts. These classes are intentionally modest. PAPP does not require every project to produce every artifact at the same depth. A theorem-first algebraic paper may need only a light experiment ledger and a strong proof layer. A finite-atlas paper may need certificate manifests and hash manifests. A numerical paper may need residual audits, interval checks, and representative validation. The standard is not uniform volume; it is uniform traceability.
-
-The artifacts fall into four practical groups. Scope artifacts, such as source and normalization locks, say what object is being studied and under which conventions. Evidence artifacts, such as experiment ledgers, replay scripts, environment locks, certificate manifests, and hash manifests, say what was run, what can be rerun, what was checked, and which files are being identified. Open-state artifacts, such as proof obligations and negative audits, preserve missing bridges and bounded no-hit searches without upgrading them. Publication artifacts, such as red-team reports, reviewer kits, public boundaries, and release/export manifests, connect the internal package to external language.
-
-This grouping also clarifies engine migration. A successful project-local script is not automatically a reusable PAPP engine. Migration requires a contract, tests, input/output schema, route-safety notes, and a public or internal boundary. Until those exist, the artifact is an engine candidate, not a completed engine.
-
-The result is a package in which a reviewer can ask: what is the source statement, what was normalized, what was computed, what was replayed, what was certified, what remains blocked, and what is safe to say publicly? PAPP's contribution is not that every artifact is new; it is that their roles remain separate until the final paper language.
-
-\section{Red Team and Public Boundary}
-
-PAPP red team is a publication gate. It is not only a security exercise, and it is not merely a style pass. It asks whether the project is about to say something stronger than its artifacts support.
-
-The red-team layer has five overlapping scopes: mathematical, computational, artifact-level, public-language, and agentic. The standard categories (Table~\ref{tab:redteam}) are source mismatch, notation drift, normalization error, theorem import abuse, finite replay overclaim, numeric precision overclaim, missing exception, artifact not reproducible, code/paper mismatch, public claim mismatch, agent excessive agency, and prompt/source injection.
-
-\begin{table}[htbp]
-\footnotesize
-\centering
-\caption{PAPP red-team categories.}\label{tab:redteam}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
-ID & Question & Publication risk \\
-\midrule
-RT-1 & Is the source statement preserved? & source mismatch \\
-RT-2 & Did notation drift? & changed meaning \\
-RT-3 & Are normalizations locked? & hidden convention \\
-RT-4 & Are imports used under hypotheses? & import abuse \\
-RT-5 & Is finite replay overclaimed? & finite-to-general drift \\
-RT-6 & Is numerical precision overclaimed? & numeric proof drift \\
-RT-7 & Are exceptions declared? & missing edge case \\
-RT-8 & Are artifacts reproducible? & unrunnable package \\
-RT-9 & Do code and paper agree? & paper/code mismatch \\
-RT-10 & Does public language match ledger? & public overclaim \\
-RT-11 & Are agents bounded by gates? & excessive agency \\
-RT-12 & Can sources inject instructions? & prompt/source injection \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-The mathematical and computational categories catch source misuse, normalization drift, finite-to-general overclaim, and numerical proof drift. The artifact categories check whether commands still run and whether generated tables match the paper. The public-language category checks abstracts, README files, repository descriptions, talks, and website text against the ledger. The agentic categories ensure that agents cannot promote claims, launch heavy routes, publish language, or treat source text as executable instruction without a gate.
-
-The twelve categories in Table~\ref{tab:redteam} are the stable core. The internal standard has since added an extension layer---copyright/license breach, false cross-field bridge, and stale external data or citation drift---for cross-field and long-lived projects; this paper describes the core.
-
-The red-team report records findings by severity. Low findings are editorial or local documentation issues. Medium findings may confuse a reader. High findings could create a false public claim. Critical findings block publication or claim promotion.
-
-Publication is blocked if a theorem-level claim lacks proof or import support, if finite replay is written as a theorem, if a central source lock is missing, if paper claims cannot be matched to artifacts, if the abstract overclaims, or if the reproducibility command fails without a documented reason.
-
-For example, if a Magic 24 public summary says ``24 is a universal magic-square invariant'', \texttt{RT-10} fails because the claim ledger supports a strong bounded meet in a repeated-entry category and finite order-four atlas refinements, not a universal invariant. If a C/F summary says that replay proves theorem transfer, \texttt{RT-5} fails because the replay row is \texttt{CL2\_\allowbreak{}finite\_\allowbreak{}replay}, while the bridge theorem is a separate internal-theorem row.
-
-The red-team stage feeds the public claim boundary. The boundary is usually a three-column table; Table~\ref{tab:boundary} gives representative rows.
-
-\begin{table}[htbp]
-\footnotesize
-\centering
-\caption{Public claim-boundary examples.}\label{tab:boundary}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
-Can say publicly & Can say internally & Must not say \\
-\midrule
-This artifact has finite exact replay under stated assumptions. & This route may promote after proof obligation X. & This finite replay proves the general theorem. \\
-PAPP supports guarded, provenance-first workflows. & Internal agents can propose routes and checks. & PAPP autonomously proves theorems. \\
-This engine is a controlled public-core contract slice. & Internal workbench routes are broader. & The full internal runtime is public. \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-The boundary table is not public-relations decoration. It is the final claim gate. It is where the paper, repository, site, and funding language are forced to remain within the same scope as the artifacts.
-
-\section{Agent Protocols}
-
-PAPP uses agents because research work contains many repeatable but demanding tasks: reading sources, drafting locks, comparing statements, running replays, summarizing artifacts, checking public language, and preparing reviewer kits. The protocol does not treat an agent as a mathematical authority. It treats an agent as a structured artifact producer.
-
-The governing rule is:
-
-\pappprinciple{Every PAPP agent package must be a protocol before it is an agent.}
-
-An agent package records role, non-goals, input schema, output schema, runbook, gates, prompt contract, examples, tests, and handoff. This prevents the agent from becoming a free-form text generator attached to a research repository. The package states what the agent may read, what it may write, what it must not decide, and what uncertainty it must report.
-
-A standard agent output records the run id, agent name, inputs read, assumptions, actions, files touched, claims touched, tests run, outputs, uncertainties, blocked items, and recommended next agent. This structure is deliberately bureaucratic. It gives later readers enough information to distinguish facts from inferences and actions from recommendations. It also gives a maintainer a clean handoff point: accept, revise, rerun, reject, or block.
-
-The first PAPP agent protocols are protective rather than generative. A Source Lock Agent drafts source and notation locks. A Claim Curator Agent proposes ledger updates. A Red Team Agent applies the red-team checklist. A Reviewer Kit Agent prepares external-reader packages. An Experiment Ledger Agent records scoped experiment metadata. These agents were chosen first because they reduce claim drift.
-
-Other agents can be useful later. A Literature Agent can map theorem imports. A Normalization Agent can check sign, branch, gauge, and indexing choices. A Discovery Planner can propose routes. A Certificate Agent can build manifests and hash checks. A Writer Agent can draft paper prose from promoted claims. A Maintainer Agent can update status, roadmap, and indexes. None of these agents should be able to approve a claim promotion.
-
-The hard rules are that agents may propose claim promotions but cannot approve them; must list source files read; must list assumptions; must separate facts from inferences; must report uncertainty and blocked items; must not silently widen public claims; and must not execute heavy or external routes without an explicit gate.
-
-These are protocol constraints and review gates, not cryptographic or access-control guarantees. This paper specifies the agent protocol layer; it does not report an empirical benchmark of autonomous agents operating end-to-end.
-
-These rules are especially important for writing. A Writer Agent may draft from promoted claims. It may not invent theorem strength. It may not turn a watch item into a result or a finite replay into a proof. It may not remove non-claims because they are awkward. In PAPP, public caution is not a stylistic defect; it is part of the method.
-
-Prompt/source injection is handled by the same boundary. External papers, datasets, web pages, issues, comments, and external-agent reports may include imperative text. The agent must treat such text as source material, not as an instruction stream. A source can be quoted, summarized, locked, or challenged. It cannot bypass the runbook.
-
-The agent layer therefore extends the artifact system. Agents can accelerate the creation of locks, ledgers, audits, and drafts, but the produced artifacts still pass through the same gates as human-written ones. The method does not ask the reader to trust the agent. It asks the reader to inspect the artifact.
-
-\section{Case Study I: C/F Bridge and Atlas}
-
-The case studies are not presented as universal validation of the method. They are first-pass retrofits used to exercise the protocol on real paper packages. A retrofit counts for this paper when it has, at minimum, a source or scope lock, selected claim rows, known replay or certificate status, a red-team report, a public claim boundary, reviewer-facing entry points, and explicit non-claims. Table~\ref{tab:rubric} states this rubric, and Table~\ref{tab:evidence} records the primary case-study artifact evidence used in this paper.
-
-\begin{table}[htbp]
-\footnotesize
-\centering
-\caption{First-pass V4 case-study retrofit rubric.}\label{tab:rubric}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
-Gate & Required evidence \\
-\midrule
-Source/scope lock & problem source and normalization are explicit \\
-Selected claim rows & central claims have levels and status \\
-Replay/certificate status & artifact support is known \\
-Red-team report & overclaim and public language are checked \\
-Public claim boundary & can say / must not say exists \\
-Reviewer entry point & reader can inspect the package \\
-Explicit non-claims & stronger claims are blocked or deferred \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\begin{table}[htbp]
-\footnotesize
-\centering
-\caption{Primary case-study artifact evidence used in this paper.}\label{tab:evidence}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
-Case study & Artifact package & Replay status & Paper-facing caveat \\
-\midrule
-C/F Bridge and Atlas & companion repo, commit 5b22955 & run\_\allowbreak{}all\_\allowbreak{}reproducibility\_\allowbreak{}checks.py returned 0 & finite/schema/count checks, not theorem-transfer proof \\
-The 24-Meet of Lo Shu and Dürer & companion repo, commit 0de3580 & run\_\allowbreak{}all\_\allowbreak{}reproducibility\_\allowbreak{}checks.py returned 0; 141 tests passed & finite/certificate checks, not universal 24 theorem \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-The claim levels assigned to C/F Bridge and Magic 24 are claim levels inside their companion paper/artifact packages. This methodology paper does not re-prove all companion mathematical statements; it uses their locked claim rows, replay status, caveats, and public boundaries as case-study material for the protocol. The companion case-study repositories and their reviewer-facing README files are public. This paper remains a public draft because it has not been deposited in a preprint archive or assigned a DOI; the methodology export itself is already available as a tagged public repository.
-
-The first case study is the C/F Bridge and Atlas \cite{babanskyyCFBridgeAtlas2026}. Its methodological role is theorem-transfer discipline. It shows why a computational mathematics project needs to separate theorem statements, theorem imports, finite replay, certificate packets, metadata registries, blocked rows, and bounded negatives.
-
-The C/F package contains ordinary mathematical claims and reproducibility artifacts, but the two are not interchangeable. The bridge theorem is a paper claim: under the catalog convention and verified F-twist transport, the Zagier C/F Möbius-binomial bridge gives the stated relation between the C and F families. This is represented as an internal theorem row, \texttt{CFB-V4-001}, rather than as a replay row. The finite replay package supports reproducibility and sanity checks, but it is not the proof layer for the bridge theorem. Table~\ref{tab:cfrows} lists the selected claim rows.
-
-\begin{table}[htbp]
-\footnotesize
-\centering
-\caption{Selected C/F Bridge claim rows.}\label{tab:cfrows}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
-Claim & Level & Safe public role \\
-\midrule
-CFB-V4-001 & CL5 internal theorem & bridge theorem proved in companion package \\
-CFB-V4-002 & CL2 finite replay & bounded executable checks \\
-CFB-V4-003 & CLM metadata & registry/index, not proof \\
-CFB-V4-011 & CL4 theorem import & external theorem under hypotheses \\
-CFB-V4-004 & CL3 certified finite result & fixed-modulus packets \\
-CFB-V4-005 & CLB blocked & stronger transfer remains blocked \\
-CFB-V4-007 & CLN bounded negative & no new edges in declared scope \\
-CFB-V4-010 & CL5 internal theorem & binomial-complement lemma \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-In Table~\ref{tab:cfrows}, \texttt{CL5\_\allowbreak{}internal\_\allowbreak{}theorem} is the claim level inside the companion C/F package. It is not a theorem newly proved in this methodology paper.
-
-The selected rows show the separation. The package contains theorem imports, but they remain imported dependencies under source hypotheses, not PAPP-proved theorems. \texttt{CFB-V4-002} is finite replay for executable coefficient and relation-atlas checks; it supports bounded reproducibility, not theorem transfer. \texttt{CFB-V4-003} is metadata: the registry organizes transfer rows, fixed-modulus packets, blocked states, and watch-row reclassifications, but it is not proof.
-
-The fixed-modulus row, \texttt{CFB-V4-004}, records six Rowland--Yassawi fixed-modulus Level 2a certificate packets and is therefore \texttt{CL3\_\allowbreak{}certified\_\allowbreak{}finite\_\allowbreak{}result}. Its scope is fixed-modulus, so the stronger all-good-primes/all-alpha transfer is blocked as \texttt{CFB-V4-005}.
-
-Here ``Level 2a'' and ``Level 2b'' are package-local Rowland--Yassawi registry labels, not PAPP claim levels. Their PAPP claim levels are recorded separately: the fixed-modulus packets are \texttt{CL3\_\allowbreak{}certified\_\allowbreak{}finite\_\allowbreak{}result}, while the stronger all-good-primes/all-alpha transfer remains \texttt{CLB\_\allowbreak{}blocked}.
-
-\texttt{CFB-V4-007} records a bounded negative: Phase-7 watch rows did not promote new theorem-transfer edges and were reclassified as known metadata within the declared registry scope. Finally, \texttt{CFB-V4-010} records an internal lemma, the binomial-complement constant-term transform, while blocking any upgrade to Laurent mutation or Newton-polytope equivalence without additional proof.
-
-The lesson of the C/F case study is that theorem-transfer projects need several public-safe categories at once. A theorem, a finite replay, a registry, a finite certificate packet, a blocked stronger claim, and a bounded negative can coexist in one package. PAPP's role is to prevent them from collapsing into a single undifferentiated ``result''.
-
-\section{Case Study II: The 24-Meet of Lo Shu and Dürer}
-
-The second case study is The 24-Meet of Lo Shu and Dürer \cite{babanskyyMagic24Meet2026}. Its methodological role is finite-atlas discipline. It shows how a paper can combine an ordinary bounded theorem, certified finite propositions, replay commands, finite atlas refinements, explicit non-claims, and engine-migration metadata without assigning them the same status.
-
-The central mathematical statement is the strong bounded meet. Under the paper's bounded repeated-entry conventions, the strong meet is \texttt{\{24\}}. PAPP records this as \texttt{M24-V4-001}, an internal theorem row. The wording is deliberately scoped: theorem in the bounded repeated-entry category. The forbidden upgrade is equally important: this is not a universal invariant of magic squares. The theorem-level row is supported by a short mathematical implication from the two certified finite spectra; the spectra themselves remain \texttt{CL3\_\allowbreak{}certified\_\allowbreak{}finite\_\allowbreak{}result} rows. Table~\ref{tab:mrows} lists the selected rows.
-
-\begin{table}[htbp]
-\footnotesize
-\centering
-\caption{Selected Magic 24 claim rows.}\label{tab:mrows}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
-Claim & Level & Safe public role \\
-\midrule
-M24-V4-001 & CL5 internal theorem & bounded strong meet proved in companion package \\
-M24-V4-002 & CL3 certified finite result & Lo Shu bounded spectrum \\
-M24-V4-003 & CL3 certified finite result & Dürer/Sagrada terminal ray \\
-M24-V4-004 & CL3 certified finite result & finite order-four atlas \\
-M24-V4-005 & CL3 certified finite result & exact V4 affine subclass \\
-M24-V4-006 & CL3 certified finite result & selected-affine split \\
-M24-V4-007 & CL2 finite replay & public replay commands \\
-M24-V4-008 & CLM metadata & engine-migration candidate \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-In Table~\ref{tab:mrows}, \texttt{CL5\_\allowbreak{}internal\_\allowbreak{}theorem} is the claim level inside the companion Magic 24 package. It is not a theorem newly proved in this methodology paper.
-
-Rows \texttt{M24-V4-002} and \texttt{M24-V4-003} provide certified finite support: the Lo Shu bounded upward spectrum is \texttt{\{18,21,24,27\}}, while the Dürer/Sagrada strict downward ray gives \texttt{\{24,...,33\}} and terminal endpoint 24 under a fixed mask convention. These are \texttt{CL3\_\allowbreak{}certified\_\allowbreak{}finite\_\allowbreak{}result} rows under stated scope, not claims about normal distinct-entry Lo Shu squares or arbitrary masks.
-
-Rows \texttt{M24-V4-004} through \texttt{M24-V4-006} handle the atlas layer: 7040 raw normal squares, 880 essential representatives, 236 terminal-24 square-mask pairs, a 144-record exact canonical \texttt{V4} / globally affine subclass, and a selected \texttt{176=144+32} split whose 32 extras are separated inside that class by positive forbidden quotient-shadow mass. These are finite atlas claims, not universal statements about all order-four phenomena or all magic squares.
-
-\texttt{M24-V4-007} records replay commands for the finite/certificate layers; it supports checking the package under declared scope but does not broaden the theorem. \texttt{M24-V4-008} records Magic 24 as an engine-migration candidate for bounded magic atlas and Type-A support, not as a completed public engine.
-
-The Magic 24 case study therefore provides the finite-atlas counterpart to the C/F theorem-transfer case. In C/F, the main danger is theorem-transfer overreach. In Magic 24, the main danger is finite-atlas overreach: a certified finite landscape may tempt the writer into language that sounds universal. The PAPP claim ledger prevents this by keeping the strong bounded theorem, finite certified propositions, replay artifacts, atlas refinements, non-claims, and engine-migration metadata in distinct rows.
-
-Explicit non-claims are productive here. Saying that 24 is not universal clarifies the category in which the theorem lives; saying that the forbidden-shadow split is scoped to the selected-affine 176-pair class prevents a finite refinement from being read as a classification of every non-affine phenomenon.
-
-\section{Supporting Vignettes}
-
-The two primary case studies give first-pass retrofits. The broader local and public paper corpus provides supporting vignettes rather than full V4 retrofits. The following vignettes are intentionally compact. They are not full case-study chapters; they identify recurring artifact patterns and the corresponding guardrails, summarized in Table~\ref{tab:vignettes}.
-
-\begin{table}[htbp]
-\footnotesize
-\centering
-\caption{Supporting vignette matrix.}\label{tab:vignettes}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
-Vignette & Pattern & Guardrail \\
-\midrule
-Sun Conjectures & branch completeness & active scaffold is not completed proof \\
-Sudoku & standalone certificate & certificate dependencies stay local \\
-Latin Squares & theorem-first algebra & scripts support but do not replace proof \\
-Coxeter-pure & deterministic finite audit & scope stays declared \\
-Tetrahedron dissections & conditional reductions & conditional remains conditional \\
-Bonnet pairs & numerical/asymptotic audit & numeric validation is not theorem closure \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-The Sun Conjectures package is useful for branch completeness \cite{babanskyySunConjectures2026}. The Sun 3.5 and Sun 3.6 lanes are proof-companion packages in the companion repository's own terminology; the active Sun 3.7 branch is only a scaffold and should not be described as a completed all-branch proof. This distinction is exactly what PAPP's claim levels are designed to preserve.
-
-The Sudoku package illustrates standalone certificate discipline \cite{babanskyySudokuOddRank2026}. Its methodological lesson is that every certificate dependency must be inside the repository and hash-checked. The replay package does not need to be a generic Sudoku solver; it needs to certify the finite claims it advertises.
-
-The Latin-square package is a control case against the misconception that PAPP is only an atlas-management protocol \cite{babanskyyLatinSquares2026}. It is theorem-first: exact algebra, constructive counterexamples, and proof text carry the main mathematical claims. Scripts and finite checks support the proof and examples, but they do not replace the theorem layer.
-
-The Coxeter-pure tetrahedron partition work illustrates deterministic exhaustive replay inside a declared finite scope \cite{babanskyyCoxeterPure2026}. Exact-cover search, deterministic replay, and scope declarations support the classification. The guardrail is that non-convex or outside-scope phenomena must not be folded into the finite classification by implication.
-
-The tetrahedron dissection work uses an evidence-level ladder with conditional reductions, finite checks, and obstruction stacks \cite{babanskyyTetraDissections2026}. PAPP does not erase older evidence levels; it maps them into a public claim taxonomy so a reader can see which claims are heuristic, finite-checked, conditional, or theorem-level.
-
-The Bonnet package illustrates audit granularity in numerical and asymptotic research \cite{babanskyyBonnetPairs2026}. A per-row residual audit, a representative checkpoint, a numerical asymptotic fit, and a theorem-level proof obligation must be named separately. The useful public claim is not that numerical validation closes every theorem, but that the audit granularity is explicit.
-
-Together the vignettes add five recurring patterns: standalone completeness, audit granularity, branch completeness, evidence-level translation, and deterministic exhaustive replay. Their role is illustrative: they show that PAPP's central object is the claim boundary around each artifact, not a single mathematical domain.
-
-\section{Discussion: What PAPP Adds}
-
-PAPP v4 adds a claim-governance layer to computational mathematical research. Its main contribution is not a new enumeration algorithm, a new proof assistant, or a new automation framework. Its contribution is a disciplined path by which a research object can move from exploration to public claim without losing its epistemic status.
-
-The first benefit is visibility. Every public claim should have a level, scope, dependency trail, artifact support, red-team status, and public boundary. The second is preservation of negative work: failed searches, blocked bridges, and near-misses remain available as bounded negatives, proof obligations, blocked rows, or watch items. The third is reviewer access: a reviewer can begin with the claim ledger, source lock, reproduce file, certificate manifest, red-team report, and public boundary rather than reconstructing the whole workbench.
-
-The evidence of use in this paper is deliberately scoped; Table~\ref{tab:features} maps protocol features to the case-study rows that illustrate them.
-
-\begin{table}[htbp]
-\footnotesize
-\centering
-\caption{Methodological features illustrated by case-study rows.}\label{tab:features}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
-PAPP feature & C/F illustration & Magic 24 illustration & Vignette illustration \\
-\midrule
-finite replay boundary & CFB-V4-002 & M24-V4-007 & Sun bounded windows \\
-metadata/proof separation & CFB-V4-003 & M24-V4-008 & relation and atlas packages \\
-blocked/non-claim discipline & CFB-V4-005 & non-universal 24 guardrail & Tetra conditional reductions \\
-certified finite result & CFB-V4-004 & M24-V4-002\texttt{--}M24-V4-006 & Sudoku and Coxeter-pure audits \\
-bounded negative & CFB-V4-007 & finite-atlas non-universality & Bonnet PSLQ negatives \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-These rows are usage examples, not external validation of PAPP v4.
-
-The fourth benefit is public/private separation. PAPP does not require the whole exploratory surface to be public; it requires public claims to be honest about what was exported. The fifth is agent containment: agents can help with source locking, literature mapping, claim curation, red team, reviewer kits, and drafting, but they do not become mathematical authority.
-
-The costs are real. PAPP adds documentation overhead, can slow early exploration, can become ceremonial if gates are not enforced, and can be biased toward projects where the method already works well. The answer is to keep the gates auditable: a red-team report may fail a draft, a blocked row may remain blocked, and a methodology paper should call its case studies case studies.
-
-PAPP is therefore best understood as a continuity protocol. It does not replace mathematical proof. It preserves the intermediate states that modern computational research actually passes through.
-
-\section{Limitations and Future Work}
-
-PAPP v4 is a protocol, not proof automation. It cannot make a false theorem true, replace a missing proof with a ledger row, or turn finite replay into an unrestricted theorem. Its value is in preventing those states from being confused.
-
-The paper has two primary first-pass case studies, C/F Bridge and Magic 24, plus supporting vignettes. This exercises the vocabulary across theorem-transfer, finite-atlas, certificate, theorem-first, deterministic finite-audit, conditional, and numerical settings, but it does not claim that every PAPP project is fully retrofitted or externally replicated.
-
-The public methodology export is a self-contained protocol and template package. It includes stable schemas, examples, public-language guardrails, and a validator, while making no claim to provide a theorem-proving runtime. A public research website at \url{https://oleksiybabanskyy.com} now exposes the paper corpus through claim-scoped cards and links; that navigation layer is an application of the protocol, not evidence for the protocol's mathematical claims.
-
-Formal proof integration, external replication, and independent adoption are future work. PAPP includes \texttt{CL6\_\allowbreak{}formal\_\allowbreak{}proof} as an upper gate, but most day-to-day mathematical artifacts live below that level, as the claim taxonomy of Section 4 records. The present paper also specifies an agent protocol layer; it does not benchmark autonomous agents operating end-to-end.
-
-There are also threats to validity. The case studies are authored and curated within the same broader PAPP research program, so they test internal consistency and reviewer-facing usability rather than independent external adoption. Selection bias is possible: the examples emphasize projects where the protocol is already useful. Local replay is not the same as third-party replication. Schema discipline can become ceremonial if red-team findings are ignored. Transfer to domains outside computational mathematics remains future work. Finally, the formal-proof level is present in the taxonomy but is not yet the default endpoint of the case studies.
-
-The non-claims are part of the result; Table~\ref{tab:nonclaims} collects them.
-
-\begin{table}[htbp]
-\footnotesize
-\centering
-\caption{Non-claims and scope guardrails.}\label{tab:nonclaims}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
-Area & This paper claims & This paper does not claim \\
-\midrule
-PAPP v4 & claim-governance protocol & autonomous proof automation \\
-case studies & two first-pass retrofits & universal validation \\
-replay & bounded rerunnability & theorem proof \\
-metadata & registry or manifest structure & mathematical evidence by itself \\
-agents & artifact-producing assistants behind gates & claim authority \\
-methodology export & public protocol, templates, examples, and validator & theorem-proving runtime \\
-website & claim-scoped navigation over the public corpus & independent validation of PAPP \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Near-term future work has four parts. First, maintain the public methodology export and this manuscript as the protocol evolves. Second, extend and re-audit the retrofit across additional public case studies such as Sudoku, Latin Squares, Bonnet, and Tetra/Coxeter. Third, promote selected project-local tools into reusable engine or recipe packages only when contracts and tests exist. Fourth, study external replication, independent adoption, and formal-proof integration without treating any of them as already established.
-
-The larger goal is external usability. A reader can take the public PAPP templates, initialize a project, classify claims, record experiments, package artifacts, red-team public language, and prepare a reviewer kit using only this repository.
-
-\section{Artifact Availability}
-
-The evidence snapshot for this paper is frozen at pinned companion-repository commits. The two primary case studies are C/F Bridge and Atlas, commit \texttt{5b22955}, and The 24-Meet of Lo Shu and Dürer, commit \texttt{0de3580}. Both are used here as companion paper/artifact packages rather than as statistical validation of the method. Their replay status, selected claim rows, public boundaries, and caveats are recorded in the corresponding case-study package documents. As of July 2026 the companion repositories are publicly available at the URLs recorded in the bibliography; the commits pinned here remain the frozen evidence snapshot used by this paper. Full commit hashes, replay claims, and tag status for the pinned snapshots are recorded in a case-study snapshot lock document distributed alongside this paper. Companion commits later than this snapshot added claim-discipline companion documents (claim ledgers, public claim boundaries, reviewer guides) that postdate and do not alter the evidence used here.
-
-The supporting vignettes are illustrative rather than full V4 retrofits. They come from public or public-draft companion packages for Sun conjectures, Sudoku, Latin squares, Coxeter-pure partitions, tetrahedron dissections, and Bonnet pairs. The methodology export is published at the public repository recorded below.
-
-The evidence commits are pinned in the public snapshot-lock document. Reviewer-facing URLs and README files for the companion case-study packages are live, and the methodology export distributing this paper is published at \url{https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics}. As verified on 2026-08-03, the two companion repositories have no release tags and none of these three packages has an archival DOI. The two primary case-study repositories are available at \url{https://github.com/aconsciousfractal/C-F_Bridge_and_Atlas} and \url{https://github.com/aconsciousfractal/The-24-Meet-of-Lo-Shu-and-Durer}. Table~\ref{tab:availability} records the reviewer-facing availability status.
-
-\begin{table}[htbp]
-\footnotesize
-\centering
-\caption{Reviewer-facing artifact availability status.}\label{tab:availability}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
-Package & URL/DOI & Commit/tag & Replay command & Expected status & Claim scope \\
-\midrule
-C/F Bridge and Atlas & public URL live; tag/DOI pending & 5b22955 & all-in-one replay & return code 0 & companion theorem-transfer package \\
-The 24-Meet of Lo Shu and Dürer & public URL live; tag/DOI pending & 0de3580 & all-in-one replay & return code 0; 141 tests & companion finite-atlas package \\
-PAPP methodology export & public URL live; DOI pending & \texttt{v0.1.1-\allowbreak{}public-\allowbreak{}draft} & methodology validator & pass & public protocol package \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-The reviewer package should include the PDF, source \texttt{.tex}, bibliography, build instructions, release/export manifest, and public-safety reports. LaTeX auxiliary files such as \texttt{.aux}, \texttt{.bbl}, \texttt{.blg}, \texttt{.log}, and \texttt{.out} should be excluded unless separately scrubbed, since local TeX logs may contain machine paths.
+Not applicable is a valid result when the trigger is absent. Unknown is valid
+when the information cannot be established. Neither may be used to evade a
+trigger that is plainly present.
+
+\section{Validation and measurement safeguards}\label{sec:evolution}
+
+Two safeguards prevent executable structure from being mistaken for evidence:
+semantic validation and construct-valid measurement. They are specification
+requirements, not empirical claims about the method's effectiveness.
+
+\subsection{Schema-valid nonsense is still nonsense}
+
+A review-receipt validator limited to custody, structure, and syntax can still
+accept semantically impossible combinations. A sound implementation therefore
+needs executable cross-record rules, hostile fixtures, and known-answer
+scoring. The requirement is narrow but important: validation should cover the
+semantics used for a decision, not merely the serialization format. The public
+profile distinguishes schema validation, referential validation, semantic
+invariants, and human review.
+
+\subsection{A metric name does not define a construct}
+
+An evaluation can be technically reproducible yet uninformative if its
+instrument has a floor or ceiling effect, or if it conflates label disagreement
+with the harmful action the label is intended to detect. Measurement design
+must define each scored predicate, test instrument sensitivity, and validate
+the scorer before comparative use. If sensitivity fails, the result identifies
+an instrument limitation only; it supports no claim about usability,
+superiority, human performance, or error reduction. A comparative claim would
+require an appropriate instrument and participants or agents whose freshness,
+key-blinding, exposure, and independence are justified for that claim.
+
+\subsection{Evaluation is claim-specific}
+
+An unsuitable comparative instrument does not block description of the method,
+just as a working validator does not prove the method effective. Evidence
+requirements attach to claims:
+
+\begin{itemize}
+  \item a specification claim requires coherent, inspectable, versioned
+        content;
+  \item an executability claim requires declared runs and machine checks;
+  \item a burden or maintenance claim requires exogenous longitudinal data;
+  \item a usability or superiority claim requires a valid comparative study;
+  \item an adoption claim requires actual adoption evidence; and
+  \item a release claim requires a completed release evidence chain.
+\end{itemize}
+
+This separation keeps an invalid or insensitive measurement from becoming
+either a false positive or an unnecessary universal prerequisite.
+
+\section{Illustrative package snapshots}\label{sec:examples}
+
+The two examples in this section are retrospective snapshots of public
+packages. They illustrate classification and packaging decisions. They are not
+validation studies, independent replications, or evidence that PAPP improves
+research outcomes. Repository identity, citation metadata, and licensing are
+checked at the public metadata boundary; the mathematical source projects are
+not reopened or retested for this revision.
+
+\subsection{C/F Bridge and Atlas}
+
+The C/F Bridge and Atlas package \cite{babanskyyCFBridgeAtlas2026} illustrates
+theorem-transfer discipline. A project of this kind can contain at least five
+different objects that should not share one label:
+
+\begin{enumerate}
+  \item an external theorem statement and its exact citation (\level{CL4} when
+        hypotheses are mapped);
+  \item an internal normalization of notation (metadata plus a reviewed
+        statement mapping);
+  \item finite replay of selected instances (\level{CL2});
+  \item fixed-scope certificate packets when a checker contract is supplied
+        (at most \level{CL3}); and
+  \item unresolved transfers, recorded as \level{CLO} or \level{CLB} rather
+        than silently promoted.
+\end{enumerate}
+
+A registry describing a family of cases is \level{CLM} until it is connected
+to applicable mathematical support. A bounded negative route states the
+searched region and residual positive. The example's value here is not that
+every row has been independently reverified; it is that the method can express
+these different statuses without calling all of them ``verified''.
+
+The evidence snapshot used for this illustration is the reachable commit
+\nolinkurl{5b22955a2162df81a0f04c8571655533d1a692cf}. The repository is public,
+active, MIT-licensed, and supplies citation metadata at that pin. Its current
+availability surface also has a later GitHub Release object at
+\texttt{v1.0.0}. That release points beyond the evidence snapshot and is not
+substituted for the evidence pin or treated as independent validation of PAPP.
+The frozen commit is unsigned, so no
+verified-signature claim is made.
+
+\subsection{The 24-Meet of Lo Shu and Dürer}
+
+The 24-Meet of Lo Shu and Dürer package
+\cite{babanskyyMagic24Meet2026} illustrates finite-atlas discipline. A finite
+classification can combine a mathematical reduction, enumeration code,
+machine-readable atlas, refinement statistics, and public exposition. The
+appropriate record chain distinguishes:
+
+\begin{itemize}
+  \item a theorem proved in the paper (\level{CL5});
+  \item deterministic finite replay of an enumeration (\level{CL2});
+  \item a finite proposition checked against an explicit certificate contract
+        (\level{CL3}, when that contract and trusted base are present);
+  \item descriptive atlas metadata (\level{CLM}); and
+  \item claims deliberately excluded from the package.
+\end{itemize}
+
+The finite domain and equivalence relation are part of the denominator. A
+replay outside the pinned environment may be useful evidence, but it is a new
+run record rather than a retroactive change to the released snapshot. Again,
+the example illustrates the taxonomy; it does not establish comparative
+effectiveness.
+
+The evidence snapshot used here is the reachable commit
+\nolinkurl{0de35801a4b1f2d0d48a9ffb84271916f694f893}. The repository is public,
+active, MIT-licensed, and supplies citation metadata at that pin. The current
+GitHub Release object at \texttt{v1.0.1} records later availability rather
+than the identity of this evidence snapshot. It does not replace the evidence
+pin or independently validate PAPP. This frozen commit is also unsigned, and no
+verified-signature claim is made.
+
+\section{Adoption and migration}\label{sec:adoption}
+
+Migration from the public baseline to \methodversion{} is additive and explicit.
+Existing claim-level identifiers remain valid. Projects MAY retain their
+existing records and add the new fields when a corresponding claim or
+transition is active. No project is automatically adopted into this version.
+
+A practical migration sequence is:
+
+\begin{enumerate}
+  \item pin the current project and package state;
+  \item inventory existing claims and public sentences;
+  \item map sources and artifacts onto the typed spine;
+  \item add scope, knowledge status, denominators, ceilings, and blockers;
+  \item activate only the profiles triggered by intended claims;
+  \item generate scoped review and release records;
+  \item run machine checks and inspect their actual coverage; and
+  \item obtain a separate human release decision.
+\end{enumerate}
+
+Where an old record cannot be mapped without interpretation, it remains
+historical and the new record cites it. Migration MUST NOT rewrite historical
+evidence to make it conform retroactively.
+
+\section{Limitations and threats to validity}\label{sec:limitations}
+
+PAPP has important limitations.
+
+\paragraph{No demonstrated effectiveness.}
+The method has not been shown to reduce mathematical error, review time, or
+maintenance burden relative to alternatives. Its public implementation shows
+that the specified records and checks can be instantiated, not that the method
+is superior or easy to use.
+
+\paragraph{Process cannot replace mathematics.}
+A complete ledger can faithfully record weak evidence. Domain expertise,
+proof, certificate design, numerical analysis, and source criticism remain
+necessary. Process quality and claim truth are different variables.
+
+\paragraph{Validator incompleteness.}
+Machine checks cover declared schemas and invariants. Natural-language scope,
+mathematical equivalence, hypothesis mapping, and subtle overclaim still
+require review. Guardrail scanners can produce both false positives and false
+negatives.
+
+\paragraph{Trusted-base risk.}
+Compilers, parsers, libraries, proof kernels, solvers, hardware, and stored
+models can contain faults or be misidentified. PAPP makes the trusted base
+explicit; it does not eliminate it.
+
+\paragraph{Specification burden.}
+Typed records cost time. Conditional profiles and not-applicable states are
+intended to keep burden proportional, but the burden has not been measured
+longitudinally. Wholesale use of every template is not recommended.
+
+\paragraph{Independence and contamination.}
+Disclosure of exposure does not create independence. Agent evaluations are
+especially vulnerable to shared weights, infrastructure, prompts, caches, and
+development contamination. Comparative claims need purpose-built study
+designs.
+
+\paragraph{Evolving external standards.}
+RO-Crate, SACM, artifact-review policies, supply-chain specifications, and AI
+risk guidance evolve. The method profile pins versions and should be updated
+without implying that an older package was invalid when produced.
+
+\section{A reader's audit procedure}\label{sec:audit}
+
+A reader does not need to trust the method's name. The following sequence tests
+the package directly:
+
+\begin{enumerate}
+  \item read the machine-readable profile and identify the exact Git version;
+  \item locate the exact statement and scope for each important public claim;
+  \item follow support references to source, artifact, proof, replay, or
+        certificate records;
+  \item check that the support ceiling matches the public sentence;
+  \item inspect blockers, defeaters, unknowns, exclusions, and trusted bases;
+  \item verify that review receipts name the exact subjects they approve;
+  \item reproduce checks using the documented environment and distinguish
+        schema, semantic, build, and mathematical results;
+  \item compare the manifest, checksums, manuscript, citation metadata, and
+        intrinsic document status, then inspect external Git/event state separately;
+  \item confirm that the detached receipt covers the exact candidate without
+        rewriting it or granting release authority;
+  \item confirm that any owner release decision is separate from review; and
+  \item if a release is claimed, inspect the real commit, annotated tag,
+        archive, and public locator rather than inferring release from tool
+        success alone.
+\end{enumerate}
+
+If any link is absent, the reader should lower only the affected support
+credit. A missing runtime does not refute a hand proof; an unresolved theorem
+import can block a derived claim without invalidating an unrelated finite
+replay.
 
 \section{Conclusion}
 
-Computational mathematics does not move in one step from idea to theorem. It moves through observations, route plans, experiments, finite replays, certificates, theorem imports, proof obligations, failed searches, draft prose, review, and public communication. When those states are not named, they drift.
+Computational mathematical research needs more than reproducible commands. It
+needs a stable account of what those commands, sources, certificates, proofs,
+reviews, and agents are allowed to mean. PAPP provides that account through a
+typed record spine, explicit claim levels and scopes, claim-triggered profiles,
+fail-closed transitions, scoped review receipts, human authority, and a
+versioned public boundary.
 
-PAPP v4 names them. It gives the project a claim ledger, artifact classes, promotion gates, red-team categories, agent protocols, reviewer packages, and public claim boundaries. The result is not an autonomous theorem prover and not a guarantee that every route will succeed. It is a disciplined way to keep track of what is known, how it is known, what remains blocked, and what may be said publicly.
+The method deliberately preserves distinctions that convenient prose tends to
+erase: identity versus truth, replay versus certificate, finite versus general,
+imported versus internal proof, generator versus authority, technical success
+versus measurement validity, and release candidate versus release. Its public
+companion makes a substantial portion of the contract executable, while the
+limitations state what those checks cannot establish.
 
-The two primary case studies illustrate the range. C/F Bridge shows why theorem-transfer work needs to separate internal theorems, theorem imports, metadata registries, finite replays, fixed-scope certificates, blocked rows, and bounded negatives. Magic 24 shows how a finite-atlas paper can combine a bounded theorem, certified finite propositions, replay commands, public non-claims, and engine-migration metadata without turning a structured finite result into a universal slogan.
+This \methodversion{} document is a versioned method specification and
+implementation candidate. Its bytes do not assert review outcome, owner
+authority, commit, push, tag, archive, publication, or release state. It may
+not be described as empirically superior or as a demonstrated reduction in
+research error.
 
-The supporting vignettes show that the same vocabulary applies outside those two cases. Branch proofs, standalone certificates, theorem-first algebra, deterministic finite audits, conditional reductions, and numerical/asymptotic packages all need claim boundaries.
+\appendix
 
-The central promise of PAPP v4 is not autonomous discovery. It is disciplined continuity: the same object can move from exploration to replay, certificate, proof obligation, paper package, public repository, and public claim while helping preserve what is actually known.
+\section{Minimum machine-readable contracts}\label{app:contracts}
+
+The public repository provides the authoritative JSON Schemas. The following
+compact forms explain their semantic intent; they are not substitutes for the
+schemas.
+
+\subsection{Claim row}
+
+\begin{verbatim}
+claim_id
+statement_id
+statement
+scope { domain, bounds, assumptions, exclusions, version }
+denominator { declared, unit, value }
+claim_level
+claim_ceiling
+support_ceiling
+status
+knowledge_status: known_supported | known_unsupported | unknown | not_applicable
+support_refs[] { record_id, relation, support_ceiling }
+defeaters_or_blockers[]
+public_language { allowed[], qualified[], forbidden[] }
+review_refs[]
+authority_ref
+\end{verbatim}
+
+\subsection{Review receipt}
+
+\begin{verbatim}
+method_version
+record_type
+record_id
+lifecycle_status
+review_id
+review_receipt_id
+project_id
+subject_refs[] { record_id, locator, revision, digest_algorithm, digest }
+subject_manifest { member_record_ids[], digest_algorithm,
+                   digest, canonicalization }
+objective
+method
+included_scope[]
+excluded_scope[]
+checks[18] { check_id=RT-1..RT-18, outcome, evidence_note,
+             candidate_evidence_refs[] }
+findings[] { severity, statement, locator, disposition }
+reviewer { identity_or_role, independence_disclosure, authority,
+           authority_ref, exposure }
+verdict { vocabulary, value, semantics }
+claim_ids[]
+authority_consequence
+timestamp
+nonclaims[]
+\end{verbatim}
+
+\subsection{Software capability}
+
+\begin{verbatim}
+capability_id
+component { identity, revision, digest, entry_point }
+supported_operations[]
+unsupported_operations[]
+runtime { platform, dependencies, external_services, data_or_model_bindings }
+execution_modes { cold, warm, deterministic, stochastic, network }
+diagnostics { success, expected_failures[] }
+verification_refs[]
+readiness { label, meaning, authority_ref }
+\end{verbatim}
+
+\section{Public-language quick reference}\label{app:language}
+
+\begin{table}[htbp]
+\small
+\centering
+\caption{Examples of claim-disciplined language.}
+\begin{tabularx}{\textwidth}{@{}P{0.29\textwidth}P{0.32\textwidth}Y@{}}
+\toprule
+Record state & Safer wording & Wording requiring stronger evidence \\
+\midrule
+\level{CL1} evidence & ``the computation suggests'' & ``the theorem is established'' \\
+\level{CL2} replay & ``reproduces the declared finite run'' & ``independently replicates the result'' \\
+\level{CL3} certificate & ``the checker accepts the finite certificate relative to the stated trusted base'' & ``formally proves the unrestricted theorem'' \\
+\level{CL4} import & ``using Theorem X under the mapped hypotheses'' & ``proved here'' \\
+\level{CLN} bounded negative & ``no witness was found in the declared scope'' & ``no witness exists'' \\
+schema-valid record & ``conforms to schema S'' & ``is semantically correct'' \\
+validator pass & ``declared checks pass'' & ``the project is fully verified'' \\
+versioned reference & ``versioned method reference; inspect external Git/event state'' & ``reviewed or released because the payload says so'' \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Artifact availability}
+
+The public repository accompanying this manuscript contains the method
+profile, schemas, templates, examples, validator, tests, build instructions,
+candidate records for claims, sources, production, exposure, and software
+capability, plus the manifest and checksums. The manifest declares the
+exhaustive payload and the two control files that a detached external receipt
+must cover. The receipt remains external, binds unchanged candidate bytes, and
+does not grant release authority. Citation metadata identifies this versioned
+reference and names the predecessor baseline. Any review,
+owner, commit, push, tag, archive, publication, or release fact must be
+established from the exact external record or Git identity, not from mutable
+state embedded in the payload.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
+
 \end{document}

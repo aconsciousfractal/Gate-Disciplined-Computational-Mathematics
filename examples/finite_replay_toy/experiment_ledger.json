@@ -1,5 +1,9 @@
 {
-  "project_id": "finite-replay-toy",
+  "method_version": "v0.2.0",
+  "record_type": "experiment_ledger",
+  "record_id": "finite-replay-toy-experiment-ledger",
+  "lifecycle_status": "active",
+  "project_id": "toy-parity-project",
   "experiments": [
     {
       "experiment_id": "FRT-E001",
@@ -28,7 +32,14 @@
       "generated_obligations": [],
       "generated_negatives": [],
       "replay_command": "python examples/finite_replay_toy/scripts/replay.py",
-      "hashes": {}
+      "hashes": {},
+      "evidence_class": "finite_replay",
+      "knowledge_status": "known_supported",
+      "denominator": {
+        "declared": true,
+        "unit": "output lines",
+        "value": 4
+      }
     }
   ]
 }

@@ -1,7 +1,89 @@
 {
+  "method_version": "v0.2.0",
+  "method_profile": "papp-method-reference",
+  "record_type": "paper_package_manifest",
+  "record_id": "papp-method-reference-v0-2-0-manifest",
+  "lifecycle_status": "active",
+  "project_id": "papp-method-reference-publication",
   "paper_id": "gate-disciplined-computational-mathematics",
-  "title": "Gate-Disciplined Computational Mathematics: A Provenance-First Protocol for Claim-Safe Research Artifacts",
-  "version": "v0.1.1-public-draft",
+  "title": "PAPP Method Reference: Gate-Disciplined Computational Mathematics for Claim-Disciplined Research",
+  "version": "v0.2.0",
+  "document_status": "versioned_reference",
+  "profile_applicability": [
+    {
+      "profile_id": "core",
+      "state": "active",
+      "rationale": "The candidate binds identity, scope, claims, non-claims, and the external locations of review, owner-authority, and distribution evidence.",
+      "trigger_refs": [
+        "records/method_reference/claim_ledger.json",
+        "records/method_reference/public_claim_boundary.json"
+      ]
+    },
+    {
+      "profile_id": "source_provenance",
+      "state": "active",
+      "rationale": "The manuscript candidate and illustrative snapshot are load-bearing bounded sources.",
+      "trigger_refs": [
+        "records/method_reference/candidate_source_lock.json",
+        "records/method_reference/case_study_source_lock.json"
+      ]
+    },
+    {
+      "profile_id": "replay",
+      "state": "not_applicable",
+      "rationale": "No finite scientific replay is load-bearing support for a claim made by this paper package.",
+      "trigger_refs": []
+    },
+    {
+      "profile_id": "certificate",
+      "state": "not_applicable",
+      "rationale": "No certificate is load-bearing support for a claim made by this paper package.",
+      "trigger_refs": []
+    },
+    {
+      "profile_id": "theorem_import",
+      "state": "not_applicable",
+      "rationale": "The method reference cites prior work but does not promote a claim by importing a theorem.",
+      "trigger_refs": []
+    },
+    {
+      "profile_id": "formal_proof",
+      "state": "not_applicable",
+      "rationale": "No machine-checked formal proof is claimed by this paper package.",
+      "trigger_refs": []
+    },
+    {
+      "profile_id": "negative_route",
+      "state": "not_applicable",
+      "rationale": "The manuscript describes negative-route contracts but this paper package is not itself a terminal research route.",
+      "trigger_refs": []
+    },
+    {
+      "profile_id": "agent_exposure",
+      "state": "active",
+      "rationale": "Agents materially produced the working-tree candidate; role exposure is therefore mandatory even though independence is not claimed.",
+      "trigger_refs": [
+        "records/method_reference/agent_exposure.json"
+      ]
+    },
+    {
+      "profile_id": "software_capability",
+      "state": "active",
+      "rationale": "The bounded execution claim depends on the public validator and hostile-test capability identity.",
+      "trigger_refs": [
+        "records/method_reference/software_capability.json"
+      ]
+    },
+    {
+      "profile_id": "public_release",
+      "state": "active",
+      "rationale": "The package declares a stable contract that keeps review, owner authority, and distribution events external to its bytes.",
+      "trigger_refs": [
+        "paper/paper_package_manifest.json",
+        "records/method_reference/public_claim_boundary.json"
+      ]
+    }
+  ],
   "authors": [
     "Oleksiy Babanskyy"
   ],
@@ -9,34 +91,1144 @@
   "license": "MIT",
   "artifacts": [
     {
-      "path": "paper/gate_disciplined_computational_mathematics.tex",
-      "artifact_type": "manuscript_source",
-      "sha256": "2215288c15cc8640d3fba1dc17d8e26522e65276db55d6c6be1cb61360ab53f1"
+      "artifact_id": "papp-artifact-gitattributes",
+      "path": ".gitattributes",
+      "artifact_type": "repository_metadata",
+      "sha256": "4e939fc8bf1ca7e2f2d939f558d6dc632e227fb88aa74f61cfb5d9bdd202871b",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
     },
     {
-      "path": "paper/refs.bib",
-      "artifact_type": "bibliography",
-      "sha256": "efcb9a6c355271765222c3ab9fc198ab9cd99e9525400d1fee516b4e66397a48"
+      "artifact_id": "papp-artifact-gitignore",
+      "path": ".gitignore",
+      "artifact_type": "repository_metadata",
+      "sha256": "ea98f62cf3f631ab6ee6ee095777c7a728f335309f5f9bef6cd74482da154acf",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
     },
     {
+      "artifact_id": "papp-artifact-changelog-md",
+      "path": "CHANGELOG.md",
+      "artifact_type": "documentation",
+      "sha256": "54d259acedc7fc5c3282cffef8082d8fc2510047b72c38463ff18970d5f1a5d5",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-citation-cff",
+      "path": "CITATION.cff",
+      "artifact_type": "citation_metadata",
+      "sha256": "7413dc4aefad8ebf89833834a0673e36d37bc0b3387dd88d343c595d9d7b3673",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-license",
+      "path": "LICENSE",
+      "artifact_type": "license",
+      "sha256": "7c2e33041c2736468f9f13fe88eff5faa656bb632e1a9e2f95d77929924bcd61",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-readme-md",
+      "path": "README.md",
+      "artifact_type": "documentation",
+      "sha256": "6538a2c8eca875c896745b0a12fcbf57be7a06ef683302fa62900325b9a70912",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-readme-reviewer-md",
+      "path": "README_REVIEWER.md",
+      "artifact_type": "documentation",
+      "sha256": "071cb0b8b68f7ec7534e031d93247d3663c9cbc03409d1ff79ceac6d3020dad6",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-reproduce-md",
+      "path": "REPRODUCE.md",
+      "artifact_type": "documentation",
+      "sha256": "c9697e4a4e44546ebc4b2abffb52902a646a3767597217d0065eeb99b86364e5",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-agents-readme-md",
+      "path": "agents/README.md",
+      "artifact_type": "documentation",
+      "sha256": "538599e61627cf83c787bc3bde953d9847821d329ef98ec3c6cc58cdff2cb021",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-docs-agent-protocols-md",
+      "path": "docs/AGENT_PROTOCOLS.md",
+      "artifact_type": "documentation",
+      "sha256": "16e1329fbc86ff351b614ea503a867085ef11784fcb6378598ee410dde01e320",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-docs-case-studies-md",
+      "path": "docs/CASE_STUDIES.md",
+      "artifact_type": "documentation",
+      "sha256": "026b8f47cc01895b623cdd12e1e00b010e0323ddf2c0b8dac01ca61c7729c969",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C004"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-docs-case-study-snapshot-lock-md",
+      "path": "docs/CASE_STUDY_SNAPSHOT_LOCK.md",
+      "artifact_type": "documentation",
+      "sha256": "6248dd8b868dc33e4d955f63129fe51165c87b9be9a04592a717bd74e8a828ba",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C004"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-docs-claim-levels-md",
+      "path": "docs/CLAIM_LEVELS.md",
+      "artifact_type": "documentation",
+      "sha256": "38c4cf103a1dba360083c413f9a5854bb665b747647a804a417caa86c692bde4",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-docs-export-manifest-md",
+      "path": "docs/EXPORT_MANIFEST.md",
+      "artifact_type": "documentation",
+      "sha256": "77533cf597aea47779fe515c93df13106d8d03d4a0021fdb25a20f3e3867095e",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-docs-paper-package-standard-md",
+      "path": "docs/PAPER_PACKAGE_STANDARD.md",
+      "artifact_type": "documentation",
+      "sha256": "196d10d354fc1f5f7d82fec55a126f833a2cc9835850c4b3991241ed9fa4be1c",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-docs-public-claim-boundary-md",
+      "path": "docs/PUBLIC_CLAIM_BOUNDARY.md",
+      "artifact_type": "documentation",
+      "sha256": "90905e6033c903e23b027d89fe9398c43969e6e372bba12a8d9956b6849d2975",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-docs-public-language-guardrails-md",
+      "path": "docs/PUBLIC_LANGUAGE_GUARDRAILS.md",
+      "artifact_type": "documentation",
+      "sha256": "752992f9c63660619d50874e20e31cf486803984f1508c2d9485ecf4b06c4a1a",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-docs-readme-md",
+      "path": "docs/README.md",
+      "artifact_type": "documentation",
+      "sha256": "2183cea468d73511fd64bd141e0aa2225b0766914c46520bc0b33f49369dc0cf",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-docs-red-team-standard-md",
+      "path": "docs/RED_TEAM_STANDARD.md",
+      "artifact_type": "documentation",
+      "sha256": "23fda7abb0ddaad6346b56a4ec80cbe9dd23a421d3fa790507979320e48eb3c9",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-docs-research-protocol-md",
+      "path": "docs/RESEARCH_PROTOCOL.md",
+      "artifact_type": "documentation",
+      "sha256": "45ff92bc39d9e60a8af11b0c472ba73f44f46ec1692dfb08cb313f0fcbb974d3",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-examples-readme-md",
+      "path": "examples/README.md",
+      "artifact_type": "example",
+      "sha256": "a34bf13bd16e76895345a75e3e8302a3237e11fa80b8c0a91c7bc4efdbfbe758",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-examples-finite-replay-toy-readme-md",
+      "path": "examples/finite_replay_toy/README.md",
+      "artifact_type": "example",
+      "sha256": "7fd84a366b67e960f201bff1ce479e12f45e3f78eac30b75d3fd4669f4dcb7cb",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-examples-finite-replay-toy-reproduce-md",
+      "path": "examples/finite_replay_toy/REPRODUCE.md",
+      "artifact_type": "example",
+      "sha256": "7c9aec37137dfb0252f56a2ec184f5d31470e2ababb896e797aa08e2a38ec024",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-examples-finite-replay-toy-claim-ledger-json",
+      "path": "examples/finite_replay_toy/claim_ledger.json",
+      "artifact_type": "example",
+      "sha256": "da725923fde34718d22b902af2bee44fd073e0e39bd6be97a7769b1b6953b63e",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-examples-finite-replay-toy-experiment-ledger-json",
+      "path": "examples/finite_replay_toy/experiment_ledger.json",
+      "artifact_type": "example",
+      "sha256": "534567bfc815e32ed2cf554999282e7da872fde8b5da9e0713b386fac937e551",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-examples-finite-replay-toy-scripts-replay-py",
+      "path": "examples/finite_replay_toy/scripts/replay.py",
+      "artifact_type": "example",
+      "sha256": "67d18afd171f85be8d6b7be659c0ebadaafdac1d3e9cea27c9fc6d640df3cc26",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-examples-minimal-project-readme-md",
+      "path": "examples/minimal_project/README.md",
+      "artifact_type": "example",
+      "sha256": "b84dd5d95d6cab30aaf80ab2d02b1ddd539ec7c5c012138a1ef0c928b6035453",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-examples-minimal-project-claim-ledger-json",
+      "path": "examples/minimal_project/claim_ledger.json",
+      "artifact_type": "example",
+      "sha256": "feb61135ea8c0793ea878f12664aa7d3750a812127652ffc2263a489f54bec5f",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-examples-minimal-project-experiment-ledger-json",
+      "path": "examples/minimal_project/experiment_ledger.json",
+      "artifact_type": "example",
+      "sha256": "027eebaf2e87648a73cc1fa41ba40f069ee33ef65e0d8b7aa2e878b40aa6cc49",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-examples-minimal-project-paper-package-manifest-json",
+      "path": "examples/minimal_project/paper_package_manifest.json",
+      "artifact_type": "example",
+      "sha256": "abb2931794bc7260a12cf5d203a8d7cfdcdb279c72fb3661f112a667f2a15a7b",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-examples-minimal-project-problem-intake-json",
+      "path": "examples/minimal_project/problem_intake.json",
+      "artifact_type": "example",
+      "sha256": "af464109b5be5a7868217a1875724e981f3e6a49c9d87f44cf5767ca53e0e290",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-examples-minimal-project-public-claim-boundary-json",
+      "path": "examples/minimal_project/public_claim_boundary.json",
+      "artifact_type": "example",
+      "sha256": "d03776a288c663cc1a30b224114eaa4a16ae12acc30b925699f129ec76d92f89",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-examples-minimal-project-red-team-report-json",
+      "path": "examples/minimal_project/red_team_report.json",
+      "artifact_type": "example",
+      "sha256": "da0429b84dd26ba2e01f98bfbba041ca22f8cb9a8ec1b1aaf9e9bba8bf5a05da",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-examples-minimal-project-review-receipt-json",
+      "path": "examples/minimal_project/review_receipt.json",
+      "artifact_type": "example",
+      "sha256": "61f5153d377173f3a59164a07cef030ea4fced427156c09a5f0e7c17c515455d",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-examples-minimal-project-route-plan-json",
+      "path": "examples/minimal_project/route_plan.json",
+      "artifact_type": "example",
+      "sha256": "6cd8189ac377da278b52156b51a42f4a4530e861777fbc56db96225be2c450f7",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-examples-minimal-project-software-capability-json",
+      "path": "examples/minimal_project/software_capability.json",
+      "artifact_type": "example",
+      "sha256": "8e64913232aed590ec9ed491ac60c5fa3fffc2cc3fd5ea1c694e8b5b2de994a3",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-examples-minimal-project-source-lock-json",
+      "path": "examples/minimal_project/source_lock.json",
+      "artifact_type": "example",
+      "sha256": "6a6db1259abebc958d300c1789e68809c014770f643b17d172d1a50a4407d0ac",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-method-profile-json",
+      "path": "method_profile.json",
+      "artifact_type": "method_profile",
+      "sha256": "be2149b25128fd02c121c9b75028beb46647bbb144488ae96f9bc21ba8ac1487",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C001",
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-paper-build-md",
+      "path": "paper/BUILD.md",
+      "artifact_type": "paper_support",
+      "sha256": "a2a34e530d30e9b78e9f06c2412c8c1bddea3ac6e0183f780c0ffd9ea32e0076",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-paper-readme-md",
+      "path": "paper/README.md",
+      "artifact_type": "paper_support",
+      "sha256": "b5bdb469915ab702100a18b52cd0ecfb7a0edb25a5440ee8bc8ca34120d786e6",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-paper-gate-disciplined-computational-mathematics-pdf",
       "path": "paper/gate_disciplined_computational_mathematics.pdf",
       "artifact_type": "built_pdf",
-      "sha256": "1534e2a695ac40af081c42697d464a577dabe7f58c1086c372f3789cf66879de",
-      "replay_command": "see paper/BUILD.md (rebuilds are not byte-reproducible)"
+      "sha256": "4df383ae23c37a8fa02f6cc112716098147024270a89fd30cea736a019395a16",
+      "source_state": "bound",
+      "reproduction_state": "reproduced",
+      "claim_ids": [
+        "PMR-C001",
+        "PMR-C002",
+        "PMR-C003",
+        "PMR-C004"
+      ],
+      "source_ref": "papp-artifact-paper-gate-disciplined-computational-mathematics-tex"
     },
     {
-      "path": "paper/BUILD.md",
-      "artifact_type": "build_notes",
-      "sha256": "b01c9814fd0e5676d0cf3f9973fd6f55f79d949abf5cb5f3185c9aeb7eea605a"
+      "artifact_id": "papp-artifact-paper-gate-disciplined-computational-mathematics-tex",
+      "path": "paper/gate_disciplined_computational_mathematics.tex",
+      "artifact_type": "manuscript_source",
+      "sha256": "1bec3b5b353808d606f91681ea57a46a74a0a2463063b20948c2c099422214a1",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C001",
+        "PMR-C002",
+        "PMR-C004"
+      ]
     },
     {
-      "path": "paper/README.md",
-      "artifact_type": "reviewer_guide",
-      "sha256": "587d6800c1210d36b1a0a46ad0297ee7823511c43c8a70ad4e62df0e4fb9bfc9"
+      "artifact_id": "papp-artifact-paper-refs-bib",
+      "path": "paper/refs.bib",
+      "artifact_type": "bibliography",
+      "sha256": "39b829f3e9e7aec022cd5bfc67354170f57e31bfc5628a88627a88e4f48b3537",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C001",
+        "PMR-C002",
+        "PMR-C004"
+      ]
     },
     {
-      "path": "docs/CASE_STUDY_SNAPSHOT_LOCK.md",
-      "artifact_type": "evidence_snapshot_lock"
+      "artifact_id": "papp-artifact-records-method-reference-agent-exposure-json",
+      "path": "records/method_reference/agent_exposure.json",
+      "artifact_type": "governed_record",
+      "sha256": "e656a179d3001e5247fbaec84dfcecd249e3e21cd25e243168487221b5b670f6",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-records-method-reference-candidate-source-lock-json",
+      "path": "records/method_reference/candidate_source_lock.json",
+      "artifact_type": "governed_record",
+      "sha256": "416380b265ec5355a999668808d36375ce461274606ca96d7583fe5093c8bbed",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C001",
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-records-method-reference-case-study-source-lock-json",
+      "path": "records/method_reference/case_study_source_lock.json",
+      "artifact_type": "governed_record",
+      "sha256": "6838970f1d14ba74e2607230f5f67ea7609621ae6b3ee956a7e50e789d68b391",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C004"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-records-method-reference-claim-ledger-json",
+      "path": "records/method_reference/claim_ledger.json",
+      "artifact_type": "governed_record",
+      "sha256": "4b99c7fffee9c259b9472d9d0cb637e7a784419fc5ed71ced5e69c9586501af2",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C001",
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-records-method-reference-experiment-ledger-json",
+      "path": "records/method_reference/experiment_ledger.json",
+      "artifact_type": "governed_record",
+      "sha256": "771cd6cd15e575ac3be859790328da5889c96779f24a05b560e1c9d385923010",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-records-method-reference-problem-intake-json",
+      "path": "records/method_reference/problem_intake.json",
+      "artifact_type": "governed_record",
+      "sha256": "0171804675a86970c7df3718eb5637b3c30e3200ce163c404a1bb87698b0d6eb",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-records-method-reference-public-claim-boundary-json",
+      "path": "records/method_reference/public_claim_boundary.json",
+      "artifact_type": "governed_record",
+      "sha256": "61916eac600234c98330698deeda4f4a929194f9fb40d9325dcd0b7c4e5e489a",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C001",
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-records-method-reference-route-plan-json",
+      "path": "records/method_reference/route_plan.json",
+      "artifact_type": "governed_record",
+      "sha256": "7eb90485860974a6d260b130d1c7dce4c44b7efd78b94ee33a066ddc6ffdd221",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-records-method-reference-software-capability-json",
+      "path": "records/method_reference/software_capability.json",
+      "artifact_type": "governed_record",
+      "sha256": "30cdcdd97a802d3afdc31b569e54ae0dafee16ca71271b2401fbf2bbeecb125c",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-schemas-readme-md",
+      "path": "schemas/README.md",
+      "artifact_type": "documentation",
+      "sha256": "409f03994b97844814efab4283f07fa45d3be9c2166aa97873d8c32faacce880",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-schemas-agent-exposure-schema-json",
+      "path": "schemas/agent_exposure.schema.json",
+      "artifact_type": "json_schema",
+      "sha256": "8c022d0929ac0ff203abbfd0b45e0ff75c9eaf14d24b994d42e7d4dfcc1245a1",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-schemas-claim-ledger-schema-json",
+      "path": "schemas/claim_ledger.schema.json",
+      "artifact_type": "json_schema",
+      "sha256": "23d3e011813c702957be3ed34a07f0505de518dc93f67faeac75eb61b4c1499b",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-schemas-experiment-ledger-schema-json",
+      "path": "schemas/experiment_ledger.schema.json",
+      "artifact_type": "json_schema",
+      "sha256": "fd060c4b7d9b3c8ed73b349fb9b44cae660fc5d7f67e16da21a602a76a307f93",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-schemas-paper-package-manifest-schema-json",
+      "path": "schemas/paper_package_manifest.schema.json",
+      "artifact_type": "json_schema",
+      "sha256": "fbcaf31037d7ccadc731f27079665651358302ccbb50af15f4368943e343d6b9",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-schemas-problem-intake-schema-json",
+      "path": "schemas/problem_intake.schema.json",
+      "artifact_type": "json_schema",
+      "sha256": "5c54b0834fffd85355f13eaa0203b5b6f9ea5e3d7b3a665ffc89bda155957a0e",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-schemas-public-claim-boundary-schema-json",
+      "path": "schemas/public_claim_boundary.schema.json",
+      "artifact_type": "json_schema",
+      "sha256": "7c4d16d36fa38ddc39ff744f941f24801b7c340209d9c5c77c3cba5e96796a46",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-schemas-red-team-report-schema-json",
+      "path": "schemas/red_team_report.schema.json",
+      "artifact_type": "json_schema",
+      "sha256": "e63b64faa07a7e4752b1246d50becf12dc6725301e8c6b2210d51e27d48f884c",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-schemas-review-receipt-schema-json",
+      "path": "schemas/review_receipt.schema.json",
+      "artifact_type": "json_schema",
+      "sha256": "b54733f33e1555309e6fe7253182f0ffced5d87fafbdf8a9f93c9ab50026c5b2",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-schemas-route-plan-schema-json",
+      "path": "schemas/route_plan.schema.json",
+      "artifact_type": "json_schema",
+      "sha256": "8cc401f640f9db20aedcf724b395093964eaca712c0e47499bb7fa5f050d462c",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-schemas-software-capability-schema-json",
+      "path": "schemas/software_capability.schema.json",
+      "artifact_type": "json_schema",
+      "sha256": "11466f340cfc471b915e0ae18f89b020da1450520a157e0db3e814ac6eb84e0c",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-schemas-source-lock-schema-json",
+      "path": "schemas/source_lock.schema.json",
+      "artifact_type": "json_schema",
+      "sha256": "be3a7cb55093af5baa029f82e9fb29b0e7094e06da128ce7fd6775f47a73ef29",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-scripts-refresh-candidate-identity-py",
+      "path": "scripts/refresh_candidate_identity.py",
+      "artifact_type": "tooling",
+      "sha256": "1f53dd8db09c19fa8fb49a9392bbdc0d88424d5ef431946b6ecab80782be841b",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-scripts-validate-methodology-py",
+      "path": "scripts/validate_methodology.py",
+      "artifact_type": "tooling",
+      "sha256": "e872e054d204d2e3cef94d1461c54fb02e440d90b7b521bc6811600964e8f32b",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-templates-readme-md",
+      "path": "templates/README.md",
+      "artifact_type": "template",
+      "sha256": "f55277d43cf496e9e6050b760a9a5b4fc02a01567168b2155da8d0b00b2fb668",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-templates-paper-package-readme-md",
+      "path": "templates/paper_package/README.md",
+      "artifact_type": "template",
+      "sha256": "a26fdfc66c4d39fbc6b0a631c92d0073c295723735cf8b90f971d46c5d32e373",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-templates-project-agent-exposure-md",
+      "path": "templates/project/AGENT_EXPOSURE.md",
+      "artifact_type": "template",
+      "sha256": "75e0dcb9c0455ec0de304c102cee5a8e979fc7782ad74b91d0461fe1df110527",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-templates-project-claim-ledger-md",
+      "path": "templates/project/CLAIM_LEDGER.md",
+      "artifact_type": "template",
+      "sha256": "94ea0a13d551637d24967f5af363565cf5daaf95dcb90dfb33e2ee3859edb008",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-templates-project-experiment-ledger-md",
+      "path": "templates/project/EXPERIMENT_LEDGER.md",
+      "artifact_type": "template",
+      "sha256": "6e6b77ebbcb727b015dc262b6d43f127ae6c6e8a839afe5c4d742cc422ffab33",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-templates-project-problem-intake-md",
+      "path": "templates/project/PROBLEM_INTAKE.md",
+      "artifact_type": "template",
+      "sha256": "64fc0c2eb7f6499bf0d5b3e7d9206970d83bdc5742ac3e95f2971b1cc07009de",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-templates-project-public-claim-boundary-md",
+      "path": "templates/project/PUBLIC_CLAIM_BOUNDARY.md",
+      "artifact_type": "template",
+      "sha256": "005fc6b7119b718b5dfbfa8a411ca3aac3d3fe18db1bb9f01258aeb3c1b09042",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-templates-project-readme-reviewer-md",
+      "path": "templates/project/README_REVIEWER.md",
+      "artifact_type": "template",
+      "sha256": "99b0f55ae61285adb9e8fbd89a3b15787e443f8dfeea0d07e906eb2ec45c03b4",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-templates-project-red-team-report-md",
+      "path": "templates/project/RED_TEAM_REPORT.md",
+      "artifact_type": "template",
+      "sha256": "461765fd02eb38a3867848a4eb3c2f7173e3ae09717c2c1f55e616a805be96ce",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-templates-project-review-receipt-md",
+      "path": "templates/project/REVIEW_RECEIPT.md",
+      "artifact_type": "template",
+      "sha256": "609674e227cc42b5daa419bc870259a695580c0e954c263536b085d1e14d416a",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-templates-project-route-plan-md",
+      "path": "templates/project/ROUTE_PLAN.md",
+      "artifact_type": "template",
+      "sha256": "40ae9d628111f90c18be9c6c6abdf32f72bed12d0ef5d780128a5e1f8f3f8c48",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-templates-project-source-lock-md",
+      "path": "templates/project/SOURCE_LOCK.md",
+      "artifact_type": "template",
+      "sha256": "587976dd2085c8f0d687f526f4e163ceb181e6db5471774837206a0c70af1662",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002"
+      ]
+    },
+    {
+      "artifact_id": "papp-artifact-tests-test-validate-methodology-py",
+      "path": "tests/test_validate_methodology.py",
+      "artifact_type": "hostile_test",
+      "sha256": "e3cbada7f67baa979ce3039fd57fff92f9ef135de02c294859dd639f20ba3566",
+      "source_state": "not_applicable",
+      "reproduction_state": "checked_in_only",
+      "claim_ids": [
+        "PMR-C002",
+        "PMR-C003"
+      ]
     }
-  ]
+  ],
+  "trusted_base": [
+    {
+      "component": "MiKTeX pdfTeX and BibTeX",
+      "role": "typeset the manuscript and resolve the bibliography",
+      "revision": "MiKTeX-pdfTeX 1.40.28; BibTeX 0.99e",
+      "claim_boundary": "A clean typesetting transcript establishes build health only; it does not validate methodological or scientific claims."
+    }
+  ],
+  "distribution_contract": [
+    {
+      "relation_id": "papp-method-reference-v0-2-0-distribution-contract",
+      "subject_paths": [
+        ".gitattributes",
+        ".gitignore",
+        "CHANGELOG.md",
+        "CITATION.cff",
+        "LICENSE",
+        "README.md",
+        "README_REVIEWER.md",
+        "REPRODUCE.md",
+        "agents/README.md",
+        "docs/AGENT_PROTOCOLS.md",
+        "docs/CASE_STUDIES.md",
+        "docs/CASE_STUDY_SNAPSHOT_LOCK.md",
+        "docs/CLAIM_LEVELS.md",
+        "docs/EXPORT_MANIFEST.md",
+        "docs/PAPER_PACKAGE_STANDARD.md",
+        "docs/PUBLIC_CLAIM_BOUNDARY.md",
+        "docs/PUBLIC_LANGUAGE_GUARDRAILS.md",
+        "docs/README.md",
+        "docs/RED_TEAM_STANDARD.md",
+        "docs/RESEARCH_PROTOCOL.md",
+        "examples/README.md",
+        "examples/finite_replay_toy/README.md",
+        "examples/finite_replay_toy/REPRODUCE.md",
+        "examples/finite_replay_toy/claim_ledger.json",
+        "examples/finite_replay_toy/experiment_ledger.json",
+        "examples/finite_replay_toy/scripts/replay.py",
+        "examples/minimal_project/README.md",
+        "examples/minimal_project/claim_ledger.json",
+        "examples/minimal_project/experiment_ledger.json",
+        "examples/minimal_project/paper_package_manifest.json",
+        "examples/minimal_project/problem_intake.json",
+        "examples/minimal_project/public_claim_boundary.json",
+        "examples/minimal_project/red_team_report.json",
+        "examples/minimal_project/review_receipt.json",
+        "examples/minimal_project/route_plan.json",
+        "examples/minimal_project/software_capability.json",
+        "examples/minimal_project/source_lock.json",
+        "method_profile.json",
+        "paper/BUILD.md",
+        "paper/README.md",
+        "paper/SHA256SUMS.txt",
+        "paper/gate_disciplined_computational_mathematics.pdf",
+        "paper/gate_disciplined_computational_mathematics.tex",
+        "paper/paper_package_manifest.json",
+        "paper/refs.bib",
+        "records/method_reference/agent_exposure.json",
+        "records/method_reference/candidate_source_lock.json",
+        "records/method_reference/case_study_source_lock.json",
+        "records/method_reference/claim_ledger.json",
+        "records/method_reference/experiment_ledger.json",
+        "records/method_reference/problem_intake.json",
+        "records/method_reference/public_claim_boundary.json",
+        "records/method_reference/route_plan.json",
+        "records/method_reference/software_capability.json",
+        "schemas/README.md",
+        "schemas/agent_exposure.schema.json",
+        "schemas/claim_ledger.schema.json",
+        "schemas/experiment_ledger.schema.json",
+        "schemas/paper_package_manifest.schema.json",
+        "schemas/problem_intake.schema.json",
+        "schemas/public_claim_boundary.schema.json",
+        "schemas/red_team_report.schema.json",
+        "schemas/review_receipt.schema.json",
+        "schemas/route_plan.schema.json",
+        "schemas/software_capability.schema.json",
+        "schemas/source_lock.schema.json",
+        "scripts/refresh_candidate_identity.py",
+        "scripts/validate_methodology.py",
+        "templates/README.md",
+        "templates/paper_package/README.md",
+        "templates/project/AGENT_EXPOSURE.md",
+        "templates/project/CLAIM_LEDGER.md",
+        "templates/project/EXPERIMENT_LEDGER.md",
+        "templates/project/PROBLEM_INTAKE.md",
+        "templates/project/PUBLIC_CLAIM_BOUNDARY.md",
+        "templates/project/README_REVIEWER.md",
+        "templates/project/RED_TEAM_REPORT.md",
+        "templates/project/REVIEW_RECEIPT.md",
+        "templates/project/ROUTE_PLAN.md",
+        "templates/project/SOURCE_LOCK.md",
+        "tests/test_validate_methodology.py"
+      ],
+      "subject_identity": "payload_manifest_checksum_content_addressed",
+      "review_receipt_location": "detached_external_record",
+      "owner_authority_location": "separate_external_owner_event",
+      "distribution_event_location": "external_git_history_or_distribution_receipt",
+      "boundary_ref": "PMR-BOUNDARY-001"
+    }
+  ],
+  "governed_claim_ids": [
+    "PMR-C001",
+    "PMR-C002",
+    "PMR-C003",
+    "PMR-C004"
+  ],
+  "production_disclosure": {
+    "agent_assisted": true,
+    "record_ref": "PMR-AGENT-001",
+    "record_path": "records/method_reference/agent_exposure.json",
+    "independence_state": "not_established"
+  },
+  "inventory_scope": {
+    "mode": "exhaustive_payload",
+    "root": ".",
+    "selection_rule": "all_regular_files_except_declared_control_paths_and_generated_exclusions",
+    "payload_count": 79,
+    "control_paths": [
+      "paper/paper_package_manifest.json",
+      "paper/SHA256SUMS.txt"
+    ],
+    "generated_exclusions": [
+      ".aux",
+      ".bbl",
+      ".blg",
+      ".fdb_latexmk",
+      ".fls",
+      ".log",
+      ".out",
+      ".pyc",
+      ".pyo",
+      ".synctex.gz",
+      ".toc",
+      ".DS_Store",
+      "Thumbs.db",
+      ".git/",
+      "__pycache__/"
+    ]
+  },
+  "checksum_relation": {
+    "artifact_id": "papp-method-reference-checksum-set",
+    "path": "paper/SHA256SUMS.txt",
+    "algorithm": "sha256",
+    "coverage": "payload_plus_manifest_excluding_checksum_self",
+    "manifest_path": "paper/paper_package_manifest.json",
+    "ordering": "global_posix_utf8_bytewise_path_order_v1",
+    "self_exclusion_reason": "A checksum file cannot contain a stable digest of its own bytes; a detached final review receipt can bind the unchanged candidate."
+  },
+  "review_subject_contract": {
+    "subject_count": 81,
+    "subject_paths": [
+      ".gitattributes",
+      ".gitignore",
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "LICENSE",
+      "README.md",
+      "README_REVIEWER.md",
+      "REPRODUCE.md",
+      "agents/README.md",
+      "docs/AGENT_PROTOCOLS.md",
+      "docs/CASE_STUDIES.md",
+      "docs/CASE_STUDY_SNAPSHOT_LOCK.md",
+      "docs/CLAIM_LEVELS.md",
+      "docs/EXPORT_MANIFEST.md",
+      "docs/PAPER_PACKAGE_STANDARD.md",
+      "docs/PUBLIC_CLAIM_BOUNDARY.md",
+      "docs/PUBLIC_LANGUAGE_GUARDRAILS.md",
+      "docs/README.md",
+      "docs/RED_TEAM_STANDARD.md",
+      "docs/RESEARCH_PROTOCOL.md",
+      "examples/README.md",
+      "examples/finite_replay_toy/README.md",
+      "examples/finite_replay_toy/REPRODUCE.md",
+      "examples/finite_replay_toy/claim_ledger.json",
+      "examples/finite_replay_toy/experiment_ledger.json",
+      "examples/finite_replay_toy/scripts/replay.py",
+      "examples/minimal_project/README.md",
+      "examples/minimal_project/claim_ledger.json",
+      "examples/minimal_project/experiment_ledger.json",
+      "examples/minimal_project/paper_package_manifest.json",
+      "examples/minimal_project/problem_intake.json",
+      "examples/minimal_project/public_claim_boundary.json",
+      "examples/minimal_project/red_team_report.json",
+      "examples/minimal_project/review_receipt.json",
+      "examples/minimal_project/route_plan.json",
+      "examples/minimal_project/software_capability.json",
+      "examples/minimal_project/source_lock.json",
+      "method_profile.json",
+      "paper/BUILD.md",
+      "paper/README.md",
+      "paper/SHA256SUMS.txt",
+      "paper/gate_disciplined_computational_mathematics.pdf",
+      "paper/gate_disciplined_computational_mathematics.tex",
+      "paper/paper_package_manifest.json",
+      "paper/refs.bib",
+      "records/method_reference/agent_exposure.json",
+      "records/method_reference/candidate_source_lock.json",
+      "records/method_reference/case_study_source_lock.json",
+      "records/method_reference/claim_ledger.json",
+      "records/method_reference/experiment_ledger.json",
+      "records/method_reference/problem_intake.json",
+      "records/method_reference/public_claim_boundary.json",
+      "records/method_reference/route_plan.json",
+      "records/method_reference/software_capability.json",
+      "schemas/README.md",
+      "schemas/agent_exposure.schema.json",
+      "schemas/claim_ledger.schema.json",
+      "schemas/experiment_ledger.schema.json",
+      "schemas/paper_package_manifest.schema.json",
+      "schemas/problem_intake.schema.json",
+      "schemas/public_claim_boundary.schema.json",
+      "schemas/red_team_report.schema.json",
+      "schemas/review_receipt.schema.json",
+      "schemas/route_plan.schema.json",
+      "schemas/software_capability.schema.json",
+      "schemas/source_lock.schema.json",
+      "scripts/refresh_candidate_identity.py",
+      "scripts/validate_methodology.py",
+      "templates/README.md",
+      "templates/paper_package/README.md",
+      "templates/project/AGENT_EXPOSURE.md",
+      "templates/project/CLAIM_LEDGER.md",
+      "templates/project/EXPERIMENT_LEDGER.md",
+      "templates/project/PROBLEM_INTAKE.md",
+      "templates/project/PUBLIC_CLAIM_BOUNDARY.md",
+      "templates/project/README_REVIEWER.md",
+      "templates/project/RED_TEAM_REPORT.md",
+      "templates/project/REVIEW_RECEIPT.md",
+      "templates/project/ROUTE_PLAN.md",
+      "templates/project/SOURCE_LOCK.md",
+      "tests/test_validate_methodology.py"
+    ],
+    "canonicalization": "json-nfc-utf8-sort-keys-compact-exact-five-field-subject-refs-global-posix-utf8-bytewise-locator-order-v2",
+    "digest_state": "computed_in_detached_review_receipt"
+  }
 }

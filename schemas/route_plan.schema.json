@@ -1,29 +1,66 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics/schemas/route_plan.schema.json",
   "title": "PAPP Route Plan",
+  "description": "Additive v0.2.0 contract; cross-record authority resolution is enforced by the reference validator.",
   "type": "object",
   "required": ["project_id", "routes"],
   "properties": {
-    "project_id": {"type": "string"},
+    "method_version": {"type": "string"},
+    "record_type": {"const": "route_plan"},
+    "record_id": {"type": "string", "minLength": 1},
+    "lifecycle_status": {"enum": ["draft", "active", "hold", "superseded", "retired"]},
+    "project_id": {"type": "string", "minLength": 1},
     "routes": {
       "type": "array",
       "items": {
         "type": "object",
         "required": ["route_id", "hypothesis", "status"],
         "properties": {
-          "route_id": {"type": "string"},
-          "hypothesis": {"type": "string"},
+          "route_id": {"type": "string", "minLength": 1},
+          "hypothesis": {"type": "string", "minLength": 1},
           "dependencies": {"type": "array", "items": {"type": "string"}},
           "cost": {"type": "string"},
           "expected_evidence": {"type": "string"},
           "failure_mode": {"type": "string"},
           "stop_condition": {"type": "string"},
-          "status": {
-            "type": "string",
-            "enum": ["active", "pending", "deferred", "blocked", "retired"]
+          "status": {"enum": ["active", "pending", "deferred", "closed", "blocked", "retired"]},
+          "terminal_state": {"enum": ["open", "closed", "blocked", "retired"]},
+          "residual_positive": {"type": "array", "items": {"type": "string"}},
+          "human_reopen": {
+            "type": "object",
+            "required": ["allowed", "authority_required"],
+            "properties": {
+              "allowed": {"type": "boolean"},
+              "authority_required": {"type": "boolean"},
+              "authority_ref": {"type": ["string", "null"]},
+              "reopen_condition": {"type": "string"}
+            },
+            "allOf": [
+              {
+                "if": {"properties": {"allowed": {"const": true}}, "required": ["allowed"]},
+                "then": {
+                  "properties": {"authority_required": {"const": true}, "authority_ref": {"type": "string", "minLength": 1}},
+                  "required": ["authority_ref", "reopen_condition"]
+                }
+              }
+            ]
           }
-        }
+        },
+        "allOf": [
+          {"if": {"properties": {"status": {"enum": ["active", "pending", "deferred"]}}, "required": ["status"]}, "then": {"properties": {"terminal_state": {"const": "open"}}}},
+          {"if": {"properties": {"status": {"const": "closed"}}, "required": ["status"]}, "then": {"properties": {"terminal_state": {"const": "closed"}}}},
+          {"if": {"properties": {"status": {"const": "blocked"}}, "required": ["status"]}, "then": {"properties": {"terminal_state": {"const": "blocked"}}}},
+          {"if": {"properties": {"status": {"const": "retired"}}, "required": ["status"]}, "then": {"properties": {"terminal_state": {"const": "retired"}}}},
+          {"if": {"properties": {"terminal_state": {"const": "open"}}, "required": ["terminal_state"]}, "then": {"properties": {"human_reopen": {"properties": {"allowed": {"const": false}}}}}}
+        ]
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"method_version": {"const": "v0.2.0"}}, "required": ["method_version"]},
+      "then": {"required": ["record_type", "record_id", "lifecycle_status"], "properties": {"routes": {"items": {"required": ["terminal_state", "residual_positive", "human_reopen"]}}}}
+    }
+  ]
 }

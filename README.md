@@ -1,91 +1,119 @@
-# Gate-Disciplined Computational Mathematics
+# PAPP Method Reference
 
-Companion repository for the paper "Gate-Disciplined Computational
-Mathematics: A Provenance-First Protocol for Claim-Safe Research Artifacts"
-(public draft in `paper/`) and home of the public PAPP Methodology export.
+This repository contains the PAPP Method Reference: a gate-disciplined method
+for connecting research questions, sources, computational production,
+artifacts, statements, scoped claims, review, human authority, and public
+release evidence.
 
-PAPP Methodology is a public, reusable protocol for gate-disciplined
-computational research.
+The current method reference is `v0.2.0`, with intrinsic document status
+`versioned_reference`. Review outcome, owner authority, commit, push, tag, archive,
+publication, and other distribution events are deliberately not embedded in
+the payload; consult an exact Git ref and detached event records. Its
+predecessor public baseline is
+`v0.1.1-public-draft` (2026-08-03, commit
+`8c591454ef62d06fd024c196e002b60f068b2b09`).
 
-It is designed for projects where computation, literature, certificates,
-experiments, and prose must remain connected by explicit provenance. The core
-idea is simple:
+## What The Method Does
+
+The core defines a typed logical spine:
 
 ```text
-problem -> source lock -> experiment ledger -> claim ledger -> red team
-        -> reproducible package -> public claim boundary
+source -> work -> production -> artifact -> statement -> applicability -> claim
 ```
 
-PAPP Methodology is not a proof authority, not a generic AI wrapper, and not a
-dump of a private research workbench. It is a public standard for making
-computational research easier to audit, reproduce, review, and publish.
+Every governed claim materializes `statement -> applicability -> claim`. Source,
+work, production, and artifact nodes are materialized when they are
+load-bearing. Missing triggers are declared `not_applicable` at the profile
+boundary; empty evidence records are not manufactured.
 
-## Contents
+The method keeps separate:
 
-- `paper/` - the paper (public draft: LaTeX source, bibliography, built PDF, build notes).
-- `docs/` - public method documents.
-- `templates/` - project and paper-package templates.
-- `schemas/` - JSON schemas for core ledgers and reports.
-- `agents/` - protocol descriptions for schema-first research agents.
-- `examples/` - minimal standalone examples.
-- `scripts/` - validation utilities for the public methodology export.
+- statement, scope, bounds, assumptions, exclusions, and version;
+- denominator and knowledge status;
+- claim level, claim ceiling, and support ceiling;
+- subject identity, review outcome, and reviewer authority;
+- agent execution authority, claim-promotion authority, and release authority;
+- software identity, execution evidence, and release readiness.
 
-The agent and red-team materials in this repository are normative public
-protocols, schemas, and examples. They are not agent records, private-project
-logs, or authority to promote mathematical claims.
+## Profiles
 
-## Paper
+`core` applies to every record that opts into `v0.2.0`. Conditional
+profiles activate only when their trigger is present:
 
-The paper is included as a public draft in `paper/` (LaTeX source,
-bibliography, built PDF); see `paper/README.md` for status and claim
-boundary, and `paper/BUILD.md` to rebuild the PDF. To cite it, use the
-`preferred-citation` entry in `CITATION.cff`.
+1. `core`
+2. `source_provenance`
+3. `replay`
+4. `certificate`
+5. `theorem_import`
+6. `formal_proof`
+7. `negative_route`
+8. `agent_exposure`
+9. `software_capability`
+10. `public_release`
 
-## Start Here
+The machine-readable catalog and public inventory are in
+`method_profile.json`.
 
-1. Read `docs/RESEARCH_PROTOCOL.md`.
-2. Choose the template in `templates/project/`.
-3. Fill `PROBLEM_INTAKE.md`, `SOURCE_LOCK.md`, and `ROUTE_PLAN.md`.
-4. Record experiments in `EXPERIMENT_LEDGER.md`.
-5. Track claim status in `CLAIM_LEDGER.md`.
-6. Run the red-team checklist before public claims are made.
+This repository is also the method's own governed candidate. Its core,
+source-provenance, agent-exposure, software-capability, and public-release
+profiles are active and point to concrete records under
+`records/method_reference/`. The remaining profiles are explicitly
+`not_applicable` because no corresponding scientific claim is made.
+
+## Repository Surface
+
+- `paper/` — manuscript source, bibliography, checked-in PDF, build notes, and
+  package integrity records.
+- `docs/` — method reference documents and public claim boundaries.
+- `schemas/` — eleven additive serialized-record contracts, including exact
+  review receipts, public claim boundaries, software capability, and exposure.
+- `templates/` — project and paper-package starting points.
+- `examples/` — one self-contained toy project with a bounded replay.
+- `records/` — the non-empty self-application record set for this exact
+  candidate.
+- `scripts/` — deterministic identity refresh and read-only reference
+  validation.
+- `tests/` — normal and hostile validator tests.
+
+The two historical case-study snapshots are illustrative only. They are not
+validation, comparative evidence, an adoption claim, or a substitute for an
+exact source/review/release record.
 
 ## Validate
 
-The validator is a smoke check: required files, required JSON keys,
-selected enums, and public-language patterns. It is not a full JSON Schema
-(Draft 2020-12) validator. Run:
+Install the schema dependency, then run from the repository root:
 
 ```bash
-python scripts/validate_methodology.py
+python -m pip install jsonschema
+python -B scripts/refresh_candidate_identity.py --check
+python -B scripts/validate_methodology.py
+python -B -m unittest discover -s tests -p "test_*.py"
+python -O -B -m unittest discover -s tests -p "test_*.py"
 ```
 
-Expected result:
+The validator fails closed when `jsonschema` is unavailable. A passing result
+means only that the declared inventory, schemas, identities, references,
+digests, language boundaries, and package-integrity checks passed. It does not
+establish mathematical truth, reviewer independence, usability, superiority,
+adoption, claim-promotion authority, owner identity, or release authority.
 
-```text
-paper-package integrity: pass (6 files)
-papp-methodology validation: pass (18 JSON files, 9 templates, 9 example files)
-```
+See `REPRODUCE.md` and root `README_REVIEWER.md` for the portable command
+sequence, optional toy replay, exact detached review receipt, and ordinary
+owner-controlled Git distribution boundary. After a substantive edit, only the
+author runs the explicit `--write` identity operation; formal review uses
+`--check` and never repairs or rewrites candidate bytes. Review success does
+not authorize or prove a commit, tag, push, archive, or release.
 
-## Public Language
+## Avoid
 
-Use:
+- Do not describe an agent as an autonomous theorem prover.
+- Do not call any result an agent-approved theorem.
+- Do not say that finite replay proves an unbounded theorem.
+- Do not treat a digest, metadata row, receipt, or validator pass as proof.
 
-```text
-guarded, provenance-first computational research workflow
-```
+## License And Citation
 
-Avoid:
-
-```text
-ungated automatic proof authority
-agent-approved theorem
-bounded replay alone establishes a general theorem
-```
-
-## Status
-
-This export is the self-contained public-methodology package for PAPP v4. It
-contains methodology, templates, schemas, gate language, examples, validation
-code, and the companion paper draft. No private path or undistributed project
-workspace is required to read or validate it.
+The repository is MIT licensed. `CITATION.cff` describes
+`v0.2.0` without asserting a distribution event and names
+`v0.1.1-public-draft` as its predecessor baseline. Cite the exact Git version
+or commit actually used.

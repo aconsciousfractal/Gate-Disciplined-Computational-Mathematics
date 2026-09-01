@@ -1,0 +1,34 @@
+{
+  "method_version": "v0.2.0",
+  "record_type": "agent_exposure",
+  "record_id": "PMR-AGENT-001",
+  "lifecycle_status": "active",
+  "project_id": "papp-method-reference-publication",
+  "work_id": "PMR-WORK-001",
+  "production_ids": ["PMR-EXP-001", "PMR-EXP-002"],
+  "production_mode": "agent_assisted",
+  "material_roles": [
+    {
+      "role_id": "PMR-ROLE-AGENT-ASSISTED-PRODUCTION",
+      "role_type": "agent_assisted_production",
+      "function": "produce and verify the public manuscript, contracts, records, validator, and tests",
+      "material_seen": ["public v0.1.1 baseline", "public candidate materials", "declared public boundary"],
+      "outputs": ["public versioned candidate", "declared verification results"],
+      "authority": "working_tree_production",
+      "independence": "not_independent"
+    }
+  ],
+  "authority_boundary": {
+    "human_owner_required_for": ["claim promotion", "commit", "push", "tag", "submission", "release"],
+    "agents_may": ["produce bounded working-tree changes", "run declared checks", "report findings"],
+    "agents_must_not": ["claim reviewer independence", "promote claims", "authorize release", "widen the public boundary"],
+    "release_authority": "not_granted"
+  },
+  "independence_statement": "Agent-assisted production is disclosed because material participation occurred. This record makes no claim of reviewer independence or independent replication.",
+  "claim_ids": ["PMR-C001", "PMR-C002", "PMR-C003", "PMR-C004"],
+  "nonclaims": [
+    "Agent-assisted production does not establish independent replication.",
+    "This record does not grant claim promotion, commit, push, tag, submission, or release authority.",
+    "Review and distribution events are not part of this payload."
+  ]
+}

@@ -1,17 +1,17 @@
 cff-version: 1.2.0
-message: "If you use this repository or the PAPP Methodology, please cite it."
-title: "Gate-Disciplined Computational Mathematics: Paper and PAPP Methodology Export"
+message: "Please cite the exact version or commit used. This metadata describes v0.2.0 and does not assert review, authority, or distribution state."
+title: "PAPP Method Reference and Gate-Disciplined Computational Mathematics"
 authors:
   - family-names: "Babanskyy"
     given-names: "Oleksiy"
-date-released: "2026-08-03"
+version: "v0.2.0"
 repository-code: "https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics"
 license: "MIT"
 preferred-citation:
-  type: unpublished
-  title: "Gate-Disciplined Computational Mathematics: A Provenance-First Protocol for Claim-Safe Research Artifacts"
+  type: generic
+  title: "Gate-Disciplined Computational Mathematics: A Provenance-First Protocol for Claim-Disciplined Research Artifacts"
   authors:
     - family-names: "Babanskyy"
       given-names: "Oleksiy"
   year: 2026
-  notes: "Companion methodology paper, public-draft maintenance release v0.1.1-public-draft; the draft is included in paper/, and this repository is its self-contained methodology export."
+  notes: "Versioned method reference. Review, owner authority, and distribution events are external to these payload bytes. The predecessor public baseline is v0.1.1-public-draft."

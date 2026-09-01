@@ -6,3 +6,7 @@ paper/*.log
 paper/*.out
 paper/*.synctex.gz
 paper/*.toc
+
+# Python validator/test bytecode
+__pycache__/
+*.py[cod]

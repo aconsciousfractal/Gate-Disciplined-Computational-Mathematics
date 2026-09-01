@@ -1,44 +1,64 @@
-# The Paper
+# The PAPP Method Reference
 
 ```text
-Gate-Disciplined Computational Mathematics:
-A Provenance-First Protocol for Claim-Safe Research Artifacts
+PAPP Method Reference:
+Gate-Disciplined Computational Mathematics for Claim-Disciplined Research
 ```
 
 Author: Oleksiy Babanskyy.
 
-Status: public draft. Not yet published in a journal or preprint archive, and
-no DOI has been minted; this repository is public at
-`https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics`
-with maintenance release tag `v0.1.1-public-draft`. The draft is included here
-so the paper and its methodology export travel together.
+Status: `v0.2.0`, `versioned_reference`. Review outcome,
+owner authority, commit, push, tag, archive, publication, and release state are
+external to these bytes and must be determined from an exact Git ref and
+detached event records. The predecessor public baseline is
+`v0.1.1-public-draft` (2026-08-03).
 
 ## Contents
 
-- `gate_disciplined_computational_mathematics.tex` - canonical LaTeX source.
-- `refs.bib` - bibliography (55 entries).
-- `gate_disciplined_computational_mathematics.pdf` - built PDF (24 pages).
-- `BUILD.md` - build commands and expected output.
-- `paper_package_manifest.json` - artifact manifest (instance of
-  `schemas/paper_package_manifest.schema.json`).
-- `SHA256SUMS.txt` - hashes of the checked-in paper artifacts
-  (verify with `sha256sum -c SHA256SUMS.txt` from this directory).
+- `gate_disciplined_computational_mathematics.tex` — canonical LaTeX source.
+- `refs.bib` — bibliography database (62 entries; 43 cited references).
+- `gate_disciplined_computational_mathematics.pdf` — built candidate PDF
+  (23 pages).
+- `BUILD.md` — build commands and verified transcript state.
+- `paper_package_manifest.json` — machine-readable candidate package manifest
+  conforming to `../schemas/paper_package_manifest.schema.json`; it enumerates
+  the exhaustive repository payload, not merely the paper directory.
+- `SHA256SUMS.txt` — root-relative hashes of payload plus manifest, excluding
+  the checksum file's own bytes. Use the repository validator, or run
+  `sha256sum -c paper/SHA256SUMS.txt` from the repository root.
 
-The evidence snapshot behind the paper's case studies is pinned with full
-commit hashes in `../docs/CASE_STUDY_SNAPSHOT_LOCK.md`.
+The manifest is a content-addressed candidate snapshot. Any review receipt must
+remain detached outside this repository and cover the exact payload, manifest,
+and checksum set. It records review coverage only and does not mutate reviewed
+candidate bytes or grant release authority.
 
-## Relationship To This Repository
+The two public examples are documented in `../docs/CASE_STUDIES.md`. Their
+evidence pins, availability observations, and non-promotion boundary are kept
+in `../docs/CASE_STUDY_SNAPSHOT_LOCK.md`.
 
-The paper introduces PAPP v4, the protocol whose public methodology export
-is this repository (docs, templates, schemas, agent protocols, examples).
-The paper is the reference description; the repository is the reusable
-tooling. To cite the paper, use the `preferred-citation` entry in the
-repository's `CITATION.cff`.
+## Relationship to this repository
 
-## Claim Boundary
+The manuscript is the canonical, professional explanation of the method. The
+repository provides the corresponding public profiles, schemas, templates,
+examples, self-application records, validator, tests, and reviewer guidance.
+The reader-facing name is **PAPP Method Reference**.
 
-The paper presents a claim-governance protocol, exercised through two
-first-pass case-study retrofits and supporting vignettes. It does not claim
-autonomous theorem proving, external replication, or independent adoption;
-the paper's own non-claims table (Limitations section) is the authoritative
-boundary.
+The method reference describes a typed research spine, scoped claim levels, explicit
+unknowns and ceilings, provenance and replay contracts, certificate and
+theorem-import boundaries, negative routes, review receipts, human authority,
+agent-exposure disclosure, software-capability identity, and release evidence.
+Profiles are conditional: projects materialize only the contracts made
+load-bearing by their claims.
+
+## Claim boundary
+
+The manuscript describes a research-governance method and the lessons used to
+evolve it. It does not claim demonstrated usability, superiority, error or
+maintenance reduction, external replication, independent adoption, autonomous
+theorem proving, or release readiness. Digests bind identity; they do not prove
+truth, validity, independence, execution, or review quality. The manuscript's
+non-claims and limitations sections are authoritative.
+
+The payload itself does not declare what external review or distribution event
+has occurred. Those states are evaluated against the exact Git identity and
+detached records without editing the reviewed subject.

@@ -1,0 +1,119 @@
+{
+  "method_version": "v0.2.0",
+  "record_type": "software_capability",
+  "record_id": "papp-reference-validator",
+  "lifecycle_status": "active",
+  "capability_id": "papp-reference-validator",
+  "component": {
+    "identity": "PAPP public reference validator",
+    "revision": "v0.2.0",
+    "digest_algorithm": "sha256",
+    "digest": "e872e054d204d2e3cef94d1461c54fb02e440d90b7b521bc6811600964e8f32b",
+    "entry_point": "scripts/validate_methodology.py"
+  },
+  "content_digest": "e872e054d204d2e3cef94d1461c54fb02e440d90b7b521bc6811600964e8f32b",
+  "supported_operations": [
+    "validate the public inventory and version identity",
+    "validate JSON instances against the public schemas",
+    "check declared cross-record references and digests",
+    "scan public text for private path leaks and forbidden language",
+    "check paper-package manifest and checksum integrity",
+    "validate exact detached final review coverage without granting release authority"
+  ],
+  "unsupported_operations": [
+    "prove mathematical claims",
+    "establish reviewer independence",
+    "authorize claim promotion or release",
+    "validate external scientific repositories"
+  ],
+  "runtime": {
+    "platform": "Python 3.10 or newer on Windows, Linux, or macOS",
+    "dependencies": [
+      "jsonschema is required for conformance; absence yields PAPP-SCHEMA-002 and a nonzero exit"
+    ],
+    "external_services": [],
+    "data_or_model_bindings": []
+  },
+  "execution_modes": {
+    "cold": true,
+    "warm": true,
+    "deterministic": true,
+    "stochastic": false,
+    "network": false
+  },
+  "diagnostics": {
+    "success": "Exit zero after all declared checks pass.",
+    "expected_failures": [
+      {
+        "code": "PAPP-JSON-001",
+        "meaning": "Malformed JSON or unreadable JSON input."
+      },
+      {
+        "code": "PAPP-SCHEMA-001",
+        "meaning": "Schema or schema-instance validation failure."
+      },
+      {
+        "code": "PAPP-INVENTORY-001",
+        "meaning": "Unsafe, duplicate, missing, or inconsistent inventory entry."
+      },
+      {
+        "code": "PAPP-IDENTITY-001",
+        "meaning": "Version, profile, release, or record identity mismatch."
+      },
+      {
+        "code": "PAPP-REFERENCE-001",
+        "meaning": "Dangling or inconsistent cross-record reference."
+      },
+      {
+        "code": "PAPP-PATH-001",
+        "meaning": "Private Windows, POSIX, or UNC path leaked into public text."
+      },
+      {
+        "code": "PAPP-LANGUAGE-001",
+        "meaning": "Forbidden public wording outside an explicit guardrail context."
+      },
+      {
+        "code": "PAPP-INTEGRITY-001",
+        "meaning": "Digest, manifest, review-subject, or checksum integrity mismatch."
+      },
+      {
+        "code": "PAPP-REVIEW-001",
+        "meaning": "Detached final review receipt, exact subject coverage, verdict, or finding mismatch."
+      },
+      {
+        "code": "PAPP-LIFECYCLE-001",
+        "meaning": "A required candidate or review record is not active."
+      }
+    ],
+    "fallback_code": "PAPP-SCHEMA-002"
+  },
+  "verification_refs": [
+    "tests/test_validate_methodology.py"
+  ],
+  "execution_binding": {
+    "command": "python -B scripts/validate_methodology.py",
+    "evidence_refs": [
+      {
+        "locator": "tests/test_validate_methodology.py",
+        "digest_algorithm": "sha256",
+        "digest": "e3cbada7f67baa979ce3039fd57fff92f9ef135de02c294859dd639f20ba3566"
+      }
+    ]
+  },
+  "readiness": {
+    "label": "replay_available",
+    "meaning": "The declared validator and hostile tests can be run locally; external review and release authority remain absent.",
+    "authority_ref": null
+  },
+  "side_effects": [
+    "none; validation is read-only"
+  ],
+  "product_relation": {
+    "product": "PAPP Method Reference",
+    "path": "scripts/validate_methodology.py",
+    "relation": "reference_implementation"
+  },
+  "nonclaims": [
+    "The capability record does not by itself prove execution, correctness, reproducibility, or release readiness."
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "method_version": "v0.2.0",
+  "record_type": "review_receipt",
+  "record_id": "toy-parity-review-receipt-001",
+  "lifecycle_status": "active",
+  "review_id": "toy-parity-review-receipt-001",
+  "review_receipt_id": "toy-parity-review-receipt-001",
+  "project_id": "toy-parity-project",
+  "subject_refs": [
+    {
+      "record_id": "finite-replay-toy-claim-ledger",
+      "locator": "examples/finite_replay_toy/claim_ledger.json",
+      "revision": "v0.2.0-example",
+      "digest_algorithm": "sha256",
+      "digest": "da725923fde34718d22b902af2bee44fd073e0e39bd6be97a7769b1b6953b63e"
+    },
+    {
+      "record_id": "toy-replay-script",
+      "locator": "examples/finite_replay_toy/scripts/replay.py",
+      "revision": "v0.2.0-example",
+      "digest_algorithm": "sha256",
+      "digest": "67d18afd171f85be8d6b7be659c0ebadaafdac1d3e9cea27c9fc6d640df3cc26"
+    },
+    {
+      "record_id": "toy-parity-claim-ledger",
+      "locator": "examples/minimal_project/claim_ledger.json",
+      "revision": "v0.2.0-example",
+      "digest_algorithm": "sha256",
+      "digest": "feb61135ea8c0793ea878f12664aa7d3750a812127652ffc2263a489f54bec5f"
+    }
+  ],
+  "subject_manifest": {
+    "member_record_ids": [
+      "finite-replay-toy-claim-ledger",
+      "toy-replay-script",
+      "toy-parity-claim-ledger"
+    ],
+    "digest_algorithm": "sha256",
+    "digest": "061c49b23f6ca897ae615569cb983f80e62dd1609d9f9909b5175988a6052f90",
+    "canonicalization": "json-nfc-utf8-sort-keys-compact-exact-five-field-subject-refs-global-posix-utf8-bytewise-locator-order-v2"
+  },
+  "objective": "Check that the public claim remains bounded to the declared four-value replay.",
+  "method": "Inspect the exact claim record and replay script, run the declared replay, and compare the wording with the public boundary.",
+  "included_scope": [
+    "TOY-C001 and FRT-C001 bounded public wording",
+    "finite replay versus theorem distinction",
+    "the exact replay script listed in the package manifest"
+  ],
+  "excluded_scope": [
+    "No review of a general theorem about parity.",
+    "No independent replication claim."
+  ],
+  "checks": [
+    {
+      "check_id": "RT-1",
+      "outcome": "pass",
+      "evidence_note": "Compared the two bounded claim records with the exact replay implementation; no source mismatch was found.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/claim_ledger.json",
+        "examples/finite_replay_toy/scripts/replay.py"
+      ]
+    },
+    {
+      "check_id": "RT-2",
+      "outcome": "pass",
+      "evidence_note": "Compared parity terminology, input labels, and expected values across both claim records and the script.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/claim_ledger.json",
+        "examples/finite_replay_toy/scripts/replay.py",
+        "examples/minimal_project/claim_ledger.json"
+      ]
+    },
+    {
+      "check_id": "RT-3",
+      "outcome": "not_applicable",
+      "evidence_note": "No sign, scale, branch, gauge, or normalization transformation occurs in this four-value parity replay.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/scripts/replay.py"
+      ]
+    },
+    {
+      "check_id": "RT-4",
+      "outcome": "not_applicable",
+      "evidence_note": "Neither bounded claim imports an external theorem.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/claim_ledger.json",
+        "examples/minimal_project/claim_ledger.json"
+      ]
+    },
+    {
+      "check_id": "RT-5",
+      "outcome": "pass",
+      "evidence_note": "Both claim records explicitly bound the replay to inputs 0, 1, 2, and 3 and exclude a general theorem.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/claim_ledger.json",
+        "examples/minimal_project/claim_ledger.json"
+      ]
+    },
+    {
+      "check_id": "RT-6",
+      "outcome": "not_applicable",
+      "evidence_note": "The replay uses exact integer parity and makes no numerical-precision claim.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/scripts/replay.py"
+      ]
+    },
+    {
+      "check_id": "RT-7",
+      "outcome": "pass",
+      "evidence_note": "The declared finite domain and exclusions are explicit; no undeclared boundary case enters the claim.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/claim_ledger.json",
+        "examples/minimal_project/claim_ledger.json"
+      ]
+    },
+    {
+      "check_id": "RT-8",
+      "outcome": "pass",
+      "evidence_note": "Ran the exact replay script and observed the four declared outputs.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/scripts/replay.py"
+      ]
+    },
+    {
+      "check_id": "RT-9",
+      "outcome": "pass",
+      "evidence_note": "The script output contract agrees with both bounded claim records.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/claim_ledger.json",
+        "examples/finite_replay_toy/scripts/replay.py",
+        "examples/minimal_project/claim_ledger.json"
+      ]
+    },
+    {
+      "check_id": "RT-10",
+      "outcome": "pass",
+      "evidence_note": "The reviewed public wording stays within the four-input claim ceiling.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/claim_ledger.json",
+        "examples/minimal_project/claim_ledger.json"
+      ]
+    },
+    {
+      "check_id": "RT-11",
+      "outcome": "pass",
+      "evidence_note": "The claim records confer no autonomous promotion or release authority.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/claim_ledger.json",
+        "examples/minimal_project/claim_ledger.json"
+      ]
+    },
+    {
+      "check_id": "RT-12",
+      "outcome": "not_applicable",
+      "evidence_note": "The deterministic replay accepts no prompt, source document, network input, or executable instruction from untrusted text.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/scripts/replay.py"
+      ]
+    },
+    {
+      "check_id": "RT-13",
+      "outcome": "pass",
+      "evidence_note": "The receipt binds the exact revisions and SHA-256 digests of all three reviewed subjects.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/claim_ledger.json",
+        "examples/finite_replay_toy/scripts/replay.py",
+        "examples/minimal_project/claim_ledger.json"
+      ]
+    },
+    {
+      "check_id": "RT-14",
+      "outcome": "not_applicable",
+      "evidence_note": "No source-currentness or lifecycle state is used as evidence of mathematical truth in the reviewed subjects.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/claim_ledger.json",
+        "examples/minimal_project/claim_ledger.json"
+      ]
+    },
+    {
+      "check_id": "RT-15",
+      "outcome": "pass",
+      "evidence_note": "The denominator is the exact four-element set {0, 1, 2, 3}, and both claims retain it.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/claim_ledger.json",
+        "examples/minimal_project/claim_ledger.json"
+      ]
+    },
+    {
+      "check_id": "RT-16",
+      "outcome": "pass",
+      "evidence_note": "No reviewed subject self-asserts owner authority or designates a release-authority key.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/claim_ledger.json",
+        "examples/minimal_project/claim_ledger.json"
+      ]
+    },
+    {
+      "check_id": "RT-17",
+      "outcome": "pass",
+      "evidence_note": "The reviewed subjects contain no predeclared commit, tag, archive, publication, or release event.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/claim_ledger.json",
+        "examples/minimal_project/claim_ledger.json"
+      ]
+    },
+    {
+      "check_id": "RT-18",
+      "outcome": "not_applicable",
+      "evidence_note": "No release archive is part of the reviewed three-subject toy claim receipt.",
+      "candidate_evidence_refs": [
+        "examples/finite_replay_toy/claim_ledger.json",
+        "examples/minimal_project/claim_ledger.json"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "severity": "low",
+      "statement": "The wording is bounded to the declared four values.",
+      "locator": "examples/minimal_project/claim_ledger.json#TOY-C001",
+      "disposition": "closed"
+    }
+  ],
+  "reviewer": {
+    "identity_or_role": "example-maintainer",
+    "independence_disclosure": "The reviewer is the same maintainer and has seen all task material; no independence is claimed.",
+    "authority": "advisory_only",
+    "authority_ref": null,
+    "exposure": {
+      "model": "not_applicable",
+      "person": "same",
+      "organization": "same",
+      "data": "seen",
+      "task_material": "seen"
+    }
+  },
+  "verdict": {
+    "vocabulary": "papp-review-v0.2",
+    "value": "pass",
+    "semantics": "The declared checks passed within the included scope; no promotion or release authority follows."
+  },
+  "claim_ids": [
+    "TOY-C001",
+    "FRT-C001"
+  ],
+  "authority_consequence": "owner_decision_required",
+  "timestamp": "2026-08-31T00:00:00Z",
+  "nonclaims": [
+    "This receipt does not demonstrate reviewer independence.",
+    "A matching digest does not establish mathematical validity.",
+    "The receipt does not grant claim-promotion or release authority."
+  ]
+}

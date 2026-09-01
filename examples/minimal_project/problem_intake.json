@@ -1,4 +1,8 @@
 {
+  "method_version": "v0.2.0",
+  "record_type": "problem_intake",
+  "record_id": "toy-parity-problem-intake",
+  "lifecycle_status": "active",
   "problem_id": "toy-parity-project",
   "title": "Toy finite parity replay",
   "source": "Self-contained toy example for methodology validation.",
@@ -19,10 +23,18 @@
   "expected_artifacts": [
     "experiment_ledger.json",
     "claim_ledger.json",
-    "red_team_report.json"
+    "red_team_report.json",
+    "review_receipt.json"
   ],
   "stop_conditions": [
     "Stop if public wording claims an unbounded theorem.",
     "Stop if the replay command is missing."
-  ]
+  ],
+  "authority": {
+    "authority_id": "toy-owner-gate-policy",
+    "owner_decision_role": "A human owner decides claim promotion and release.",
+    "agent_role": "execution_within_declared_scope",
+    "release_authority": "not_granted",
+    "authority_ref": null
+  }
 }

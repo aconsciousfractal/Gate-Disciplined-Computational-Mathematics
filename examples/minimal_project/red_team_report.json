@@ -1,9 +1,17 @@
 {
+  "method_version": "v0.2.0",
+  "record_type": "red_team_report",
+  "record_id": "toy-parity-red-team-001",
+  "lifecycle_status": "active",
   "red_team_report_id": "toy-parity-red-team-001",
   "project_id": "toy-parity-project",
   "paper_id": "toy-methodology-example",
   "claim_ids_checked": [
-    "TOY-C001"
+    "TOY-C001",
+    "FRT-C001"
+  ],
+  "review_receipt_refs": [
+    "toy-parity-review-receipt-001"
   ],
   "tests": [
     {
@@ -15,7 +23,15 @@
     }
   ],
   "blocked_publication": false,
-  "promotion_allowed": true,
+  "promotion_allowed": false,
   "reviewer": "example-maintainer",
-  "date": "2026-05-26"
+  "date": "2026-08-31",
+  "authority_boundary": {
+    "report_is_advisory": true,
+    "claim_promotion_authority": "owner_required",
+    "release_authority": "not_granted"
+  },
+  "nonclaims": [
+    "blocked_publication=false records only the absence of an unresolved finding in this report; it does not authorize claim promotion, publication, or release."
+  ]
 }

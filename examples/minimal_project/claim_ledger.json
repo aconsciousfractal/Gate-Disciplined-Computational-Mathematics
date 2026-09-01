@@ -1,18 +1,73 @@
 {
+  "method_version": "v0.2.0",
+  "record_type": "claim_ledger",
+  "record_id": "toy-parity-claim-ledger",
+  "lifecycle_status": "active",
   "project_id": "toy-parity-project",
   "paper_id": "toy-methodology-example",
   "claims": [
     {
       "claim_id": "TOY-C001",
+      "statement_id": "toy-parity-statement",
       "short_name": "finite parity replay",
       "statement": "The parity labels for the finite list [0, 1, 2, 3] are reproduced by the replay.",
       "objects": [
         "finite list [0, 1, 2, 3]",
         "parity labels"
       ],
-      "scope": "Bounded finite replay over exactly four integers.",
+      "scope": {
+        "domain": "The declared finite list [0, 1, 2, 3].",
+        "bounds": "Exactly four nonnegative integers.",
+        "assumptions": [
+          "Python integer remainder implements modulus 2 for these inputs."
+        ],
+        "exclusions": [
+          "Every integer outside the declared list."
+        ],
+        "version": "toy-parity-scope-v0.2"
+      },
       "claim_level": "CL2_finite_replay",
       "status": "active",
+      "knowledge_status": "known_supported",
+      "claim_ceiling": "CL2_finite_replay",
+      "support_ceiling": "CL2_finite_replay",
+      "support_refs": [
+        {
+          "record_id": "toy-parity-replay-001",
+          "relation": "supports",
+          "support_ceiling": "CL2_finite_replay",
+          "scope_note": "Exactly the four declared values."
+        },
+        {
+          "record_id": "toy-parity-source-lock",
+          "relation": "supports",
+          "support_ceiling": "CL2_finite_replay",
+          "scope_note": "The source lock defines only the finite replay question."
+        }
+      ],
+      "defeaters_or_blockers": [
+        "No proof of an unbounded parity theorem is supplied."
+      ],
+      "public_language": {
+        "allowed": [
+          "The toy finite replay passes for [0, 1, 2, 3]."
+        ],
+        "qualified": [
+          "The result is a bounded four-value replay."
+        ],
+        "forbidden": [
+          "The replay proves a theorem about all integers."
+        ]
+      },
+      "review_refs": [
+        "toy-parity-review-receipt-001"
+      ],
+      "authority_ref": null,
+      "denominator": {
+        "declared": true,
+        "unit": "integers checked",
+        "value": 4
+      },
       "source_lock_id": "toy-parity-source-lock",
       "dependencies": [
         "toy-parity-replay-001"
@@ -28,7 +83,14 @@
       "public_claim_boundary": "Only the four declared values are covered.",
       "what_can_be_said": "The toy finite replay passes for [0, 1, 2, 3].",
       "what_cannot_be_said": "The replay proves a theorem about all integers.",
-      "last_reviewed": "2026-05-26"
+      "promotion_authority": "human_reviewer_required",
+      "last_reviewed": "2026-08-31"
+    }
+  ],
+  "nonclaims": [
+    {
+      "nonclaim_id": "TOY-NC001",
+      "statement": "The finite replay does not prove an unbounded parity theorem."
     }
   ]
 }

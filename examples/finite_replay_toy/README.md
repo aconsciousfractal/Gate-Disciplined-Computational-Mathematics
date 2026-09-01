@@ -1,7 +1,8 @@
-# Finite Replay Toy
+# Finite Replay Component
 
-This toy example demonstrates a deterministic replay script and the ledgers that
-describe its claim boundary.
+This folder is the finite-replay component of `toy-parity-project`, not a
+second project. Its experiment and claim are covered by the receipt, public
+boundary, and candidate manifest in `../minimal_project/`.
 
 Run from the repository root:
 
@@ -18,5 +19,5 @@ Expected output:
 3:odd
 ```
 
-The replay supports only the bounded example claim. It is not presented as a
-general theorem.
+The replay supports only the bounded four-value claims. It is not presented as
+a general theorem.

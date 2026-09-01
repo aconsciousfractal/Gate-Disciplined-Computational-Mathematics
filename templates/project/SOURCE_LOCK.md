@@ -1,23 +1,68 @@
 # Source Lock
 
-## Source Statement
+## Record Spine
 
-## Primary Source
+- Method version: `v0.2.0`
+- Record type: `source_lock`
+- Record ID:
+- Lifecycle status: draft / active / hold / superseded / retired
+- Source-lock ID:
+- Project ID:
 
-## Secondary Sources
+## Source Statement And Interpretation
 
-## Original Notation
+- Source statement:
+- Exact quote or formula:
+- Primary source:
+- Secondary sources:
+- Original notation:
+- Project notation:
+- Parameter ranges:
+- Excluded cases:
+- Normalization choices:
+- Theorem imports allowed:
+- Theorem imports not allowed:
+- What is not claimed:
 
-## Project Notation
+## Lifecycle, Observation, And Support Credit
 
-## Parameter Ranges
+- Source lifecycle: current / unknown / non-current / withdrawn / superseded
+- Observed at: ISO 8601 date-time
+- As of: ISO 8601 date-time
+- Support credit: allowed / blocked / not applicable
+- Citation:
+- License:
 
-## Excluded Cases
+Unknown, non-current, withdrawn, or superseded lifecycle blocks support credit.
+It does not establish that the source statement is false.
 
-## Normalization Choices
+## Exact Locator And Digest
 
-## Theorem Imports Allowed
+- Locator:
+- Revision:
+- Digest algorithm: `sha256`
+- SHA-256:
+- Digest subject: `source_statement_utf8` / `external_artifact`
 
-## Theorem Imports Not Allowed
+## Typed Provenance Spine
 
-## What Is Not Claimed
+Materialize every load-bearing node; do not create empty stand-ins.
+
+| Logical node | Exact ID |
+| --- | --- |
+| source |  |
+| work |  |
+| production |  |
+| artifact |  |
+| statement |  |
+| applicability |  |
+| claim |  |
+
+This binds `source -> work -> production -> artifact -> statement ->
+applicability -> claim`.
+
+## Typed Relations
+
+| Relation ID | Type | Target ID | Scope |
+| --- | --- | --- | --- |
+|  | supports / applies_to / derived_from / reviews / packages / executes / supersedes |  |  |

@@ -1,0 +1,45 @@
+{
+  "method_version": "v0.2.0",
+  "record_type": "route_plan",
+  "record_id": "PMR-ROUTE-PLAN-001",
+  "lifecycle_status": "active",
+  "project_id": "papp-method-reference-publication",
+  "routes": [
+    {
+      "route_id": "PMR-ROUTE-001",
+      "hypothesis": "One manuscript and its executable repository can be governed as one exact, self-applying candidate.",
+      "dependencies": ["PMR-WORK-001"],
+      "cost": "One bounded candidate revision per exact identity plus any separately scoped review.",
+      "expected_evidence": "Non-empty claims, exact profile evidence, exhaustive payload custody, passing hostile tests, and a clean build.",
+      "failure_mode": "A validator pass over an incomplete or vacuous declared subject.",
+      "stop_condition": "Stop if claim, profile, manifest, checksum, or review-subject set equality fails.",
+      "status": "active",
+      "terminal_state": "open",
+      "residual_positive": [],
+      "human_reopen": {
+        "allowed": false,
+        "authority_required": false,
+        "authority_ref": null,
+        "reopen_condition": "Not applicable while the route is open."
+      }
+    },
+    {
+      "route_id": "PMR-ROUTE-002",
+      "hypothesis": "The two inherited public examples can remain bounded illustrations after a metadata-only eligibility refresh.",
+      "dependencies": ["PMR-WORK-001"],
+      "cost": "Metadata inspection only; no scientific replay or source-project reinterpretation.",
+      "expected_evidence": "Exact pins, visibility, license, citation metadata, lifecycle state, and explicit illustrative-only wording.",
+      "failure_mode": "Treating a tag or same-program example as a release, independent validation, or adoption evidence.",
+      "stop_condition": "Stop if either pin is unavailable, withdrawn, unlicensed, uncitable, or described beyond the metadata evidence.",
+      "status": "active",
+      "terminal_state": "open",
+      "residual_positive": [],
+      "human_reopen": {
+        "allowed": false,
+        "authority_required": false,
+        "authority_ref": null,
+        "reopen_condition": "Not applicable while the route is open."
+      }
+    }
+  ]
+}

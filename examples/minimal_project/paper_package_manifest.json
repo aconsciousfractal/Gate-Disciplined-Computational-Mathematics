@@ -1,0 +1,91 @@
+{
+  "method_version": "v0.2.0",
+  "method_profile": "papp-method-reference",
+  "record_type": "paper_package_manifest",
+  "record_id": "toy-methodology-example-manifest",
+  "lifecycle_status": "active",
+  "project_id": "toy-parity-project",
+  "paper_id": "toy-methodology-example",
+  "title": "Toy finite parity replay package",
+  "version": "v0.2.0",
+  "document_status": "versioned_reference",
+  "profile_applicability": [
+    {"profile_id": "core", "state": "active", "rationale": "All governed records use the core identity, claim, review, and authority contract."},
+    {"profile_id": "source_provenance", "state": "active", "rationale": "The self-contained source and replay artifact are load-bearing."},
+    {"profile_id": "replay", "state": "active", "rationale": "The claim is supported by a bounded deterministic replay."},
+    {"profile_id": "certificate", "state": "not_applicable", "rationale": "No certificate supports the toy claim."},
+    {"profile_id": "theorem_import", "state": "not_applicable", "rationale": "No theorem is imported."},
+    {"profile_id": "formal_proof", "state": "not_applicable", "rationale": "No machine-checked proof is claimed."},
+    {"profile_id": "negative_route", "state": "not_applicable", "rationale": "The toy route remains open and has no terminal negative disposition."},
+    {"profile_id": "agent_exposure", "state": "not_applicable", "rationale": "No freshness, independence, or replication claim is made."},
+    {"profile_id": "software_capability", "state": "active", "rationale": "The package declares the replay and validator capabilities."},
+    {"profile_id": "public_release", "state": "active", "rationale": "The package declares how review, owner authority, and distribution events remain external to its stable bytes."}
+  ],
+  "authors": [
+    "PAPP example maintainers"
+  ],
+  "license": "MIT",
+  "artifacts": [
+    {
+      "artifact_id": "toy-replay-script",
+      "path": "examples/finite_replay_toy/scripts/replay.py",
+      "artifact_type": "replay_script",
+      "sha256": "67d18afd171f85be8d6b7be659c0ebadaafdac1d3e9cea27c9fc6d640df3cc26",
+      "claim_ids": [
+        "TOY-C001",
+        "FRT-C001"
+      ],
+      "replay_command": "python examples/finite_replay_toy/scripts/replay.py",
+      "source_state": "bound",
+      "source_ref": "toy-parity-source-lock",
+      "reproduction_state": "reproduced"
+    },
+    {
+      "artifact_id": "toy-parity-claim-ledger",
+      "path": "examples/minimal_project/claim_ledger.json",
+      "artifact_type": "claim_ledger",
+      "sha256": "feb61135ea8c0793ea878f12664aa7d3750a812127652ffc2263a489f54bec5f",
+      "claim_ids": [
+        "TOY-C001"
+      ],
+      "source_state": "bound",
+      "source_ref": "toy-parity-source-lock",
+      "reproduction_state": "checked_in_only"
+    },
+    {
+      "artifact_id": "finite-replay-toy-claim-ledger",
+      "path": "examples/finite_replay_toy/claim_ledger.json",
+      "artifact_type": "claim_ledger",
+      "sha256": "da725923fde34718d22b902af2bee44fd073e0e39bd6be97a7769b1b6953b63e",
+      "claim_ids": [
+        "FRT-C001"
+      ],
+      "source_state": "bound",
+      "source_ref": "toy-parity-source-lock",
+      "reproduction_state": "checked_in_only"
+    }
+  ],
+  "trusted_base": [
+    {
+      "component": "Python standard library",
+      "role": "execute the deterministic toy replay",
+      "revision": "Python 3.10 or newer",
+      "claim_boundary": "Runtime identity is declared; correctness of Python is not independently proved here."
+    }
+  ],
+  "distribution_contract": [
+    {
+      "relation_id": "toy-distribution-contract-001",
+      "subject_paths": [
+        "examples/finite_replay_toy/scripts/replay.py",
+        "examples/minimal_project/claim_ledger.json",
+        "examples/finite_replay_toy/claim_ledger.json"
+      ],
+      "subject_identity": "payload_manifest_checksum_content_addressed",
+      "review_receipt_location": "detached_external_record",
+      "owner_authority_location": "separate_external_owner_event",
+      "distribution_event_location": "external_git_history_or_distribution_receipt",
+      "boundary_ref": "toy-parity-public-boundary"
+    }
+  ]
+}

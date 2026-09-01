@@ -1,28 +1,174 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics/schemas/paper_package_manifest.schema.json",
   "title": "PAPP Paper Package Manifest",
   "type": "object",
   "required": ["paper_id", "title", "artifacts"],
   "properties": {
-    "paper_id": {"type": "string"},
-    "title": {"type": "string"},
+    "method_version": {"type": "string"},
+    "method_profile": {"type": "string"},
+    "record_type": {"const": "paper_package_manifest"},
+    "record_id": {"type": "string", "minLength": 1},
+    "lifecycle_status": {"enum": ["draft", "active", "hold", "superseded", "retired"]},
+    "project_id": {"type": "string", "minLength": 1},
+    "paper_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
     "version": {"type": "string"},
+    "document_status": {"enum": ["versioned_reference", "archived"]},
+    "profile_applicability": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["profile_id", "state", "rationale"],
+        "properties": {
+          "profile_id": {"enum": ["core", "source_provenance", "replay", "certificate", "theorem_import", "formal_proof", "negative_route", "agent_exposure", "software_capability", "public_release"]},
+          "state": {"enum": ["active", "not_applicable"]},
+          "rationale": {"type": "string", "minLength": 1},
+          "trigger_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
     "authors": {"type": "array", "items": {"type": "string"}},
     "public_repo": {"type": "string"},
     "license": {"type": "string"},
+    "governed_claim_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "production_disclosure": {
+      "type": "object",
+      "required": ["agent_assisted", "record_ref", "record_path", "independence_state"],
+      "properties": {
+        "agent_assisted": {"type": "boolean"},
+        "record_ref": {"type": "string", "minLength": 1},
+        "record_path": {"type": "string", "minLength": 1},
+        "independence_state": {"enum": ["not_established", "not_independent", "independent"]}
+      }
+    },
+    "inventory_scope": {
+      "type": "object",
+      "required": ["mode", "root", "selection_rule", "payload_count", "control_paths", "generated_exclusions"],
+      "properties": {
+        "mode": {"const": "exhaustive_payload"},
+        "root": {"const": "."},
+        "selection_rule": {"const": "all_regular_files_except_declared_control_paths_and_generated_exclusions"},
+        "payload_count": {"type": "integer", "minimum": 1},
+        "control_paths": {"type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "generated_exclusions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "checksum_relation": {
+      "type": "object",
+      "required": ["artifact_id", "path", "algorithm", "coverage", "manifest_path", "ordering", "self_exclusion_reason"],
+      "properties": {
+        "artifact_id": {"type": "string", "minLength": 1},
+        "path": {"type": "string", "minLength": 1},
+        "algorithm": {"const": "sha256"},
+        "coverage": {"const": "payload_plus_manifest_excluding_checksum_self"},
+        "manifest_path": {"type": "string", "minLength": 1},
+        "ordering": {"const": "global_posix_utf8_bytewise_path_order_v1"},
+        "self_exclusion_reason": {"type": "string", "minLength": 1}
+      }
+    },
+    "review_subject_contract": {
+      "type": "object",
+      "required": ["subject_count", "subject_paths", "canonicalization", "digest_state"],
+      "properties": {
+        "subject_count": {"type": "integer", "minimum": 3},
+        "subject_paths": {"type": "array", "minItems": 3, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "canonicalization": {"const": "json-nfc-utf8-sort-keys-compact-exact-five-field-subject-refs-global-posix-utf8-bytewise-locator-order-v2"},
+        "digest_state": {"const": "computed_in_detached_review_receipt"}
+      }
+    },
     "artifacts": {
       "type": "array",
+      "minItems": 1,
       "items": {
         "type": "object",
         "required": ["path", "artifact_type"],
         "properties": {
-          "path": {"type": "string"},
-          "artifact_type": {"type": "string"},
-          "sha256": {"type": "string"},
-          "claim_ids": {"type": "array", "items": {"type": "string"}},
-          "replay_command": {"type": "string"}
+          "artifact_id": {"type": "string"},
+          "path": {"type": "string", "minLength": 1},
+          "artifact_type": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "claim_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+          "replay_command": {"type": "string"},
+          "source_state": {"enum": ["bound", "unknown", "not_applicable"]},
+          "source_ref": {"type": ["string", "null"]},
+          "reproduction_state": {"enum": ["reproduced", "checked_in_only", "unknown", "not_applicable"]}
+        },
+        "allOf": [
+          {
+            "if": {
+              "anyOf": [
+                {"properties": {"source_state": {"const": "bound"}}, "required": ["source_state"]},
+                {"properties": {"reproduction_state": {"const": "reproduced"}}, "required": ["reproduction_state"]}
+              ]
+            },
+            "then": {"required": ["sha256"]}
+          },
+          {
+            "if": {"properties": {"source_state": {"const": "bound"}}, "required": ["source_state"]},
+            "then": {"properties": {"source_ref": {"type": "string", "minLength": 1}}, "required": ["source_ref"]}
+          }
+        ]
+      }
+    },
+    "trusted_base": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["component", "role", "revision"],
+        "properties": {
+          "component": {"type": "string", "minLength": 1},
+          "role": {"type": "string", "minLength": 1},
+          "revision": {"type": "string", "minLength": 1},
+          "claim_boundary": {"type": "string"}
+        }
+      }
+    },
+    "distribution_contract": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["relation_id", "subject_paths", "subject_identity", "review_receipt_location", "owner_authority_location", "distribution_event_location", "boundary_ref"],
+        "properties": {
+          "relation_id": {"type": "string", "minLength": 1},
+          "subject_paths": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+          "subject_identity": {"const": "payload_manifest_checksum_content_addressed"},
+          "review_receipt_location": {"const": "detached_external_record"},
+          "owner_authority_location": {"const": "separate_external_owner_event"},
+          "distribution_event_location": {"const": "external_git_history_or_distribution_receipt"},
+          "boundary_ref": {"type": "string", "minLength": 1}
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"method_version": {"const": "v0.2.0"}}, "required": ["method_version"]},
+      "then": {
+        "required": ["method_profile", "record_type", "record_id", "lifecycle_status", "version", "document_status", "profile_applicability", "trusted_base", "distribution_contract"],
+        "properties": {
+          "artifacts": {"items": {"required": ["artifact_id", "source_state", "reproduction_state"]}},
+          "distribution_contract": {"minItems": 1, "maxItems": 1}
+        },
+        "not": {
+          "anyOf": [
+            {"required": ["release_status"]},
+            {"required": ["release_evidence"]}
+          ]
+        }
+      }
+    },
+    {
+      "if": {"properties": {"project_id": {"const": "papp-method-reference-publication"}}, "required": ["project_id"]},
+      "then": {
+        "required": ["governed_claim_ids", "production_disclosure", "inventory_scope", "checksum_relation", "review_subject_contract"],
+        "properties": {
+          "profile_applicability": {"items": {"required": ["trigger_refs"]}},
+          "artifacts": {"items": {"required": ["sha256", "claim_ids"], "properties": {"claim_ids": {"minItems": 1}}}},
+          "production_disclosure": {"properties": {"agent_assisted": {"const": true}}}
+        }
+      }
+    }
+  ]
 }

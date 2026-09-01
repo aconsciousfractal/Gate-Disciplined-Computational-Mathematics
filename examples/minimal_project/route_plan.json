@@ -1,4 +1,8 @@
 {
+  "method_version": "v0.2.0",
+  "record_type": "route_plan",
+  "record_id": "toy-parity-route-plan",
+  "lifecycle_status": "active",
   "project_id": "toy-parity-project",
   "routes": [
     {
@@ -11,7 +15,15 @@
       "expected_evidence": "A deterministic finite replay table.",
       "failure_mode": "Mismatch between replay output and expected labels.",
       "stop_condition": "Do not broaden the claim beyond the finite list.",
-      "status": "active"
+      "status": "active",
+      "terminal_state": "open",
+      "residual_positive": [],
+      "human_reopen": {
+        "allowed": false,
+        "authority_required": false,
+        "authority_ref": null,
+        "reopen_condition": "Not applicable while the route remains open."
+      }
     }
   ]
 }

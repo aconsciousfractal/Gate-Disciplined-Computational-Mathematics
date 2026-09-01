@@ -1,29 +1,29 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics/schemas/red_team_report.schema.json",
   "title": "PAPP Red Team Report",
   "type": "object",
   "required": ["red_team_report_id", "project_id", "tests"],
   "properties": {
-    "red_team_report_id": {"type": "string"},
-    "project_id": {"type": "string"},
+    "method_version": {"type": "string"},
+    "record_type": {"const": "red_team_report"},
+    "record_id": {"type": "string", "minLength": 1},
+    "lifecycle_status": {"enum": ["draft", "active", "hold", "superseded", "retired"]},
+    "red_team_report_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
     "paper_id": {"type": "string"},
     "claim_ids_checked": {"type": "array", "items": {"type": "string"}},
+    "review_receipt_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
     "tests": {
       "type": "array",
       "items": {
         "type": "object",
         "required": ["rt_id", "status"],
         "properties": {
-          "rt_id": {"type": "string"},
-          "status": {
-            "type": "string",
-            "enum": ["pass", "fail", "warning", "not_applicable"]
-          },
+          "rt_id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["pass", "fail", "warning", "not_applicable"]},
           "finding": {"type": "string"},
-          "severity": {
-            "type": "string",
-            "enum": ["low", "medium", "high", "critical"]
-          },
+          "severity": {"enum": ["low", "medium", "high", "critical"]},
           "required_action": {"type": "string"}
         }
       }
@@ -31,6 +31,34 @@
     "blocked_publication": {"type": "boolean"},
     "promotion_allowed": {"type": "boolean"},
     "reviewer": {"type": "string"},
-    "date": {"type": "string"}
-  }
+    "date": {"type": "string"},
+    "authority_boundary": {
+      "type": "object",
+      "required": ["report_is_advisory", "claim_promotion_authority", "release_authority"],
+      "properties": {
+        "report_is_advisory": {"const": true},
+        "claim_promotion_authority": {"enum": ["owner_required", "separate_human_gate", "not_applicable"]},
+        "release_authority": {"enum": ["not_granted", "owner_required", "granted"]}
+      }
+    },
+    "nonclaims": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"method_version": {"const": "v0.2.0"}}, "required": ["method_version"]},
+      "then": {
+        "required": ["record_type", "record_id", "lifecycle_status", "claim_ids_checked", "review_receipt_refs", "authority_boundary", "blocked_publication", "promotion_allowed", "nonclaims"],
+        "properties": {
+          "promotion_allowed": {"const": false},
+          "authority_boundary": {
+            "properties": {"release_authority": {"const": "not_granted"}}
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"blocked_publication": {"const": true}}, "required": ["blocked_publication"]},
+      "then": {"properties": {"promotion_allowed": {"const": false}}, "required": ["promotion_allowed"]}
+    }
+  ]
 }

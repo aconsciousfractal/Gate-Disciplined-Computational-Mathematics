@@ -1,13 +1,17 @@
-# Minimal Project Example
+# Toy Parity Project Records
 
-This example is a toy PAPP project. It is not a mathematical result. Its role
-is to show how the core ledgers fit together:
+This folder contains the core and release-boundary records for the
+self-contained `toy-parity-project`. The finite replay component lives in
+`../finite_replay_toy/` but uses the same project ID.
+
+The record flow is:
 
 ```text
-problem_intake -> source_lock -> route_plan -> experiment_ledger
-              -> claim_ledger -> red_team_report -> public_claim_boundary
+source -> work -> production -> artifact -> statement -> applicability -> claim
+                                          -> exact review -> public boundary
+                                          -> pending release gate
 ```
 
-The example demonstrates a finite replay claim about the parity of the first
-four nonnegative integers. The safe public statement is bounded to the declared
-finite list.
+`TOY-C001` and `FRT-C001` are both bounded to the four declared inputs. The
+claim review is complete within its stated scope. External release review is
+still pending and release authority is not granted.

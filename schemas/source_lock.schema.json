@@ -1,12 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics/schemas/source_lock.schema.json",
   "title": "PAPP Source Lock",
+  "description": "Additive v0.2.0 contract. Unknown extension fields remain allowed for legacy compatibility; cross-record invariants are enforced by the reference validator.",
   "type": "object",
   "required": ["source_lock_id", "project_id", "source_statement"],
   "properties": {
-    "source_lock_id": {"type": "string"},
-    "project_id": {"type": "string"},
-    "source_statement": {"type": "string"},
+    "method_version": {"type": "string"},
+    "record_type": {"const": "source_lock"},
+    "record_id": {"type": "string", "minLength": 1},
+    "lifecycle_status": {"enum": ["draft", "active", "hold", "superseded", "retired"]},
+    "source_lock_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "source_statement": {"type": "string", "minLength": 1},
     "exact_quote_or_formula": {"type": "string"},
     "primary_source": {"type": "string"},
     "secondary_sources": {"type": "array", "items": {"type": "string"}},
@@ -17,6 +23,59 @@
     "normalization_choices": {"type": "string"},
     "external_theorems_allowed": {"type": "array", "items": {"type": "string"}},
     "external_theorems_not_allowed": {"type": "array", "items": {"type": "string"}},
-    "what_is_not_claimed": {"type": "string"}
-  }
+    "what_is_not_claimed": {"type": "string"},
+    "source_lifecycle": {"enum": ["current", "unknown", "non_current", "withdrawn", "superseded"]},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "as_of": {"type": "string", "format": "date-time"},
+    "support_credit": {"enum": ["allowed", "blocked", "not_applicable"]},
+    "citation": {"type": "string"},
+    "license": {"type": "string"},
+    "source_locator": {
+      "type": "object",
+      "required": ["locator", "revision", "digest_algorithm", "digest", "digest_subject"],
+      "properties": {
+        "locator": {"type": "string", "minLength": 1},
+        "revision": {"type": "string", "minLength": 1},
+        "digest_algorithm": {"const": "sha256"},
+        "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "digest_subject": {"enum": ["source_statement_utf8", "external_artifact"]}
+      }
+    },
+    "provenance_chain": {
+      "type": "object",
+      "required": ["source_id", "work_id", "production_id", "artifact_id", "statement_id", "applicability_id", "claim_id"],
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "work_id": {"type": "string", "minLength": 1},
+        "production_id": {"type": "string", "minLength": 1},
+        "artifact_id": {"type": "string", "minLength": 1},
+        "statement_id": {"type": "string", "minLength": 1},
+        "applicability_id": {"type": "string", "minLength": 1},
+        "claim_id": {"type": "string", "minLength": 1}
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["relation_id", "relation_type", "target_id"],
+        "properties": {
+          "relation_id": {"type": "string", "minLength": 1},
+          "relation_type": {"enum": ["derived_from", "supports", "applies_to", "reviews", "packages", "executes", "supersedes"]},
+          "target_id": {"type": "string", "minLength": 1},
+          "scope": {"type": "string"}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"method_version": {"const": "v0.2.0"}}, "required": ["method_version"]},
+      "then": {"required": ["record_type", "record_id", "lifecycle_status", "source_lifecycle", "observed_at", "as_of", "support_credit", "source_locator", "provenance_chain", "relations"]}
+    },
+    {
+      "if": {"properties": {"source_lifecycle": {"enum": ["unknown", "non_current", "withdrawn", "superseded"]}}, "required": ["source_lifecycle"]},
+      "then": {"properties": {"support_credit": {"const": "blocked"}}, "required": ["support_credit"]}
+    }
+  ]
 }

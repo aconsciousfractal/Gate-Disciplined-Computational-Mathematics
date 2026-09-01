@@ -1,21 +1,21 @@
-# Examples
+# Self-Contained Toy Project
 
-These examples are intentionally small. They show the structure of a
-PAPP-methodology project without importing any private workspace or mature
-paper package.
+The example surface is one project, `toy-parity-project`, split across two
+folders:
 
-## Included Examples
+- `minimal_project/` contains the core records, exact review receipt, public
+  boundary, candidate release manifest, and validator capability record.
+- `finite_replay_toy/` contains the replay component, its experiment and claim
+  records, and the deterministic script.
 
-- `minimal_project/` shows the smallest useful set of ledgers for a
-  claim-governed project.
-- `finite_replay_toy/` shows how a deterministic replay can support a bounded
-  finite claim without being promoted to a general theorem.
+The package binds both toy claims (`TOY-C001` and `FRT-C001`) to the same
+project, receipt, artifact set, and public boundary. It is illustrative only;
+it is not a mathematical result, method validation, usability evidence,
+independent replication, adoption evidence, or release authority.
 
-Run:
+Run from the repository root:
 
 ```bash
 python scripts/validate_methodology.py
+python examples/finite_replay_toy/scripts/replay.py
 ```
-
-from the repository root to validate schemas, templates, examples, and public
-language guardrails.

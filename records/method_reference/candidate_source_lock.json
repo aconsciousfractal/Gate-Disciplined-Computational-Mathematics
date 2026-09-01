@@ -1,0 +1,55 @@
+{
+  "method_version": "v0.2.0",
+  "record_type": "source_lock",
+  "record_id": "PMR-SL-001",
+  "lifecycle_status": "active",
+  "source_lock_id": "PMR-SL-001",
+  "project_id": "papp-method-reference-publication",
+  "source_statement": "The Method Reference claim surface is the exact v0.2.0 manuscript and executable public working-tree payload governed by the candidate manifest.",
+  "exact_quote_or_formula": "candidate identity = exhaustive payload manifest + checksum relation + non-empty governed claim set",
+  "primary_source": "paper/gate_disciplined_computational_mathematics.tex",
+  "secondary_sources": [
+    "method_profile.json",
+    "paper/refs.bib"
+  ],
+  "notation_original": "PAPP Method Reference v0.2.0",
+  "notation_papp": "PMR candidate",
+  "parameter_ranges": "The exact content-addressed v0.2.0 payload only; external review and distribution events are outside this source lock.",
+  "excluded_cases": "Released versions, private projects, scientific source-project contents, and any later working-tree mutation.",
+  "normalization_choices": "Public relative POSIX paths, SHA-256 file digests, UTF-8 JSON, and explicit control-file exclusions.",
+  "external_theorems_allowed": [],
+  "external_theorems_not_allowed": [
+    "No theorem is imported to establish method effectiveness."
+  ],
+  "what_is_not_claimed": "The manuscript and repository do not demonstrate usability, superiority, error reduction, adoption, independent validation, or release readiness.",
+  "source_lifecycle": "current",
+  "observed_at": "2026-08-31T00:00:00Z",
+  "as_of": "2026-08-31T00:00:00Z",
+  "support_credit": "allowed",
+  "citation": "PAPP Method Reference v0.2.0 working-tree candidate.",
+  "license": "MIT",
+  "source_locator": {
+    "locator": "paper/gate_disciplined_computational_mathematics.tex",
+    "revision": "v0.2.0-working-tree",
+    "digest_algorithm": "sha256",
+    "digest": "1bec3b5b353808d606f91681ea57a46a74a0a2463063b20948c2c099422214a1",
+    "digest_subject": "external_artifact"
+  },
+  "provenance_chain": {
+    "source_id": "PMR-SOURCE-001",
+    "work_id": "PMR-WORK-001",
+    "production_id": "PMR-EXP-001",
+    "artifact_id": "papp-artifact-paper-gate-disciplined-computational-mathematics-tex",
+    "statement_id": "PMR-S001",
+    "applicability_id": "PMR-A001",
+    "claim_id": "PMR-C001"
+  },
+  "relations": [
+    {
+      "relation_id": "PMR-REL-SL-001",
+      "relation_type": "supports",
+      "target_id": "PMR-C001",
+      "scope": "Identity and declared contents of the exact v0.2.0 candidate."
+    }
+  ]
+}

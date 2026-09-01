@@ -1,0 +1,49 @@
+{
+  "method_version": "v0.2.0",
+  "record_type": "problem_intake",
+  "record_id": "PMR-WORK-001",
+  "lifecycle_status": "active",
+  "project_id": "papp-method-reference-publication",
+  "problem_id": "PMR-WORK-001",
+  "title": "Produce a self-applying PAPP Method Reference candidate",
+  "source": "The preserved public v0.1.1 baseline and cited public prior art.",
+  "primary_reference": "paper/gate_disciplined_computational_mathematics.tex",
+  "mathematical_objects": [
+    "typed research records",
+    "claim and support ceilings",
+    "review subjects",
+    "release boundaries"
+  ],
+  "why_papp": "The method reference must apply its own claim, custody, exposure, capability, review-subject, and authority rules to itself.",
+  "possible_routes": [
+    "integrate the method and executable repository as one governed candidate",
+    "perform metadata-only maintenance of the two illustrative snapshots"
+  ],
+  "possible_engines": [
+    "Python reference validator",
+    "pdfTeX and BibTeX"
+  ],
+  "novelty_hypothesis": "No general novelty claim is made.",
+  "risk_of_overclaim": "A coherent specification, passing validator, or external receipt must not be described as proof of methodological effectiveness, usability, adoption, or release authority.",
+  "expected_artifacts": [
+    "paper/gate_disciplined_computational_mathematics.tex",
+    "paper/gate_disciplined_computational_mathematics.pdf",
+    "records/method_reference/claim_ledger.json",
+    "records/method_reference/public_claim_boundary.json",
+    "paper/paper_package_manifest.json",
+    "paper/SHA256SUMS.txt"
+  ],
+  "stop_conditions": [
+    "Stop if the claim ledger or public boundary is empty or unresolved.",
+    "Stop if a triggered profile is marked not_applicable.",
+    "Stop if the release subject differs from the exact externally reviewed subject.",
+    "Stop before commit, push, tag, or release without a separate owner decision."
+  ],
+  "authority": {
+    "authority_id": "PMR-AUTHORITY-OWNER-GATE",
+    "owner_decision_role": "The human project owner alone decides claim promotion, commit, push, tag, and release.",
+    "agent_role": "execution_within_declared_scope",
+    "release_authority": "not_granted",
+    "authority_ref": null
+  }
+}

@@ -1,19 +1,24 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aconsciousfractal/Gate-Disciplined-Computational-Mathematics/schemas/experiment_ledger.schema.json",
   "title": "PAPP Experiment Ledger",
   "type": "object",
   "required": ["project_id", "experiments"],
   "properties": {
-    "project_id": {"type": "string"},
+    "method_version": {"type": "string"},
+    "record_type": {"const": "experiment_ledger"},
+    "record_id": {"type": "string", "minLength": 1},
+    "lifecycle_status": {"enum": ["draft", "active", "hold", "superseded", "retired"]},
+    "project_id": {"type": "string", "minLength": 1},
     "experiments": {
       "type": "array",
       "items": {
         "type": "object",
         "required": ["experiment_id", "route_id", "status"],
         "properties": {
-          "experiment_id": {"type": "string"},
+          "experiment_id": {"type": "string", "minLength": 1},
           "claim_ids": {"type": "array", "items": {"type": "string"}},
-          "route_id": {"type": "string"},
+          "route_id": {"type": "string", "minLength": 1},
           "input_artifacts": {"type": "array", "items": {"type": "string"}},
           "parameters": {"type": "object"},
           "environment": {"type": "object"},
@@ -21,16 +26,36 @@
           "runtime": {"type": "string"},
           "output_artifacts": {"type": "array", "items": {"type": "string"}},
           "metrics": {"type": "object"},
-          "status": {
-            "type": "string",
-            "enum": ["pass", "fail", "partial", "inconclusive"]
-          },
+          "status": {"enum": ["pass", "fail", "partial", "inconclusive"]},
           "generated_obligations": {"type": "array", "items": {"type": "string"}},
           "generated_negatives": {"type": "array", "items": {"type": "string"}},
           "replay_command": {"type": "string"},
-          "hashes": {"type": "object"}
+          "hashes": {"type": "object"},
+          "evidence_class": {"enum": ["observation", "computational_evidence", "finite_replay"]},
+          "knowledge_status": {"enum": ["known_supported", "known_unsupported", "unknown", "not_applicable"]},
+          "denominator": {
+            "type": "object",
+            "required": ["declared", "unit"],
+            "properties": {
+              "declared": {"type": "boolean"},
+              "unit": {"type": "string", "minLength": 1},
+              "value": {"type": ["integer", "number", "null"], "minimum": 0}
+            },
+            "allOf": [
+              {"if": {"properties": {"declared": {"const": true}}, "required": ["declared"]}, "then": {"required": ["value"]}}
+            ]
+          }
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"method_version": {"const": "v0.2.0"}}, "required": ["method_version"]},
+      "then": {
+        "required": ["record_type", "record_id", "lifecycle_status"],
+        "properties": {"experiments": {"items": {"required": ["evidence_class", "knowledge_status", "denominator"]}}}
+      }
+    }
+  ]
 }

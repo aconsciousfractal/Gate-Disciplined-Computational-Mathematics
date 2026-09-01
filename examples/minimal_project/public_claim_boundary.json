@@ -1,10 +1,12 @@
 {
+  "method_version": "v0.2.0",
+  "record_type": "public_claim_boundary",
+  "record_id": "toy-parity-public-boundary",
+  "lifecycle_status": "active",
   "project_id": "toy-parity-project",
   "can_say_publicly": [
-    "The toy replay reproduces parity labels for the finite list [0, 1, 2, 3]."
-  ],
-  "can_say_internally": [
-    "The same idea suggests an obvious general theorem, but that theorem is outside this example."
+    "The toy replay reproduces parity labels for the finite list [0, 1, 2, 3].",
+    "The checked-in replay emits the expected four-line output for the same declared list."
   ],
   "must_not_say": [
     "The finite replay proves an unbounded parity theorem."
@@ -12,5 +14,14 @@
   "public_text_to_check": [
     "The toy replay passes for the declared finite list."
   ],
-  "last_reviewed": "2026-05-26"
+  "private_material_excluded": true,
+  "claim_ids": [
+    "TOY-C001",
+    "FRT-C001"
+  ],
+  "nonclaim_ids": [
+    "TOY-NC001",
+    "FRT-NC001"
+  ],
+  "last_reviewed": "2026-08-31"
 }

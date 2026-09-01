@@ -1,0 +1,54 @@
+{
+  "method_version": "v0.2.0",
+  "record_type": "source_lock",
+  "record_id": "PMR-SL-002",
+  "lifecycle_status": "active",
+  "source_lock_id": "PMR-SL-002",
+  "project_id": "papp-method-reference-publication",
+  "source_statement": "The two inherited public examples remain illustrative-only at their frozen evidence pins; their later v1.0.0 and v1.0.1 GitHub Release objects do not replace those pins or independently validate PAPP.",
+  "exact_quote_or_formula": "two frozen evidence pins; zero scientific replays; zero independent-validation or adoption credit",
+  "primary_source": "docs/CASE_STUDY_SNAPSHOT_LOCK.md",
+  "secondary_sources": [
+    "docs/CASE_STUDIES.md"
+  ],
+  "notation_original": "C/F Bridge and Atlas; The 24-Meet of Lo Shu and Dürer",
+  "notation_papp": "illustrative public snapshots",
+  "parameter_ranges": "Only commits 5b22955a2162df81a0f04c8571655533d1a692cf and 0de35801a4b1f2d0d48a9ffb84271916f694f893.",
+  "excluded_cases": "Later commits and release objects as substitutes for the evidence pins, scientific reinterpretation, fresh replay, and independent replication.",
+  "normalization_choices": "Evidence pins remain distinct from the later v1.0.0 and v1.0.1 GitHub Release objects published on 2026-08-03.",
+  "external_theorems_allowed": [],
+  "external_theorems_not_allowed": [
+    "No result from either example is imported as proof of PAPP effectiveness."
+  ],
+  "what_is_not_claimed": "Neither the pinned examples nor their later GitHub Release objects constitute external validation, independent replication, or independent adoption of PAPP.",
+  "source_lifecycle": "current",
+  "observed_at": "2026-08-31T00:00:00Z",
+  "as_of": "2026-08-31T00:00:00Z",
+  "support_credit": "allowed",
+  "citation": "Metadata-only snapshot lock recorded in docs/CASE_STUDY_SNAPSHOT_LOCK.md.",
+  "license": "MIT at both recorded pins",
+  "source_locator": {
+    "locator": "docs/CASE_STUDY_SNAPSHOT_LOCK.md",
+    "revision": "metadata-refresh-2026-08-31",
+    "digest_algorithm": "sha256",
+    "digest": "6248dd8b868dc33e4d955f63129fe51165c87b9be9a04592a717bd74e8a828ba",
+    "digest_subject": "external_artifact"
+  },
+  "provenance_chain": {
+    "source_id": "PMR-SOURCE-002",
+    "work_id": "PMR-WORK-001",
+    "production_id": "PMR-EXP-002",
+    "artifact_id": "papp-artifact-docs-case-study-snapshot-lock-md",
+    "statement_id": "PMR-S004",
+    "applicability_id": "PMR-A004",
+    "claim_id": "PMR-C004"
+  },
+  "relations": [
+    {
+      "relation_id": "PMR-REL-SL-002",
+      "relation_type": "supports",
+      "target_id": "PMR-C004",
+      "scope": "Metadata and bounded illustrative status at the two exact evidence pins only."
+    }
+  ]
+}
